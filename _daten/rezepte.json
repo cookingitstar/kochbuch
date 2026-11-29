@@ -440,5 +440,269 @@
    "Dressing-Zutaten zugeben: 10 Sek./Linkslauf/Stufe 2.",
    "In einer großen Schüssel mit Mais, Bohnen, Tomaten, Feta und Kräutern mischen."
   ]
+ },
+ {
+  "id": "r014",
+  "name": "Linsensuppe mit Buchweizenbällchen",
+  "beschreibung": "Wärmende Linsensuppe mit glutenfreien Buchweizenbällchen.",
+  "portionen": 2,
+  "vorbereitung": 15,
+  "gesamt": 40,
+  "kategorie": "Suppe",
+  "eignung": "✅ Komplett im TM6",
+  "zutaten": [
+   "150 g rote Linsen",
+   "600 ml Wasser",
+   "1 TL Gemüsebrühe",
+   "1 Möhre",
+   "50 g Sellerie",
+   "1 EL Olivenöl",
+   "1/2 TL Kurkuma",
+   "1/2 TL Paprikapulver",
+   "100 g Buchweizenmehl",
+   "1 EL Flohsamenschalen",
+   "1 Prise Salz",
+   "1 Prise Pfeffer"
+  ],
+  "klassisch": [
+   "Möhre und Sellerie würfeln und in Öl andünsten.",
+   "Linsen, Wasser und Brühe zugeben, 15–20 Min. köcheln, würzen.",
+   "Buchweizenmehl, Flohsamenschalen, 80–100 ml warmes Wasser und Gewürze verkneten, 5–10 Min. quellen lassen.",
+   "Walnussgroße Bällchen formen und 5 Min. in der heißen Suppe ziehen lassen."
+  ],
+  "tm6": [
+   "Möhre und Sellerie 3 Sek./Stufe 5, mit Öl 3 Min./120 °C/Stufe 1 andünsten.",
+   "Linsen, 500 ml Wasser, Brühe, Gewürze: 18 Min./100 °C/Linkslauf/Stufe 1 mit Rühraufsatz.",
+   "Bällchenteig von Hand anrühren, quellen lassen, Bällchen formen.",
+   "Bällchen zugeben: 5 Min./90 °C/Linkslauf/Stufe 1."
+  ]
+ },
+ {
+  "id": "r015",
+  "name": "Hüttenkäse-Fladen",
+  "beschreibung": "Eiweißreiche Fladen aus Hüttenkäse und Ei als Wrap-Alternative.",
+  "portionen": 2,
+  "vorbereitung": 10,
+  "gesamt": 35,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 optional zum Mixen, Backen im Ofen",
+  "zutaten": [
+   "300 g Hüttenkäse",
+   "1 Ei",
+   "1 Prise Salz",
+   "4 EL Guacamole",
+   "2 Tomaten",
+   "1 Handvoll Rucola"
+  ],
+  "klassisch": [
+   "Ofen auf 200 °C Ober-/Unterhitze vorheizen, Blech mit Backpapier auslegen.",
+   "Hüttenkäse, Ei und Salz verrühren.",
+   "Zu 4–5 dünnen Fladen ausstreichen und ca. 25 Min. goldbraun backen.",
+   "Abkühlen lassen und mit Guacamole, Tomate und Rucola belegen."
+  ],
+  "tm6": [
+   "Hüttenkäse, Ei, Salz: 10 Sek./Stufe 3.",
+   "Auf das Blech streichen und im Ofen backen wie klassisch."
+  ]
+ },
+ {
+  "id": "r016",
+  "name": "Blumenkohl-Schoko-Creme",
+  "beschreibung": "Cremiges Dessert aus nur zwei Zutaten: Blumenkohl und dunkle Schokolade.",
+  "portionen": 2,
+  "vorbereitung": 20,
+  "gesamt": 20,
+  "kategorie": "Dessert",
+  "eignung": "✅ Komplett im TM6",
+  "zutaten": [
+   "150 g Blumenkohl",
+   "100 g dunkle Schokolade"
+  ],
+  "klassisch": [
+   "Blumenkohlröschen weich dämpfen (12–15 Min.).",
+   "Warm mit gehackter Schokolade cremig mixen.",
+   "In eine Form füllen und einige Stunden kühlen."
+  ],
+  "tm6": [
+   "500 g Wasser in den Mixtopf, Blumenkohl in den Garkorb: 15 Min./Varoma/Stufe 1.",
+   "Wasser abgießen. Schokolade 5 Sek./Stufe 7.",
+   "Warmen, gut abgetropften Blumenkohl zugeben: 30 Sek./Stufe 8.",
+   "In eine Form füllen und kühlen."
+  ]
+ },
+ {
+  "id": "r017",
+  "name": "Skyr-Schoko-Brötchen",
+  "beschreibung": "Proteinreiche Vollkornbrötchen mit Skyr und Schokodrops aus dem Airfryer.",
+  "portionen": 3,
+  "vorbereitung": 15,
+  "gesamt": 30,
+  "kategorie": "Frühstück",
+  "eignung": "🔶 TM6 zum Kneten, Backen im Airfryer oder Ofen",
+  "zutaten": [
+   "250 g Skyr",
+   "3 EL Mandelmilch",
+   "1 EL Süßungsmittel",
+   "2 Eier",
+   "300 g Vollkornmehl",
+   "1 Päckchen Backpulver",
+   "50 g Zartbitter-Schokodrops"
+  ],
+  "klassisch": [
+   "Mehl, Backpulver, Skyr, Mandelmilch, Süßungsmittel und 1 Ei glatt verrühren.",
+   "Schokodrops einarbeiten und 6–8 Brötchen formen.",
+   "Mit Eigelb bestreichen.",
+   "Bei 170 °C ca. 15 Min. im Airfryer backen (Ofen: 170 °C Umluft, 15–20 Min.)."
+  ],
+  "tm6": [
+   "Skyr, Mandelmilch, Süßungsmittel, 1 Ei: 20 Sek./Stufe 4.",
+   "Mehl und Backpulver: 1 Min./Knetstufe.",
+   "Schokodrops: 20 Sek./Linkslauf/Stufe 2.",
+   "Formen, mit Eigelb bestreichen und backen wie klassisch."
+  ]
+ },
+ {
+  "id": "r018",
+  "name": "Gemüse-Frischkäse-Rolle",
+  "beschreibung": "Low-Carb-Rolle aus Zucchini, Möhre, Ei und körnigem Frischkäse, frisch belegt.",
+  "portionen": 2,
+  "vorbereitung": 20,
+  "gesamt": 60,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 zum Raspeln und Verrühren, Backen im Ofen",
+  "zutaten": [
+   "1 Zucchini",
+   "1 Möhre",
+   "1/4 TL Salz",
+   "4 Eier",
+   "200 g körniger Frischkäse",
+   "1 Prise Pfeffer",
+   "1/2 TL Ofengemüse-Gewürz",
+   "100 g Frischkäse",
+   "1 Handvoll Rucola",
+   "1 Fleischtomate",
+   "1/4 Gurke",
+   "3 EL Guacamole"
+  ],
+  "klassisch": [
+   "Zucchini und Möhre raspeln, salzen, 10 Min. ziehen lassen und gut ausdrücken.",
+   "2 Eier, körnigen Frischkäse und Gewürze untermischen, dünn auf ein Blech mit Backpapier streichen.",
+   "Bei 200 °C Ober-/Unterhitze ca. 30 Min. backen, abkühlen lassen. 2 Eier hart kochen.",
+   "Mit Frischkäse bestreichen, mit Tomate, Gurke, Eierscheiben und Rucola belegen, Guacamole darauf, aufrollen und halbieren."
+  ],
+  "tm6": [
+   "Möhre 4 Sek./Stufe 5, Zucchini zugeben 3 Sek./Stufe 5.",
+   "Salzen, 10 Min. ziehen lassen, Saft ausdrücken.",
+   "Gemüse, 2 Eier, körnigen Frischkäse, Gewürze: 20 Sek./Linkslauf/Stufe 2.",
+   "Auf das Blech streichen, backen und belegen wie klassisch."
+  ]
+ },
+ {
+  "id": "r019",
+  "name": "Baked Oats Schwarzwälder Kirsch",
+  "beschreibung": "Gebackene Schoko-Haferflocken mit Sauerkirschen und Skyr-Creme.",
+  "portionen": 4,
+  "vorbereitung": 15,
+  "gesamt": 45,
+  "kategorie": "Frühstück",
+  "eignung": "🔶 TM6 für Dattel-Schokomilch und Creme, Backen im Ofen",
+  "zutaten": [
+   "370 ml Pflanzenmilch",
+   "50 g Datteln",
+   "2 EL Kakaopulver",
+   "155 g Haferflocken",
+   "2/3 TL Backpulver",
+   "200 g Sauerkirschen",
+   "4 TL Leinsamen",
+   "4 TL Chiasamen",
+   "2 TL Zitronensaft",
+   "1 Prise Salz",
+   "1/2 TL Zimt",
+   "215 g Skyr",
+   "1 TL Vanilleextrakt",
+   "1 EL Ahornsirup",
+   "20 g dunkle Schokolade"
+  ],
+  "klassisch": [
+   "Ofen auf 180 °C Umluft vorheizen. Skyr mit Vanille, Ahornsirup und 4 TL Milch verrühren, kalt stellen.",
+   "Datteln in der Milch aufkochen, 10 Min. ziehen lassen, mit Kakao pürieren.",
+   "Haferflocken, Backpulver, gut die Hälfte der Kirschen, Saaten, Zitronensaft, Salz und Zimt mit der Schokomilch in der Form mischen.",
+   "20–25 Min. backen, auskühlen lassen, mit Skyr-Creme, restlichen Kirschen und gehackter Schokolade toppen."
+  ],
+  "tm6": [
+   "Schokolade 3 Sek./Stufe 6, umfüllen.",
+   "Milch und Datteln: 8 Min./90 °C/Stufe 1, 10 Min. ziehen lassen, Kakao zugeben: 40 Sek./Stufe 8.",
+   "In der Form mit den übrigen Oats-Zutaten mischen und backen.",
+   "Skyr-Creme: 20 Sek./Stufe 3. Nach dem Auskühlen toppen."
+  ]
+ },
+ {
+  "id": "r020",
+  "name": "Skyr-Karotten-Brötchen",
+  "beschreibung": "Glutenfreie Proteinbrötchen mit Skyr, Hafermehl und Karotte.",
+  "portionen": 4,
+  "vorbereitung": 15,
+  "gesamt": 40,
+  "kategorie": "Frühstück",
+  "eignung": "🔶 TM6 zum Raspeln und Rühren, Backen im Ofen",
+  "zutaten": [
+   "250 g Skyr",
+   "2 Eier",
+   "190 g glutenfreies Hafermehl",
+   "1 Karotte",
+   "2 EL Rosinen",
+   "2 TL Weinsteinbackpulver",
+   "1 Prise Salz",
+   "1 TL Vanille",
+   "1 EL Honig",
+   "1 EL Flohsamenschalen"
+  ],
+  "klassisch": [
+   "Ofen auf 180 °C vorheizen.",
+   "Karotte raspeln und alle Zutaten verrühren, 5 Min. quellen lassen (bei Bedarf 2–3 EL Wasser).",
+   "Mit nassen Händen ca. 8 Brötchen formen.",
+   "20–25 Min. backen (Airfryer: 160–170 °C, 15–18 Min.)."
+  ],
+  "tm6": [
+   "Karotte 4 Sek./Stufe 5.",
+   "Skyr, Eier, Salz, Vanille, Honig: 20 Sek./Stufe 3.",
+   "Hafermehl, Backpulver, Flohsamen, Rosinen: 40 Sek./Linkslauf/Stufe 2.",
+   "5 Min. quellen lassen, formen und backen."
+  ]
+ },
+ {
+  "id": "r021",
+  "name": "Süßkartoffel-Tacos mit Halloumi",
+  "beschreibung": "Tacos aus Süßkartoffel und Ei mit Halloumi-Fajita-Füllung.",
+  "portionen": 2,
+  "vorbereitung": 15,
+  "gesamt": 40,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 nur zum Raspeln",
+  "zutaten": [
+   "300 g Süßkartoffel",
+   "2 Eier",
+   "50 g geriebener Käse",
+   "1 Prise Salz",
+   "1 Prise Pfeffer",
+   "200 g Halloumi",
+   "3 Paprika",
+   "1 Zwiebel",
+   "1 TL Fajita-Gewürz",
+   "1 EL Crispy Chili Öl",
+   "1 Bund Schnittlauch"
+  ],
+  "klassisch": [
+   "Ofen auf 180 °C vorheizen.",
+   "Süßkartoffel fein raspeln, mit Eiern, Käse, Salz und Pfeffer mischen.",
+   "Auf gefettetem Backpapier 4 runde Tacos formen, 20–25 Min. backen.",
+   "Halloumi-Streifen in Chiliöl anbraten, Paprika und Zwiebel in Streifen anbraten, mit Fajita-Gewürz würzen.",
+   "Tacos füllen und mit Schnittlauch bestreuen."
+  ],
+  "tm6": [
+   "Süßkartoffel in Stücken 4–5 Sek./Stufe 5 raspeln.",
+   "Mit Eiern, Käse, Salz und Pfeffer von Hand mischen, Tacos formen und backen.",
+   "Füllung in der Pfanne zubereiten wie klassisch."
+  ]
  }
 ]
