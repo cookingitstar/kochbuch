@@ -399,5 +399,46 @@
    "Optional Kartoffelscheiben im Varoma 12–15 Min./Varoma/Stufe 1 vorgaren.",
    "Fertigstellen in der Pfanne wie klassisch."
   ]
+ },
+ {
+  "id": "r013",
+  "name": "Bunter Bohnensalat mit Feta",
+  "beschreibung": "Ballaststoff- und proteinreicher Salat mit Bohnen, Mais, Feta und frischen Kräutern.",
+  "portionen": 4,
+  "vorbereitung": 15,
+  "gesamt": 15,
+  "kategorie": "Salat",
+  "eignung": "🔶 Kein Kochen, TM6 zum Zerkleinern",
+  "zutaten": [
+   "1 Glas Mais",
+   "1 Glas Brechbohnen",
+   "1 Glas Kidneybohnen",
+   "200 g Feta",
+   "300 g Mini-Tomaten",
+   "2 Paprika",
+   "4 saure Gurken",
+   "1 Bund Petersilie",
+   "1 Bund Minze",
+   "2 EL Olivenöl",
+   "4 EL Salsa",
+   "1 EL Balsamico",
+   "1 Zitrone",
+   "1 Prise Salz",
+   "1 Prise Pfeffer",
+   "1 TL Paprikapulver edelsüß",
+   "1 TL italienische Kräuter"
+  ],
+  "klassisch": [
+   "Mais und Bohnen abgießen und abspülen.",
+   "Tomaten halbieren, Paprika, Gurken und Feta würfeln, Kräuter hacken.",
+   "Öl, Salsa, 2 EL Gurkenwasser, Balsamico, Zitronensaft und Gewürze verrühren.",
+   "Alles vermischen und 30 Min. durchziehen lassen."
+  ],
+  "tm6": [
+   "Petersilie und Minze 3 Sek./Stufe 7, umfüllen.",
+   "Paprika und Gurken 3–4 Sek./Stufe 4.",
+   "Dressing-Zutaten zugeben: 10 Sek./Linkslauf/Stufe 2.",
+   "In einer großen Schüssel mit Mais, Bohnen, Tomaten, Feta und Kräutern mischen."
+  ]
  }
 ]
