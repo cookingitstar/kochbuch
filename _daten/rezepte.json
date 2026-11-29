@@ -733,5 +733,168 @@
       "Mehl zugeben und 2 Min./Teigknetstufe kneten (zu trocken: 1 EL Wasser, zu klebrig: 1–2 EL Mehl).",
       "Teig teilen, formen und in der Pfanne backen wie klassisch."
     ]
+  },
+  {
+    "id": "r023",
+    "name": "Ofen-Feta mit Rote Bete, Walnüssen und Honig",
+    "beschreibung": "Würziger Feta aus dem Ofen mit karamellisierter Rote Bete, roten Zwiebeln, Walnüssen und Honig.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 40,
+    "kategorie": "Hauptgericht",
+    "eignung": "❌ Besser klassisch (Ofen)",
+    "zutaten": [
+      "200 g Feta",
+      "400 g Rote Bete vorgegart",
+      "2 rote Zwiebeln",
+      "40 g Walnüsse",
+      "1 EL Honig",
+      "2 EL Olivenöl",
+      "4 Zweige Thymian",
+      "Pfeffer"
+    ],
+    "klassisch": [
+      "Ofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen.",
+      "Rote Bete in Spalten oder Würfel, rote Zwiebeln in Spalten schneiden und in eine Auflaufform geben.",
+      "Feta am Stück oder grob zerbröckelt dazugeben, mit Honig und Olivenöl beträufeln, pfeffern und Thymian darauflegen.",
+      "25–30 Min. backen, bis die Zwiebeln karamellisiert sind und der Feta an den Rändern goldbraun ist. Walnüsse in den letzten 10 Min. zugeben.",
+      "Kurz ruhen lassen und servieren. Airfryer: 180 °C, ca. 15–18 Min., Walnüsse erst in den letzten 5 Min."
+    ],
+    "tm6": [
+      "Das Gericht lebt vom Backen im Ofen und ist im TM6 nicht sinnvoll umsetzbar.",
+      "Optional Walnüsse grob hacken: 3 Sek./Stufe 4.",
+      "Sonst wie klassisch im Ofen zubereiten."
+    ]
+  },
+  {
+    "id": "r024",
+    "name": "Karotten-Couscous-Taler mit Feta und Zitronenjoghurt",
+    "beschreibung": "Knusprige Taler aus Karotten und Couscous mit Fetafüllung, dazu Zitronenjoghurt mit Kresse.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 35,
+    "kategorie": "Hauptgericht",
+    "eignung": "🔶 TM6 zum Raspeln und Vermengen",
+    "zutaten": [
+      "100 g Couscous",
+      "4 Karotten",
+      "1 Ei",
+      "5 EL Mehl",
+      "1 TL Salz",
+      "0,5 TL Chilipulver",
+      "100 g Feta",
+      "1 EL Olivenöl",
+      "4 EL Naturjoghurt",
+      "1 Zitrone",
+      "1 Schale Kresse"
+    ],
+    "klassisch": [
+      "Karotten schälen und raspeln, trockenen Couscous, Ei, Mehl, Salz und Chili untermischen.",
+      "Feta in kleine Stücke schneiden. Je eine Portion Masse in der Hand eindrücken, ein Stück Feta einlegen, die Masse schließen und zu einem flachen Taler drücken.",
+      "Taler in Olivenöl bei mittlerer Hitze ca. 15 Min. braten, zwischendurch wenden, bis sie goldbraun sind.",
+      "Joghurt mit Zitronensaft und einer Prise Salz verrühren, Kresse darüberstreuen und zu den Talern servieren.",
+      "Airfryer: 180 °C, 12–14 Min. Ofen: 200 °C, 20–25 Min., einmal wenden."
+    ],
+    "tm6": [
+      "Karotten in groben Stücken in den Mixtopf: 4–5 Sek./Stufe 5 raspeln, ggf. nochmals 2 Sek./Stufe 5.",
+      "Couscous, Ei, Mehl, Salz und Chili zugeben: 20 Sek./Linkslauf/Stufe 2 (nicht zu lange, sonst wird die Masse matschig).",
+      "Taler von Hand formen und in der Pfanne oder im Airfryer braten wie klassisch."
+    ]
+  },
+  {
+    "id": "r025",
+    "name": "Butternut-Kürbis-Frischkäse-Nudeln",
+    "beschreibung": "Cremige Kürbissoße mit Frischkäse und Parmesan zu Nudeln, die Soße gelingt komplett im Thermomix.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 30,
+    "kategorie": "Hauptgericht",
+    "eignung": "✅ Soße komplett im TM6",
+    "zutaten": [
+      "200 g Nudeln",
+      "275 g Butternut-Kürbis",
+      "0,5 Zwiebel",
+      "1 Knoblauchzehe",
+      "0,5 EL Olivenöl",
+      "125 ml Gemüsebrühe",
+      "75 g Frischkäse",
+      "20 g Parmesan",
+      "Muskatnuss",
+      "Chiliflocken"
+    ],
+    "klassisch": [
+      "Zwiebel und Knoblauch fein würfeln und in Olivenöl glasig andünsten.",
+      "Kürbis klein würfeln und 2–3 Min. mitbraten.",
+      "Brühe, Salz, Pfeffer, Muskat und Chiliflocken zugeben und zugedeckt 15–20 Min. weich köcheln.",
+      "Frischkäse und Parmesan zugeben und mit dem Stabmixer cremig pürieren.",
+      "Nudeln nach Packungsangabe kochen und mit der Soße mischen."
+    ],
+    "tm6": [
+      "Zwiebel und Knoblauch in den Mixtopf: 5 Sek./Stufe 5.",
+      "Öl und Kürbisstücke zugeben: 6 Sek./Stufe 5.",
+      "Brühe, Salz, Pfeffer, Muskat und Chiliflocken zugeben: 15 Min./100 °C/Linkslauf/Stufe 1. Nudeln währenddessen im Topf kochen.",
+      "Frischkäse und Parmesan zugeben: 20 Sek./Stufe 8 pürieren (Messbecher aufsetzen, langsam hochschalten). Mit den Nudeln mischen."
+    ]
+  },
+  {
+    "id": "r026",
+    "name": "Butternut-Kürbissuppe mit Kokosmilch und Ingwer",
+    "beschreibung": "Cremige Kürbissuppe mit Kokosmilch, Ingwer und Curry, komplett im Thermomix gekocht.",
+    "portionen": 2,
+    "vorbereitung": 5,
+    "gesamt": 25,
+    "kategorie": "Suppe",
+    "eignung": "✅ Komplett im TM6",
+    "zutaten": [
+      "450 g Butternut-Kürbis",
+      "0,5 Zwiebel",
+      "1 Knoblauchzehe",
+      "0,5 Stück Ingwer",
+      "0,5 EL Öl",
+      "250 ml Gemüsebrühe",
+      "100 ml Kokosmilch",
+      "0,5 TL Currypulver"
+    ],
+    "klassisch": [
+      "Zwiebel, Knoblauch und Ingwer fein würfeln und in Öl 3 Min. andünsten.",
+      "Kürbisstücke und Brühe zugeben und zugedeckt ca. 20 Min. weich köcheln.",
+      "Kokosmilch, Salz, Pfeffer und Curry zugeben und mit dem Stabmixer cremig pürieren."
+    ],
+    "tm6": [
+      "Zwiebel, Knoblauch und Ingwer in den Mixtopf: 5 Sek./Stufe 5.",
+      "Öl zugeben: 3 Min./120 °C/Stufe 1 andünsten.",
+      "Kürbisstücke und Brühe zugeben: 18 Min./100 °C/Linkslauf/Stufe 1.",
+      "Kokosmilch, Salz, Pfeffer und Curry zugeben: 30 Sek., schrittweise auf Stufe 8–9 hochschalten (Messbecher aufsetzen)."
+    ]
+  },
+  {
+    "id": "r027",
+    "name": "Ofen-Butternut mit Feta und Honig",
+    "beschreibung": "Im Ofen gerösteter Butternut-Kürbis mit Feta, Honig und Knoblauch.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 35,
+    "kategorie": "Hauptgericht",
+    "eignung": "❌ Besser klassisch (Ofen)",
+    "zutaten": [
+      "700 g Butternut-Kürbis",
+      "150 g Feta",
+      "2 EL Olivenöl",
+      "1 EL Honig",
+      "1 Knoblauchzehe",
+      "Rosmarin oder Thymian"
+    ],
+    "klassisch": [
+      "Ofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen.",
+      "Kürbis waschen, halbieren, entkernen und mit Schale in ca. 2 cm dicke Spalten oder Würfel schneiden.",
+      "Mit Olivenöl, Salz, Pfeffer, Kräutern und angedrücktem Knoblauch mischen und auf einem Blech mit Backpapier verteilen.",
+      "Ca. 20 Min. backen, dann Feta darüberbröseln und mit Honig beträufeln.",
+      "Weitere 10–15 Min. backen, bis der Kürbis weich ist und der Feta leicht bräunt."
+    ],
+    "tm6": [
+      "Das Gericht beruht auf dem Rösten im Ofen und ist im TM6 nicht sinnvoll umsetzbar.",
+      "Optional Walnüsse hacken: 2 Sek./Stufe 5.",
+      "Sonst wie klassisch im Ofen zubereiten."
+    ]
   }
 ]
