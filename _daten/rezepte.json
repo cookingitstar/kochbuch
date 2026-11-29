@@ -1,18 +1,403 @@
 [
- {"id":"r001","name":"Feta-Linsen-Auflauf","beschreibung":"Cremiger High-Protein-Auflauf mit roten Linsen, Brokkoli, Tomaten und Feta.","portionen":4,"vorbereitung":5,"gesamt":65,"kategorie":"Hauptgericht","eignung":"🔶 Sehr gut im TM6 möglich (ca. 25 Min.)",
-  "zutaten":["250 g rote Linsen","200 g TK-Brokkoli","300 g Cherrytomaten","200 g passierte Tomaten","600 ml Gemüsebrühe","150 g Feta light","1 TL Olivenöl","1/2 TL Salz","1 TL Knoblauchpulver","1 TL Paprikapulver","1 TL Oregano","1 Prise Pfeffer","1 Prise Chiliflocken","1 Zitrone"],
-  "klassisch":["Ofen auf 200 °C Ober-/Unterhitze vorheizen.","Linsen abspülen und mit Brokkoli, Cherrytomaten und passierten Tomaten in eine große Auflaufform geben.","Brühe, Öl und Gewürze zugeben und vermischen.","Feta als Block obenauf legen, mit Alufolie abdecken und ca. 60 Min. backen.","Folie abnehmen, umrühren (bei Bedarf Brühe nachgießen), mit Zitronensaft abschmecken und den Feta leicht zerdrücken."],
-  "tm6":["Linsen abspülen. Linsen, passierte Tomaten, 500 ml Brühe, Öl und Gewürze in den Mixtopf geben: 12 Min./100 °C/Linkslauf/Stufe 1, Messbecher schräg.","Brokkoli und Cherrytomaten zugeben: 8–10 Min./100 °C/Linkslauf/Stufe 1.","Die Hälfte vom Feta zerbröselt zugeben: 20 Sek./Linkslauf/Stufe 1.","Mit Zitronensaft abschmecken, mit restlichem Feta servieren. Optional 10 Min. bei 220 °C Grill überbacken."]},
- {"id":"r002","name":"Döner-Kuchen","beschreibung":"Döner im Pizzateig aus der Kastenform, mit Joghurt-Dill-Soße.","portionen":4,"vorbereitung":15,"gesamt":40,"kategorie":"Hauptgericht","eignung":"🔶 TM6 für Soße und Zwiebel, backen im Ofen",
-  "zutaten":["300 g Dönerfleisch","1 rote Zwiebel","180 g Feta","400 g Pizzateig","6 EL Joghurt","2 EL Mayonnaise","1 Knoblauchzehe","3 Stiele Dill","1 TL Agavendicksaft","1 Zitrone","1 Prise Salz","1 Prise Pfeffer","1 Ei","1 EL Sesam"],
-  "klassisch":["Ofen auf 220 °C Ober-/Unterhitze vorheizen. Kastenform mit Pizzateig auslegen, Seiten überstehen lassen.","Soße aus Joghurt, Mayo, gepresstem Knoblauch, gehacktem Dill, Zitronensaft, Agavendicksaft, Salz und Pfeffer anrühren.","Zwiebel in Ringe schneiden, Feta zerbröseln.","Fleisch, Zwiebeln, Feta und Soße einschichten, Teigseiten darüberschlagen und verschließen.","Mit Eigelb bestreichen, mit Sesam bestreuen und 20 Min. backen. 5 Min. ruhen lassen."],
-  "tm6":["Knoblauch und Dill in den Mixtopf: 3 Sek./Stufe 7.","Joghurt, Mayo, Zitronensaft, Agavendicksaft, Salz, Pfeffer zugeben: 10 Sek./Stufe 3, umfüllen.","Zwiebel halbiert in den Mixtopf: 3 Sek./Stufe 4.","TK-Döner vorher in der Pfanne anbraten. Weiter wie klassisch ab dem Einschichten."]},
- {"id":"r003","name":"Linsen-Couscous-Pfanne","beschreibung":"Vegane One-Pot-Pfanne mit roten Linsen, Couscous, Tomaten und Walnüssen.","portionen":3,"vorbereitung":5,"gesamt":25,"kategorie":"Hauptgericht","eignung":"✅ Komplett im TM6",
-  "zutaten":["100 g rote Linsen","120 g Vollkorn-Couscous","200 g Cherrytomaten","400 ml passierte Tomaten","250 ml Gemüsebrühe","1 TL Knoblauchpulver","2 TL Oregano","1 TL Paprikapulver","1 Prise Salz","1 Prise Pfeffer","2 EL Hefeflocken","1 EL Olivenöl","1 Handvoll Basilikum","1 Handvoll Walnüsse"],
-  "klassisch":["Cherrytomaten halbieren, Linsen abspülen.","Alles außer Hefeflocken, Basilikum, Walnüssen und der Hälfte des Öls in eine große Pfanne geben, 150 ml Brühe zugießen.","Abgedeckt bei niedriger bis mittlerer Hitze 15–20 Min. köcheln, bei Bedarf Flüssigkeit nachgießen.","Hefeflocken, Basilikum, gehackte Walnüsse und restliches Öl unterrühren."],
-  "tm6":["Walnüsse 3 Sek./Stufe 5 hacken, umfüllen.","Linsen, passierte Tomaten, 250 ml Brühe, halbes Öl und Gewürze: 10 Min./100 °C/Linkslauf/Stufe 1.","Halbierte Cherrytomaten zugeben: 4 Min./100 °C/Linkslauf/Stufe 1.","Couscous zugeben: 1 Min./100 °C/Linkslauf/Stufe 1, dann 5 Min. geschlossen quellen lassen.","Hefeflocken und restliches Öl: 15 Sek./Linkslauf/Stufe 1. Mit Basilikum und Walnüssen servieren."]},
- {"id":"r004","name":"Street Corn Sweet Potato Bowl","beschreibung":"High-Protein-Bowl mit gerösteter Süßkartoffel, Rinderhack und cremigem Street-Corn-Salat.","portionen":2,"vorbereitung":10,"gesamt":25,"kategorie":"Hauptgericht","eignung":"🔶 TM6 für Hack und Corn-Mischung, Süßkartoffel im Airfryer",
-  "zutaten":["400 g Süßkartoffel","300 g Rinderhack","200 g Mais","100 g gelbe Paprika","80 g Skyr","2 EL saure Sahne","1 EL Öl","2 Frühlingszwiebeln","1 Bund Koriander","1 Prise Salz","1 Prise Pfeffer","1 TL Knoblauchpulver","1 TL Kreuzkümmel","1 TL Paprikapulver edelsüß"],
-  "klassisch":["Süßkartoffel würfeln, mit Öl mischen und bei 200 °C 15–20 Min. im Airfryer garen (Ofen: 200 °C Umluft ca. 25 Min.).","Hack ohne Öl krümelig anbraten, mit Salz, Pfeffer, Kreuzkümmel, Knoblauch- und Paprikapulver würzen.","Mais, gewürfelte Paprika, Skyr, saure Sahne, Frühlingszwiebel, Koriander, Salz, Pfeffer und Knoblauchpulver mischen.","Süßkartoffel, Hack und Corn-Mischung in Schüsseln schichten."],
-  "tm6":["Süßkartoffel im Airfryer oder Ofen garen.","Paprika, Frühlingszwiebel, Koriander: 3 Sek./Stufe 4.","Mais, Skyr, saure Sahne, Gewürze zugeben: 15 Sek./Linkslauf/Stufe 2, umfüllen, Mixtopf ausspülen.","Hack mit Anbraten-Modus 160 °C 6–8 Min. (oder 10 Min./Varoma/Linkslauf/Stufe 1 ohne Messbecher), Gewürze zugeben: 20 Sek./Linkslauf/Stufe 1.","Anrichten wie klassisch."]}
+ {
+  "id": "r001",
+  "name": "Feta-Linsen-Auflauf",
+  "beschreibung": "Cremiger High-Protein-Auflauf mit roten Linsen, Brokkoli, Tomaten und Feta.",
+  "portionen": 4,
+  "vorbereitung": 5,
+  "gesamt": 65,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 Sehr gut im TM6 möglich (ca. 25 Min.)",
+  "zutaten": [
+   "250 g rote Linsen",
+   "200 g TK-Brokkoli",
+   "300 g Cherrytomaten",
+   "200 g passierte Tomaten",
+   "600 ml Gemüsebrühe",
+   "150 g Feta light",
+   "1 TL Olivenöl",
+   "1/2 TL Salz",
+   "1 TL Knoblauchpulver",
+   "1 TL Paprikapulver",
+   "1 TL Oregano",
+   "1 Prise Pfeffer",
+   "1 Prise Chiliflocken",
+   "1 Zitrone"
+  ],
+  "klassisch": [
+   "Ofen auf 200 °C Ober-/Unterhitze vorheizen.",
+   "Linsen abspülen und mit Brokkoli, Cherrytomaten und passierten Tomaten in eine große Auflaufform geben.",
+   "Brühe, Öl und Gewürze zugeben und vermischen.",
+   "Feta als Block obenauf legen, mit Alufolie abdecken und ca. 60 Min. backen.",
+   "Folie abnehmen, umrühren (bei Bedarf Brühe nachgießen), mit Zitronensaft abschmecken und den Feta leicht zerdrücken."
+  ],
+  "tm6": [
+   "Linsen abspülen. Linsen, passierte Tomaten, 500 ml Brühe, Öl und Gewürze in den Mixtopf geben: 12 Min./100 °C/Linkslauf/Stufe 1, Messbecher schräg.",
+   "Brokkoli und Cherrytomaten zugeben: 8–10 Min./100 °C/Linkslauf/Stufe 1.",
+   "Die Hälfte vom Feta zerbröselt zugeben: 20 Sek./Linkslauf/Stufe 1.",
+   "Mit Zitronensaft abschmecken, mit restlichem Feta servieren. Optional 10 Min. bei 220 °C Grill überbacken."
+  ]
+ },
+ {
+  "id": "r002",
+  "name": "Döner-Kuchen",
+  "beschreibung": "Döner im Pizzateig aus der Kastenform, mit Joghurt-Dill-Soße.",
+  "portionen": 4,
+  "vorbereitung": 15,
+  "gesamt": 40,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 für Soße und Zwiebel, backen im Ofen",
+  "zutaten": [
+   "300 g Dönerfleisch",
+   "1 rote Zwiebel",
+   "180 g Feta",
+   "400 g Pizzateig",
+   "6 EL Joghurt",
+   "2 EL Mayonnaise",
+   "1 Knoblauchzehe",
+   "3 Stiele Dill",
+   "1 TL Agavendicksaft",
+   "1 Zitrone",
+   "1 Prise Salz",
+   "1 Prise Pfeffer",
+   "1 Ei",
+   "1 EL Sesam"
+  ],
+  "klassisch": [
+   "Ofen auf 220 °C Ober-/Unterhitze vorheizen. Kastenform mit Pizzateig auslegen, Seiten überstehen lassen.",
+   "Soße aus Joghurt, Mayo, gepresstem Knoblauch, gehacktem Dill, Zitronensaft, Agavendicksaft, Salz und Pfeffer anrühren.",
+   "Zwiebel in Ringe schneiden, Feta zerbröseln.",
+   "Fleisch, Zwiebeln, Feta und Soße einschichten, Teigseiten darüberschlagen und verschließen.",
+   "Mit Eigelb bestreichen, mit Sesam bestreuen und 20 Min. backen. 5 Min. ruhen lassen."
+  ],
+  "tm6": [
+   "Knoblauch und Dill in den Mixtopf: 3 Sek./Stufe 7.",
+   "Joghurt, Mayo, Zitronensaft, Agavendicksaft, Salz, Pfeffer zugeben: 10 Sek./Stufe 3, umfüllen.",
+   "Zwiebel halbiert in den Mixtopf: 3 Sek./Stufe 4.",
+   "TK-Döner vorher in der Pfanne anbraten. Weiter wie klassisch ab dem Einschichten."
+  ]
+ },
+ {
+  "id": "r003",
+  "name": "Linsen-Couscous-Pfanne",
+  "beschreibung": "Vegane One-Pot-Pfanne mit roten Linsen, Couscous, Tomaten und Walnüssen.",
+  "portionen": 3,
+  "vorbereitung": 5,
+  "gesamt": 25,
+  "kategorie": "Hauptgericht",
+  "eignung": "✅ Komplett im TM6",
+  "zutaten": [
+   "100 g rote Linsen",
+   "120 g Vollkorn-Couscous",
+   "200 g Cherrytomaten",
+   "400 ml passierte Tomaten",
+   "250 ml Gemüsebrühe",
+   "1 TL Knoblauchpulver",
+   "2 TL Oregano",
+   "1 TL Paprikapulver",
+   "1 Prise Salz",
+   "1 Prise Pfeffer",
+   "2 EL Hefeflocken",
+   "1 EL Olivenöl",
+   "1 Handvoll Basilikum",
+   "1 Handvoll Walnüsse"
+  ],
+  "klassisch": [
+   "Cherrytomaten halbieren, Linsen abspülen.",
+   "Alles außer Hefeflocken, Basilikum, Walnüssen und der Hälfte des Öls in eine große Pfanne geben, 150 ml Brühe zugießen.",
+   "Abgedeckt bei niedriger bis mittlerer Hitze 15–20 Min. köcheln, bei Bedarf Flüssigkeit nachgießen.",
+   "Hefeflocken, Basilikum, gehackte Walnüsse und restliches Öl unterrühren."
+  ],
+  "tm6": [
+   "Walnüsse 3 Sek./Stufe 5 hacken, umfüllen.",
+   "Linsen, passierte Tomaten, 250 ml Brühe, halbes Öl und Gewürze: 10 Min./100 °C/Linkslauf/Stufe 1.",
+   "Halbierte Cherrytomaten zugeben: 4 Min./100 °C/Linkslauf/Stufe 1.",
+   "Couscous zugeben: 1 Min./100 °C/Linkslauf/Stufe 1, dann 5 Min. geschlossen quellen lassen.",
+   "Hefeflocken und restliches Öl: 15 Sek./Linkslauf/Stufe 1. Mit Basilikum und Walnüssen servieren."
+  ]
+ },
+ {
+  "id": "r004",
+  "name": "Street Corn Sweet Potato Bowl",
+  "beschreibung": "High-Protein-Bowl mit gerösteter Süßkartoffel, Rinderhack und cremigem Street-Corn-Salat.",
+  "portionen": 2,
+  "vorbereitung": 10,
+  "gesamt": 25,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 für Hack und Corn-Mischung, Süßkartoffel im Airfryer",
+  "zutaten": [
+   "400 g Süßkartoffel",
+   "300 g Rinderhack",
+   "200 g Mais",
+   "100 g gelbe Paprika",
+   "80 g Skyr",
+   "2 EL saure Sahne",
+   "1 EL Öl",
+   "2 Frühlingszwiebeln",
+   "1 Bund Koriander",
+   "1 Prise Salz",
+   "1 Prise Pfeffer",
+   "1 TL Knoblauchpulver",
+   "1 TL Kreuzkümmel",
+   "1 TL Paprikapulver edelsüß"
+  ],
+  "klassisch": [
+   "Süßkartoffel würfeln, mit Öl mischen und bei 200 °C 15–20 Min. im Airfryer garen (Ofen: 200 °C Umluft ca. 25 Min.).",
+   "Hack ohne Öl krümelig anbraten, mit Salz, Pfeffer, Kreuzkümmel, Knoblauch- und Paprikapulver würzen.",
+   "Mais, gewürfelte Paprika, Skyr, saure Sahne, Frühlingszwiebel, Koriander, Salz, Pfeffer und Knoblauchpulver mischen.",
+   "Süßkartoffel, Hack und Corn-Mischung in Schüsseln schichten."
+  ],
+  "tm6": [
+   "Süßkartoffel im Airfryer oder Ofen garen.",
+   "Paprika, Frühlingszwiebel, Koriander: 3 Sek./Stufe 4.",
+   "Mais, Skyr, saure Sahne, Gewürze zugeben: 15 Sek./Linkslauf/Stufe 2, umfüllen, Mixtopf ausspülen.",
+   "Hack mit Anbraten-Modus 160 °C 6–8 Min. (oder 10 Min./Varoma/Linkslauf/Stufe 1 ohne Messbecher), Gewürze zugeben: 20 Sek./Linkslauf/Stufe 1.",
+   "Anrichten wie klassisch."
+  ]
+ },
+ {
+  "id": "r005",
+  "name": "Quinoa-Spinat-Wraps",
+  "beschreibung": "Glutenfreie, vegane Wraps aus Quinoa und Spinat.",
+  "portionen": 2,
+  "vorbereitung": 5,
+  "gesamt": 25,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 für den Teig, Ausbacken in der Pfanne",
+  "zutaten": [
+   "110 g Quinoa",
+   "220 ml Wasser",
+   "30 g Spinat",
+   "1 Knoblauchzehe",
+   "1 Prise Salz",
+   "1 TL Öl"
+  ],
+  "klassisch": [
+   "Quinoa gründlich abspülen.",
+   "Quinoa, Wasser, Spinat, Knoblauch und Salz im Mixer glatt mixen.",
+   "Wenig Öl in der Pfanne erhitzen, je eine Kelle Teig dünn verstreichen.",
+   "Wenden, wenn die Oberfläche trocken aussieht (3–4 Min.), kurz fertig backen und füllen."
+  ],
+  "tm6": [
+   "Quinoa abspülen. Knoblauch 3 Sek./Stufe 5.",
+   "Spinat, Wasser, Quinoa, Salz: 1 Min./Stufe 10, runterschieben, 30 Sek./Stufe 10.",
+   "10 Min. ruhen lassen, dann in der Pfanne ausbacken."
+  ]
+ },
+ {
+  "id": "r006",
+  "name": "Feta-Linsen-Auflauf mit Oliven und Spinat",
+  "beschreibung": "Mediterraner Linsenauflauf mit Feta, Oliven, getrockneten Tomaten und Spinat.",
+  "portionen": 4,
+  "vorbereitung": 10,
+  "gesamt": 45,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 für die Linsen, Feta im Ofen",
+  "zutaten": [
+   "150 g rote Linsen",
+   "375 ml Gemüsebrühe",
+   "200 g Feta",
+   "150 g Cherrytomaten",
+   "50 g Oliven",
+   "7 getrocknete Tomaten in Öl",
+   "2 EL Öl",
+   "1 Prise Salz",
+   "60 g Blattspinat"
+  ],
+  "klassisch": [
+   "Ofen auf 200 °C Ober-/Unterhitze vorheizen.",
+   "Gewaschene Linsen in eine Auflaufform geben, Brühe angießen.",
+   "Feta mittig daraufsetzen, Tomaten, Oliven und getrocknete Tomaten verteilen, salzen und mit Öl beträufeln.",
+   "30–35 Min. backen.",
+   "Spinat unterheben, zusammenfallen lassen, alles vermengen."
+  ],
+  "tm6": [
+   "Getrocknete Tomaten und Oliven 3 Sek./Stufe 4, umfüllen.",
+   "Linsen, 300 ml Brühe, Salz: 15 Min./100 °C/Linkslauf/Stufe 1.",
+   "Halbierte Cherrytomaten, Oliven-Mix und Öl: 1 Min./Linkslauf/Stufe 1.",
+   "In eine Form geben, Feta daraufsetzen, 10–12 Min. bei 200 °C überbacken. Spinat unterheben."
+  ]
+ },
+ {
+  "id": "r007",
+  "name": "Spinat-Frischkäse-Lasagne",
+  "beschreibung": "Vegetarische Lasagne ohne Béchamel mit Rahmspinat und körnigem Frischkäse.",
+  "portionen": 4,
+  "vorbereitung": 15,
+  "gesamt": 50,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 nur zum Anrühren",
+  "zutaten": [
+   "250 g körniger Frischkäse",
+   "450 g TK-Rahmspinat",
+   "2 Eier",
+   "250 g geriebener Käse",
+   "1 Prise Salz",
+   "1 Prise Pfeffer",
+   "6 Lasagneplatten"
+  ],
+  "klassisch": [
+   "Spinat auftauen, Ofen auf 200 °C Ober-/Unterhitze vorheizen.",
+   "Spinat, Eier, Frischkäse, Salz, Pfeffer und die Hälfte des Käses mischen.",
+   "Spinatmasse und Lasagneplatten abwechselnd schichten, mit Spinatmasse enden.",
+   "Restlichen Käse darüberstreuen und 35 Min. backen."
+  ],
+  "tm6": [
+   "Aufgetauten Spinat, Eier, Frischkäse, Salz, Pfeffer: 20 Sek./Linkslauf/Stufe 2 mit Rühraufsatz.",
+   "Halben Käse zugeben: 10 Sek./Linkslauf/Stufe 2.",
+   "Schichten und 35 Min. bei 200 °C im Ofen backen."
+  ]
+ },
+ {
+  "id": "r008",
+  "name": "Linsen-Apfel-Porridge",
+  "beschreibung": "Gebackenes veganes Frühstück mit roten Linsen, Haferflocken und Apfel.",
+  "portionen": 4,
+  "vorbereitung": 10,
+  "gesamt": 80,
+  "kategorie": "Frühstück",
+  "eignung": "🔶 TM6 nur zum Mixen, Backen im Ofen",
+  "zutaten": [
+   "160 g rote Linsen",
+   "90 g Haferflocken",
+   "2 Äpfel",
+   "600 ml Pflanzenmilch",
+   "1 EL Zimt-Proteinpulver",
+   "2 EL Dattelzucker",
+   "2 EL Mandelmus",
+   "1 TL Vanillepulver",
+   "200 g pflanzlicher Joghurt",
+   "1 TL Zimt"
+  ],
+  "klassisch": [
+   "Linsen 2 Std. oder über Nacht einweichen, abspülen.",
+   "Ofen auf 200 °C Ober-/Unterhitze vorheizen, Äpfel würfeln.",
+   "Alle Zutaten außer Joghurt und Zimt in einer Auflaufform mischen.",
+   "60 Min. backen, mit Joghurt, Zimt und Mandelmus servieren."
+  ],
+  "tm6": [
+   "Äpfel geviertelt 3 Sek./Stufe 4.",
+   "Eingeweichte Linsen und restliche Zutaten (außer Topping): 20 Sek./Linkslauf/Stufe 2 mit Rühraufsatz.",
+   "In eine Form füllen und 60 Min. bei 200 °C backen."
+  ]
+ },
+ {
+  "id": "r009",
+  "name": "Tiramisu Oats",
+  "beschreibung": "High-Protein-Overnight-Oats mit Kaffee, Skyr und Kakao.",
+  "portionen": 1,
+  "vorbereitung": 5,
+  "gesamt": 5,
+  "kategorie": "Frühstück",
+  "eignung": "❌ Kein Kochen nötig",
+  "zutaten": [
+   "50 g Haferflocken",
+   "175 g Skyr Vanille",
+   "30 g Kaffee-Proteinpulver",
+   "15 g Chiasamen",
+   "7 g Backkakao",
+   "150 ml Kaffee"
+  ],
+  "klassisch": [
+   "Haferflocken, Chiasamen, Proteinpulver und abgekühlten Kaffee verrühren.",
+   "Mindestens 3 Std., besser über Nacht, kühl stellen.",
+   "Mit Skyr toppen und Kakao darübersieben."
+  ],
+  "tm6": [
+   "Für größere Mengen: Haferflocken, Chia, Proteinpulver, Kaffee 20 Sek./Linkslauf/Stufe 2.",
+   "In Gläser füllen, kühl stellen, Skyr und Kakao zum Servieren."
+  ]
+ },
+ {
+  "id": "r010",
+  "name": "Rote-Linsen-Patties",
+  "beschreibung": "Vegane Bratlinge aus roten Linsen, ideal für Burger und Bowls.",
+  "portionen": 3,
+  "vorbereitung": 15,
+  "gesamt": 30,
+  "kategorie": "Hauptgericht",
+  "eignung": "✅ Teig im TM6, Braten in Pfanne oder Airfryer",
+  "zutaten": [
+   "200 g rote Linsen",
+   "1 rote Zwiebel",
+   "2 Knoblauchzehen",
+   "10 g Petersilie",
+   "4 EL Mehl",
+   "1 Prise Salz",
+   "1 Prise Pfeffer",
+   "1 TL Kreuzkümmel",
+   "1 TL Paprikapulver edelsüß",
+   "1 EL Tomatenmark",
+   "2 EL Öl"
+  ],
+  "klassisch": [
+   "Linsen 3–4 Std. einweichen, abspülen.",
+   "Zwiebel, Knoblauch und Petersilie hacken.",
+   "Alles außer Öl zu einem leicht stückigen Teig mixen und 6 Patties formen.",
+   "In Öl je Seite 4–5 Min. braten (Airfryer: 180 °C, 12–15 Min.)."
+  ],
+  "tm6": [
+   "Zwiebel und Knoblauch 3 Sek./Stufe 5, Petersilie 3 Sek./Stufe 7.",
+   "Linsen, Mehl, Gewürze, Tomatenmark: 10–15 Sek./Stufe 5–6, leicht stückig lassen.",
+   "Patties formen und in Pfanne oder Airfryer garen."
+  ]
+ },
+ {
+  "id": "r011",
+  "name": "Haferflocken-Chia-Wraps",
+  "beschreibung": "Vegane Wraps aus nur drei Zutaten.",
+  "portionen": 2,
+  "vorbereitung": 5,
+  "gesamt": 30,
+  "kategorie": "Hauptgericht",
+  "eignung": "🔶 TM6 für den Teig, Ausbacken in der Pfanne",
+  "zutaten": [
+   "170 g Haferflocken",
+   "10 g Chiasamen",
+   "500 ml Wasser",
+   "1 Prise Salz",
+   "1 TL Öl"
+  ],
+  "klassisch": [
+   "Haferflocken, Chiasamen, Wasser und Salz im Mixer glatt pürieren.",
+   "15 Min. quellen lassen, bei Bedarf Wasser einrühren.",
+   "In einer beschichteten Pfanne dünn verstreichen und beidseitig goldbraun backen."
+  ],
+  "tm6": [
+   "Alle Zutaten 1 Min./Stufe 10, bei Bedarf 20 Sek./Stufe 10 nachmixen.",
+   "15 Min. quellen lassen, bei Bedarf Wasser zugeben: 10 Sek./Linkslauf/Stufe 3.",
+   "In der Pfanne ausbacken."
+  ]
+ },
+ {
+  "id": "r012",
+  "name": "Kartoffel-Käse-Ei-Pfanne",
+  "beschreibung": "Schnelle One-Pan-Pfanne mit Kartoffelscheiben, Ei und Cheddar.",
+  "portionen": 2,
+  "vorbereitung": 5,
+  "gesamt": 20,
+  "kategorie": "Hauptgericht",
+  "eignung": "❌ Besser in der Pfanne",
+  "zutaten": [
+   "2 Kartoffeln",
+   "4 Eier",
+   "100 g Cheddar",
+   "9 Cherrytomaten",
+   "10 g Petersilie",
+   "2 Prisen Salz",
+   "2 Prisen Chiliflocken",
+   "1 TL Olivenöl"
+  ],
+  "klassisch": [
+   "Kartoffeln dünn schneiden, Eier mit Salz und Chili verquirlen, Käse reiben, Tomaten schneiden, Petersilie hacken.",
+   "Kartoffeln in wenig Öl bei mittlerer Hitze beidseitig goldbraun garen.",
+   "Eier darübergießen, Cheddar, Tomaten und Petersilie darauf verteilen.",
+   "Mit Deckel ca. 5 Min. garen, bis die Eier gestockt sind."
+  ],
+  "tm6": [
+   "Cheddar 8 Sek./Stufe 7 reiben, umfüllen. Petersilie 3 Sek./Stufe 7.",
+   "Optional Kartoffelscheiben im Varoma 12–15 Min./Varoma/Stufe 1 vorgaren.",
+   "Fertigstellen in der Pfanne wie klassisch."
+  ]
+ }
 ]
