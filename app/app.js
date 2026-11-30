@@ -1,5 +1,6 @@
 "use strict";
 // Kochbuch-App: Suche nach vorhandenen Zutaten, Rezeptansicht mit Portionsrechner.
+// Der Wochenplan steckt in plan.js.
 // Die Daten kommen aus daten.json (erzeugt von _daten/bauen.py).
 
 const DATA_URL = "daten.json";
@@ -133,7 +134,7 @@ function renderListe() {
     </div>
     <p class="muted" id="count">${anz(treffer.length)}${activeTokens().length ? " gefunden" : ""}</p>
     <div id="liste">${treffer.map(karte).join("") || '<p class="muted">Nichts gefunden. Probier eine andere Zutat oder lockere die Filter.</p>'}</div>`;
-  $app.innerHTML = `${kopf}
+  $app.innerHTML = `${pickBanner()}${kopf}
     <label class="sr" for="q">Zutaten</label>
     <div class="search">${tags}<input id="q" type="search" enterkeyhint="done" autocomplete="off" autocapitalize="none"
       placeholder="${esc(platz)}" value="${esc(state.draft)}"></div>${liste}`;
@@ -180,7 +181,8 @@ function karte({ r, treffer, fehlt }) {
     if (fehlt.length) info += `<br><span class="miss">Fehlt: ${fehlt.slice(0, 4).map(z => esc(z.name)).join(", ")}${fehlt.length > 4 ? ` +${fehlt.length - 4}` : ""}</span>`;
     else info += `<br><span class="ok">Alles da!</span>`;
   }
-  return `<a class="card" style="${katStil(r.kategorie)}" href="#/${r.id}"><b>${esc(r.name)}</b><br><span class="bd">${katText(r.kategorie)}</span><span class="muted">${r.gesamt} Min. · ${esc(r.eignung)}</span>${info}</a>`;
+  const ziel = planState.pick ? `href="#/" data-pick="${r.id}"` : `href="#/${r.id}"`;
+  return `<a class="card" style="${katStil(r.kategorie)}" ${ziel}><b>${esc(r.name)}</b><br><span class="bd">${katText(r.kategorie)}</span><span class="muted">${r.gesamt} Min. · ${esc(r.eignung)}</span>${info}</a>`;
 }
 
 let wakeLock = null;
@@ -204,6 +206,7 @@ function renderRezept(id) {
       <span>${state.portionen.n} ${state.portionen.n === 1 ? "Portion" : "Portionen"}</span>
       <button data-p="1" aria-label="Eine Portion mehr">+</button></div>
       </div>
+    <button class="planbtn" id="plan-btn"><span class="ico">📅</span><span>Zum Wochenplan hinzufügen</span></button>
     <a class="bring" id="bring" href="${esc(bringLink(r, state.portionen.n))}" target="_blank" rel="noopener">
       <span class="ico">🛒</span><span><b>Zutaten an Bring! senden</b><small>Öffnet die Zutaten für ${state.portionen.n} ${state.portionen.n === 1 ? "Portion" : "Portionen"} in deiner Bring!-App</small></span></a>
     <p class="row weiter"><button class="pill" id="share-link">🔗 Link teilen</button><button class="pill" id="share-text">📋 Zutaten als Text</button></p>
@@ -215,6 +218,7 @@ function renderRezept(id) {
   window.scrollTo(0, 0);
   $app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { state.portionen.n = Math.max(1, Math.min(24, state.portionen.n + +b.dataset.p)); renderRezept(id); });
   $app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { state.tab.v = b.dataset.tab; renderRezept(id); window.scrollTo(0, window.scrollY); });
+  document.getElementById("plan-btn").onclick = () => oeffneSheet(r, state.portionen.n);
   document.getElementById("share-link").onclick = () => linkTeilen(r);
   document.getElementById("share-text").onclick = () => teilen(r, faktor);
   document.getElementById("wake").onclick = toggleWake;
@@ -249,9 +253,16 @@ async function toggleWake() {
 
 // ---------- Start ----------
 function route() {
-  const id = (location.hash.match(/^#\/(r\d+)/) || [])[1];
-  if (id) renderRezept(id); else { renderListe(); }
-  document.title = id ? (state.daten.find(r => r.id === id) || {}).name + " · Kochbuch" : "Kochbuch";
+  const h = location.hash;
+  const id = (h.match(/^#\/(r\d+)/) || [])[1];
+  if (typeof closeSheet === "function") closeSheet();
+  if (id) renderRezept(id);
+  else if (h.startsWith("#/plan")) { renderPlan(); window.scrollTo(0, 0); }
+  else if (h.startsWith("#/einkauf")) { renderEinkauf(); window.scrollTo(0, 0); }
+  else renderListe();
+  updateNav();
+  const titel = id ? (state.daten.find(r => r.id === id) || {}).name : h.startsWith("#/plan") ? "Wochenplan" : h.startsWith("#/einkauf") ? "Einkaufsliste" : "";
+  document.title = titel ? titel + " · Kochbuch" : "Kochbuch";
 }
 
 // In der Android-App (Capacitor) kommen die Rezepte frisch von GitHub Pages;
