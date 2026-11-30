@@ -896,5 +896,47 @@
       "Optional Walnüsse hacken: 2 Sek./Stufe 5.",
       "Sonst wie klassisch im Ofen zubereiten."
     ]
+  },
+  {
+    "id": "r028",
+    "name": "Rainbow-Salad",
+    "beschreibung": "Bunter, knackiger Salat aus Rotkohl, Brokkoli, Apfel und Paprika mit Granatapfel, Pekannüssen und Senf-Honig-Dressing.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 25,
+    "kategorie": "Salat",
+    "eignung": "🔶 TM6 nur zum Zerkleinern und fürs Dressing",
+    "zutaten": [
+      "¼ Rotkohl",
+      "½ kleiner Brokkoli",
+      "1 rote Zwiebel",
+      "½ Apfel",
+      "½ rote Paprika",
+      "1 Handvoll Granatapfelkerne",
+      "½ Handvoll Petersilie",
+      "½ Handvoll Pekannüsse",
+      "4 EL Olivenöl",
+      "1½ EL Apfelessig",
+      "½ EL milder Balsamico",
+      "1 TL Senf",
+      "1 TL Honig",
+      "½ TL Salz",
+      "¼ TL Pfeffer",
+      "1 Prise Zimt",
+      "1 Prise Muskat"
+    ],
+    "klassisch": [
+      "Rotkohl, Brokkoli (Stiel mitverwenden), Zwiebel, Apfel und Paprika sehr fein würfeln.",
+      "Petersilie und Pekannüsse hacken.",
+      "Dressing-Zutaten in einer großen Schüssel verrühren.",
+      "Alles mit den Granatapfelkernen vermengen und 10–15 Min. ziehen lassen."
+    ],
+    "tm6": [
+      "Dressing-Zutaten in den Mixtopf: 20 Sek./Stufe 3, in eine große Schüssel umfüllen.",
+      "Petersilie und Pekannüsse: 3 Sek./Stufe 5, zum Dressing geben.",
+      "Zwiebel: 3 Sek./Stufe 5, zum Dressing geben.",
+      "Rotkohl, Brokkoli, Paprika und Apfel in Chargen je 3 Sek./Stufe 4 zerkleinern (nicht zu fein).",
+      "Alles mit den Granatapfelkernen vermengen und 10–15 Min. ziehen lassen."
+    ]
   }
 ]
