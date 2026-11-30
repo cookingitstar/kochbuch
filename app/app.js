@@ -1,0 +1,216 @@
+"use strict";
+// Kochbuch-App: Suche nach vorhandenen Zutaten, Rezeptansicht mit Portionsrechner.
+// Die Daten kommen aus daten.json (erzeugt von _daten/bauen.py).
+
+const DATA_URL = "daten.json";
+const LS_KEY = "kochbuch-daten";
+
+// Gleichbedeutende Wörter (kleingeschrieben). Jede Gruppe zählt als dieselbe Zutat.
+const SYNONYME = [
+  ["ei", "eier"], ["möhre", "möhren", "karotte", "karotten"], ["feta", "schafskäse", "hirtenkäse"],
+  ["hähnchen", "hühnchen", "huhn", "chicken", "geflügel"], ["hack", "hackfleisch", "rinderhack"],
+  ["kartoffel", "kartoffeln"], ["tomate", "tomaten"], ["zwiebel", "zwiebeln"],
+  ["haferflocken", "hafer", "oats", "haferflocke"], ["süßkartoffel", "süsskartoffel", "süßkartoffeln"],
+  ["spinat", "blattspinat"], ["knoblauch", "knoblauchzehe", "knoblauchzehen"], ["gurke", "gurken"],
+  ["linse", "linsen"], ["bohne", "bohnen"], ["apfel", "äpfel"], ["zitrone", "zitronen"],
+  ["frischkäse", "frischkaese"], ["joghurt", "jogurt"], ["käse", "kaese"],
+];
+const SYN = new Map();
+SYNONYME.forEach((g, i) => g.forEach(w => SYN.set(w, i)));
+
+const state = { daten: [], tokens: [], draft: "", kat: "", tm6: false, zeit: 0, tab: null, portionen: null };
+const $app = document.getElementById("app");
+
+const norm = s => s.toLowerCase().replace(/ß/g, "ß").trim();
+const words = s => norm(s).split(/[^a-zäöüß0-9]+/).filter(Boolean);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Passt ein Suchwort (t) auf ein Wort einer Zutat (w)?
+function wordMatch(t, w) {
+  if (t === w) return true;
+  if (SYN.has(t) && SYN.get(t) === SYN.get(w)) return true;
+  if (t.length < 4) return false;
+  return w.includes(t) || (w.length >= 4 && t.includes(w)); // "bohne" ↔ "Kidneybohnen"
+}
+// Passt der ganze Suchbegriff auf eine Zutat? Bei mehreren Wörtern müssen alle vorkommen.
+function matches(token, zutat) {
+  const zw = words(zutat.name);
+  return words(token).every(t => zw.some(w => wordMatch(t, w)));
+}
+const activeTokens = () => state.tokens.concat(state.draft.trim() ? [state.draft.trim()] : []);
+
+function suche() {
+  const tokens = activeTokens();
+  let list = state.daten.map(r => {
+    const treffer = tokens.filter(t => r.zutaten.some(z => matches(t, z)));
+    const fehlt = r.zutaten.filter(z => !z.basis && !tokens.some(t => matches(t, z)));
+    return { r, treffer, fehlt };
+  });
+  if (state.kat) list = list.filter(x => x.r.kategorie === state.kat);
+  if (state.tm6) list = list.filter(x => x.r.tm6stufe !== "nein");
+  if (state.zeit) list = list.filter(x => x.r.gesamt <= state.zeit);
+  if (tokens.length) {
+    list = list.filter(x => x.treffer.length);
+    list.sort((a, b) => b.treffer.length - a.treffer.length || a.fehlt.length - b.fehlt.length || a.r.gesamt - b.r.gesamt);
+  } else {
+    list.sort((a, b) => a.r.name.localeCompare(b.r.name, "de"));
+  }
+  return list;
+}
+
+// ---------- Mengen formatieren ----------
+const BRUCH = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+function zahl(v, einheit) {
+  if (einheit === "g" || einheit === "ml") {
+    if (v >= 20) return String(Math.round(v / 5) * 5);
+    return String(Math.round(v * 10) / 10).replace(".", ",");
+  }
+  const q = Math.round(v * 4) / 4 || 0.25;
+  const ganz = Math.floor(q), rest = q - ganz;
+  return (ganz ? String(ganz) : "") + (rest ? (ganz ? "" : "") + BRUCH[rest] : "");
+}
+const EINHEIT_PL = { Prise: "Prisen", Glas: "Gläser", Stiel: "Stiele" };
+function zutatText(z, faktor) {
+  if (z.menge == null) return z.text;
+  const v = z.menge * faktor;
+  const mehr = v > 1.01;
+  let name = z.name, einheit = z.einheit;
+  if (einheit) { if (mehr && EINHEIT_PL[einheit]) einheit = EINHEIT_PL[einheit]; }
+  else if (mehr && z.plural) name = z.plural;
+  return [zahl(v, z.einheit), einheit, name].filter(Boolean).join(" ");
+}
+
+// ---------- Ansichten ----------
+function renderListe() {
+  const kategorien = [...new Set(state.daten.map(r => r.kategorie))].sort();
+  const treffer = suche();
+  const tags = state.tokens.map((t, i) => `<span class="tag">${esc(t)}<button data-del="${i}" aria-label="${esc(t)} entfernen">×</button></span>`).join("");
+  const opt = (v, l, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${l}</option>`;
+  $app.innerHTML = `
+    <h1>Kochbuch</h1>
+    <p class="muted">${state.daten.length} Rezepte · mit Thermomix-TM6-Anleitung</p>
+    <label class="sr" for="q">Zutaten</label>
+    <div class="search">${tags}<input id="q" type="search" enterkeyhint="done" autocomplete="off" autocapitalize="none"
+      placeholder="${state.tokens.length ? "weitere Zutat …" : "Was hast du da? z. B. Feta, Linsen"}" value="${esc(state.draft)}"></div>
+    <div class="filters">
+      <button class="pill" id="tm6" aria-pressed="${state.tm6}">🔶 Thermomix</button>
+      <select id="kat" aria-label="Kategorie">${opt("", "Alle Kategorien", state.kat)}${kategorien.map(k => opt(k, k, state.kat)).join("")}</select>
+      <select id="zeit" aria-label="Zeit">${opt(0, "Beliebige Zeit", state.zeit)}${opt(30, "bis 30 Min.", state.zeit)}${opt(45, "bis 45 Min.", state.zeit)}${opt(60, "bis 60 Min.", state.zeit)}</select>
+    </div>
+    <p class="muted" id="count">${treffer.length} ${treffer.length === 1 ? "Rezept" : "Rezepte"}${activeTokens().length ? " gefunden" : ""}</p>
+    <div id="liste">${treffer.map(karte).join("") || '<p class="muted">Nichts gefunden. Probier eine andere Zutat oder lockere die Filter.</p>'}</div>`;
+  const q = document.getElementById("q");
+  q.addEventListener("input", () => {
+    if (q.value.includes(",")) { addTokens(q.value); return; }
+    state.draft = q.value; updateListe();
+  });
+  q.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); addTokens(q.value); }
+    else if (e.key === "Backspace" && !q.value && state.tokens.length) { state.tokens.pop(); renderListe(); focusQ(); }
+  });
+  $app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { state.tokens.splice(+b.dataset.del, 1); renderListe(); focusQ(); });
+  document.getElementById("tm6").onclick = () => { state.tm6 = !state.tm6; renderListe(); };
+  document.getElementById("kat").onchange = e => { state.kat = e.target.value; renderListe(); };
+  document.getElementById("zeit").onchange = e => { state.zeit = +e.target.value; renderListe(); };
+}
+const focusQ = () => { const q = document.getElementById("q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } };
+
+function addTokens(text) {
+  text.split(",").map(s => s.trim()).filter(Boolean).forEach(t => { if (!state.tokens.some(x => norm(x) === norm(t))) state.tokens.push(t); });
+  state.draft = ""; renderListe(); focusQ();
+}
+// Nur die Trefferliste neu zeichnen, damit die Tastatur beim Tippen offen bleibt.
+function updateListe() {
+  const treffer = suche();
+  document.getElementById("liste").innerHTML = treffer.map(karte).join("") || '<p class="muted">Nichts gefunden. Probier eine andere Zutat oder lockere die Filter.</p>';
+  document.getElementById("count").textContent = `${treffer.length} ${treffer.length === 1 ? "Rezept" : "Rezepte"}${activeTokens().length ? " gefunden" : ""}`;
+}
+
+function karte({ r, treffer, fehlt }) {
+  const hat = activeTokens().length;
+  let info = "";
+  if (hat) {
+    info = `<br><span class="ok">✓ ${treffer.map(esc).join(", ")}</span>`;
+    if (fehlt.length) info += `<br><span class="miss">Fehlt: ${fehlt.slice(0, 4).map(z => esc(z.name)).join(", ")}${fehlt.length > 4 ? ` +${fehlt.length - 4}` : ""}</span>`;
+    else info += `<br><span class="ok">Alles da!</span>`;
+  }
+  return `<a class="card" href="#/${r.id}"><b>${esc(r.name)}</b><br><span class="muted">${esc(r.eignung)} · ${r.gesamt} Min.</span>${info}</a>`;
+}
+
+let wakeLock = null;
+function renderRezept(id) {
+  const r = state.daten.find(x => x.id === id);
+  if (!r) { location.hash = "#/"; return; }
+  if (state.portionen == null || state.portionen.id !== id) state.portionen = { id, n: r.portionen };
+  if (!state.tab || state.tab.id !== id) state.tab = { id, v: r.tm6stufe === "nein" ? "klassisch" : "tm6" };
+  const faktor = state.portionen.n / r.portionen;
+  const tokens = activeTokens();
+  const hatTm6 = r.tm6stufe !== "nein";
+  const tabs = hatTm6 ? `<div class="tabs" role="tablist">
+      <button class="pill" role="tab" data-tab="tm6" aria-pressed="${state.tab.v === "tm6"}">Thermomix TM6</button>
+      <button class="pill" role="tab" data-tab="klassisch" aria-pressed="${state.tab.v === "klassisch"}">Klassisch</button></div>` : `<h2>Zubereitung</h2>`;
+  const schritte = (state.tab.v === "tm6" && hatTm6 ? r.tm6 : r.klassisch).map(s => `<li>${esc(s)}</li>`).join("");
+  $app.innerHTML = `
+    <a class="back muted" href="#/">← Alle Rezepte</a>
+    <h1>${esc(r.name)}</h1><p>${esc(r.beschreibung)}</p>
+    <div class="chips"><span>${r.vorbereitung} Min. aktiv</span><span>${r.gesamt} Min. gesamt</span><span>${esc(r.kategorie)}</span><span>${esc(r.eignung)}</span></div>
+    <div class="row"><div class="step"><button data-p="-1" aria-label="Eine Portion weniger">−</button>
+      <span>${state.portionen.n} ${state.portionen.n === 1 ? "Portion" : "Portionen"}</span>
+      <button data-p="1" aria-label="Eine Portion mehr">+</button></div>
+      <button class="btn alt" id="share">Zutaten teilen</button></div>
+    ${faktor !== 1 ? `<p class="note">Die Mengen in den Zubereitungsschritten gelten für ${r.portionen} Portionen.</p>` : ""}
+    <h2>Zutaten</h2>
+    <ul class="z">${r.zutaten.map(z => `<li${tokens.some(t => matches(t, z)) ? ' class="hit"' : ""}>${esc(zutatText(z, faktor))}</li>`).join("")}</ul>
+    ${tabs}<ol>${schritte}</ol>
+    <p class="row" style="margin-top:22px"><button class="pill" id="wake" aria-pressed="${!!wakeLock}">☀ Bildschirm anlassen</button></p>`;
+  window.scrollTo(0, 0);
+  $app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { state.portionen.n = Math.max(1, Math.min(24, state.portionen.n + +b.dataset.p)); renderRezept(id); });
+  $app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { state.tab.v = b.dataset.tab; renderRezept(id); window.scrollTo(0, window.scrollY); });
+  document.getElementById("share").onclick = () => teilen(r, faktor);
+  document.getElementById("wake").onclick = toggleWake;
+}
+
+async function teilen(r, faktor) {
+  const text = `${r.name} (${state.portionen.n} Portionen)\n` + r.zutaten.map(z => "• " + zutatText(z, faktor)).join("\n");
+  try {
+    if (navigator.share) await navigator.share({ title: r.name, text });
+    else { await navigator.clipboard.writeText(text); alert("Zutaten kopiert."); }
+  } catch (_) { /* abgebrochen */ }
+}
+async function toggleWake() {
+  try {
+    if (wakeLock) { await wakeLock.release(); wakeLock = null; }
+    else if (navigator.wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); }
+    else alert("Dein Gerät unterstützt das leider nicht.");
+  } catch (_) { wakeLock = null; }
+  const b = document.getElementById("wake"); if (b) b.setAttribute("aria-pressed", !!wakeLock);
+}
+
+// ---------- Start ----------
+function route() {
+  const id = (location.hash.match(/^#\/(r\d+)/) || [])[1];
+  if (id) renderRezept(id); else { renderListe(); }
+  document.title = id ? (state.daten.find(r => r.id === id) || {}).name + " · Kochbuch" : "Kochbuch";
+}
+
+async function laden() {
+  try {
+    const res = await fetch(DATA_URL, { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    const text = await res.text();
+    try { localStorage.setItem(LS_KEY, text); } catch (_) {}
+    return JSON.parse(text).rezepte;
+  } catch (_) {
+    const alt = (() => { try { return localStorage.getItem(LS_KEY); } catch (_) { return null; } })();
+    if (alt) return JSON.parse(alt).rezepte;
+    throw new Error("keine Daten");
+  }
+}
+
+laden().then(d => {
+  state.daten = d;
+  window.addEventListener("hashchange", route);
+  route();
+}).catch(() => { $app.innerHTML = '<h1>Kochbuch</h1><p>Die Rezepte konnten nicht geladen werden. Bitte mit Internet erneut öffnen.</p>'; });
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
