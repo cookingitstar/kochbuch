@@ -1143,5 +1143,42 @@
       "Schokolade: 5 Sek./Stufe 5 zerkleinern, dann 4 Min./50 °C/Stufe 2 schmelzen.",
       "Verstreichen, Meersalz darüber, ca. 1 Std. kühlen."
     ]
+  },
+  {
+    "id": "r035",
+    "name": "Herzhafter Ofenpfannkuchen",
+    "beschreibung": "Quark-Dinkel-Teig vom Blech mit Spinat, Cherrytomaten, Feta und Mozzarella, goldbraun gebacken.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 45,
+    "kategorie": "Hauptgericht",
+    "eignung": "🔶 TM6 nur zum Anrühren des Teigs",
+    "zutaten": [
+      "150 g Dinkelvollkornmehl",
+      "150 g Magerquark",
+      "200 ml Milch",
+      "1 Prise Salz",
+      "1/2 TL Knoblauchpulver",
+      "1/2 TL Oregano",
+      "100 g Babyspinat",
+      "150 g Cherrytomaten",
+      "1 kleine rote Zwiebel",
+      "100 g Feta",
+      "50 g Mozzarella (gerieben)",
+      "1 TL Olivenöl",
+      "1 Prise Pfeffer"
+    ],
+    "klassisch": [
+      "Ofen auf 190 °C Ober-/Unterhitze vorheizen.",
+      "Mehl, Quark, Milch, Salz, Knoblauchpulver und Oregano glatt verrühren.",
+      "Teig auf einem mit Backpapier ausgelegten Blech mit Rand verteilen.",
+      "Spinat, halbierte Tomaten und Zwiebelringe daraufgeben, Feta, Mozzarella, Öl und Pfeffer darüber verteilen.",
+      "25–30 Min. goldbraun backen."
+    ],
+    "tm6": [
+      "Milch, Quark, Salz, Gewürze und Mehl: 20 Sek./Stufe 4, schaben, ggf. 10 Sek./Stufe 4.",
+      "Teig auf das Blech gießen, Belag von Hand vorbereiten und verteilen.",
+      "Im Ofen wie klassisch backen (190 °C, 25–30 Min.)."
+    ]
   }
 ]
