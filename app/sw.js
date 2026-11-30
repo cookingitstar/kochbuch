@@ -1,5 +1,5 @@
 // Offline-Cache: App-Dateien sofort aus dem Cache, Daten zuerst aus dem Netz (sonst Cache).
-const CACHE = "kochbuch-v1";
+const CACHE = "kochbuch-v2";
 const SHELL = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "daten.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
