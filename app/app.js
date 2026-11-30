@@ -203,7 +203,10 @@ function renderRezept(id) {
     <div class="row"><div class="step"><button data-p="-1" aria-label="Eine Portion weniger">−</button>
       <span>${state.portionen.n} ${state.portionen.n === 1 ? "Portion" : "Portionen"}</span>
       <button data-p="1" aria-label="Eine Portion mehr">+</button></div>
-      <button class="btn alt" id="share">Zutaten teilen</button></div>
+      </div>
+    <a class="bring" id="bring" href="${esc(bringLink(r, state.portionen.n))}" target="_blank" rel="noopener">
+      <span class="ico">🛒</span><span><b>Zutaten an Bring! senden</b><small>Öffnet die Zutaten für ${state.portionen.n} ${state.portionen.n === 1 ? "Portion" : "Portionen"} in deiner Bring!-App</small></span></a>
+    <p class="row weiter"><button class="pill" id="share-link">🔗 Link teilen</button><button class="pill" id="share-text">📋 Zutaten als Text</button></p>
     ${faktor !== 1 ? `<p class="note">Die Mengen in den Zubereitungsschritten gelten für ${r.portionen} Portionen.</p>` : ""}
     <h2>Zutaten</h2>
     <ul class="z">${r.zutaten.map(z => `<li${tokens.some(t => matches(t, z)) ? ' class="hit"' : ""}>${esc(zutatText(z, faktor))}</li>`).join("")}</ul>
@@ -212,10 +215,22 @@ function renderRezept(id) {
   window.scrollTo(0, 0);
   $app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { state.portionen.n = Math.max(1, Math.min(24, state.portionen.n + +b.dataset.p)); renderRezept(id); });
   $app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { state.tab.v = b.dataset.tab; renderRezept(id); window.scrollTo(0, window.scrollY); });
-  document.getElementById("share").onclick = () => teilen(r, faktor);
+  document.getElementById("share-link").onclick = () => linkTeilen(r);
+  document.getElementById("share-text").onclick = () => teilen(r, faktor);
   document.getElementById("wake").onclick = toggleWake;
 }
 
+// Bring! liest die Zutaten aus der öffentlichen Rezeptseite (schema.org-Daten), nicht aus Text.
+const SEITEN_BASIS = "https://cookingitstar.github.io/kochbuch/rezepte/";
+const seitenLink = r => `${SEITEN_BASIS}${r.id}.html`;
+const bringLink = (r, n) => "https://api.getbring.com/rest/bringrecipes/deeplink?url=" + encodeURIComponent(seitenLink(r)) +
+  `&source=web&baseQuantity=${r.portionen}&requestedQuantity=${n}`;
+async function linkTeilen(r) {
+  try {
+    if (navigator.share) await navigator.share({ title: r.name, url: seitenLink(r) });
+    else { await navigator.clipboard.writeText(seitenLink(r)); alert("Link kopiert."); }
+  } catch (_) { /* abgebrochen */ }
+}
 async function teilen(r, faktor) {
   const text = `${r.name} (${state.portionen.n} Portionen)\n` + r.zutaten.map(z => "• " + zutatText(z, faktor)).join("\n");
   try {
