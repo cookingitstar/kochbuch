@@ -1070,5 +1070,44 @@
       "Schokolade im sauberen Mixtopf: 5 Sek./Stufe 6, dann 3 Min./50 °C/Stufe 2 schmelzen, 2–3 EL Haselnussmus dazu: 20 Sek./Stufe 3.",
       "Verteilen, toppen, 1–2 Std. kühlen und schneiden."
     ]
+  },
+  {
+    "id": "r033",
+    "name": "Marinierter Rosenkohl-Salat mit Süßkartoffel und Kichererbsen",
+    "beschreibung": "Rosenkohl mehrere Stunden in Coco-Aminos-Marinade eingelegt, mit Süßkartoffel und Kichererbsen im Ofen geröstet, mit frischem Spinat, Granatapfelkernen und Tahin-Sauce.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 55,
+    "kategorie": "Salat",
+    "eignung": "🔶 TM6 nur für Sauce und Kräuter",
+    "zutaten": [
+      "10 Röschen Rosenkohl",
+      "1 Handvoll Babyspinat",
+      "150 g Süßkartoffel",
+      "1 Glas Kichererbsen",
+      "1 Handvoll Petersilie",
+      "1/2 kleine rote Zwiebel",
+      "3 EL Granatapfelkerne",
+      "7 EL Coco Aminos Sauce",
+      "1 TL Knoblauchpulver",
+      "3 TL Paprikapulver",
+      "2 EL Kokosjoghurt",
+      "1 EL Tahin",
+      "1/2 Zitrone",
+      "1 EL Olivenöl"
+    ],
+    "klassisch": [
+      "Rosenkohl waschen, ggf. halbieren und in der Marinade aus 6–7 EL Coco Aminos, Knoblauchpulver und 2 TL Paprikapulver mehrere Stunden einlegen, zwischendurch schütteln.",
+      "Süßkartoffel würfeln, Kichererbsen abtropfen. Süßkartoffel und Kichererbsen mit Salz, Pfeffer und 1 TL Paprikapulver würzen.",
+      "Alles auf einem Blech verteilen, mit Öl beträufeln und bei 190 °C ca. 40 Min. backen.",
+      "Spinat und Petersilie waschen, Petersilie hacken, Zwiebel in Ringe schneiden.",
+      "Sauce aus Kokosjoghurt, Tahin, Zitronensaft und 1–2 EL Coco Aminos anrühren, mit Wasser verdünnen.",
+      "Ofengemüse mit Spinat, Petersilie, Zwiebel und Granatapfelkernen vermengen und mit der Sauce servieren."
+    ],
+    "tm6": [
+      "Petersilie: 3 Sek./Stufe 7, umfüllen.",
+      "Sauce: Kokosjoghurt, Tahin, Zitronensaft, 1–2 EL Coco Aminos und etwas Wasser: 20 Sek./Stufe 4.",
+      "Gemüse wie klassisch im Ofen rösten (190 °C, ca. 40 Min.), Zwiebel von Hand in Ringe schneiden."
+    ]
   }
 ]
