@@ -26,7 +26,7 @@ const KAT = {
 const katStil = k => { const [c, t] = KAT[k] || ["#9a8f78", "#fff"]; return `--k:${c};--kt:${t}`; };
 const katText = k => `${(KAT[k] || [])[2] || "🍽"} ${esc(k)}`;
 
-const state = { daten: [], tokens: [], draft: "", kat: "", tm6: false, zeit: 0, tab: null, portionen: null };
+const state = { daten: [], tokens: [], draft: "", kat: "", alle: false, tm6: false, zeit: 0, tab: null, portionen: null };
 const $app = document.getElementById("app");
 
 const norm = s => s.toLowerCase().replace(/ß/g, "ß").trim();
@@ -89,37 +89,74 @@ function zutatText(z, faktor) {
 }
 
 // ---------- Ansichten ----------
+const KAT_NAME = { Hauptgericht: "Hauptgerichte" };
+const anz = n => `${n} ${n === 1 ? "Rezept" : "Rezepte"}`;
+// Startseite mit Kacheln, solange nichts gesucht oder gefiltert wird.
+const zeigeKacheln = () => !(state.tokens.length || state.draft.trim() || state.kat || state.alle || state.tm6 || state.zeit);
+function zuruecksetzen() {
+  Object.assign(state, { tokens: [], draft: "", kat: "", alle: false, tm6: false, zeit: 0 });
+  renderListe(); window.scrollTo(0, 0);
+}
+
+function kacheln() {
+  const zahl = {};
+  state.daten.forEach(r => { zahl[r.kategorie] = (zahl[r.kategorie] || 0) + 1; });
+  const reihe = k => (Object.keys(KAT).includes(k) ? Object.keys(KAT).indexOf(k) : 99);
+  const kats = Object.keys(zahl).sort((x, y) => reihe(x) - reihe(y) || x.localeCompare(y, "de"));
+  const tile = k => `<button class="tile" style="${katStil(k)}" data-kat="${esc(k)}"><span class="e">${(KAT[k] || [])[2] || "🍽"}</span>
+      <span><b>${esc(KAT_NAME[k] || k)}</b><small>${anz(zahl[k])}</small></span></button>`;
+  const schnell = state.daten.filter(r => r.gesamt <= 30).length;
+  const tm6 = state.daten.filter(r => r.tm6stufe !== "nein").length;
+  return `<h2 class="lab">Was möchtest du kochen?</h2>
+    <div class="tiles">${kats.map(tile).join("")}
+      <button class="tile alle" data-alle><span class="e">📖</span><span><b>Alle Rezepte</b><small>${anz(state.daten.length)}</small></span></button></div>
+    <h2 class="lab">Schnell gefunden</h2>
+    <div class="q"><button class="pill" data-schnell="zeit">⏱ bis 30 Min. (${schnell})</button><button class="pill" data-schnell="tm6">🔶 Thermomix (${tm6})</button></div>`;
+}
+
 function renderListe() {
+  const start = zeigeKacheln();
   const kategorien = [...new Set(state.daten.map(r => r.kategorie))].sort();
-  const treffer = suche();
+  const treffer = start ? [] : suche();
   const tags = state.tokens.map((t, i) => `<span class="tag">${esc(t)}<button data-del="${i}" aria-label="${esc(t)} entfernen">×</button></span>`).join("");
   const opt = (v, l, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${l}</option>`;
-  $app.innerHTML = `
-    <h1>Kochbuch</h1>
-    <p class="muted">${state.daten.length} Rezepte · mit Thermomix-TM6-Anleitung</p>
-    <label class="sr" for="q">Zutaten</label>
-    <div class="search">${tags}<input id="q" type="search" enterkeyhint="done" autocomplete="off" autocapitalize="none"
-      placeholder="${state.tokens.length ? "weitere Zutat …" : "Was hast du da? z. B. Feta, Linsen"}" value="${esc(state.draft)}"></div>
+  const platz = state.tokens.length ? "weitere Zutat …" : state.kat ? `In ${state.kat} suchen …` : "Was hast du da? z. B. Feta, Linsen";
+  const kopf = start
+    ? `<h1>Kochbuch</h1><p class="muted">${state.daten.length} Rezepte · mit Thermomix-TM6-Anleitung</p>`
+    : `<a class="back muted" href="#/" id="zurueck">← Alle Kategorien</a>` +
+      (state.kat ? `<h1 class="kat">${(KAT[state.kat] || [])[2] || "🍽"} ${esc(state.kat)}</h1>` : "<h1>Kochbuch</h1>");
+  const liste = start ? kacheln() : `
     <div class="filters">
       <button class="pill" id="tm6" aria-pressed="${state.tm6}">🔶 Thermomix</button>
-      <select id="kat" aria-label="Kategorie">${opt("", "Alle Kategorien", state.kat)}${kategorien.map(k => opt(k, k, state.kat)).join("")}</select>
+      ${state.kat ? "" : `<select id="kat" aria-label="Kategorie">${opt("", "Alle Kategorien", state.kat)}${kategorien.map(k => opt(k, k, state.kat)).join("")}</select>`}
       <select id="zeit" aria-label="Zeit">${opt(0, "Beliebige Zeit", state.zeit)}${opt(30, "bis 30 Min.", state.zeit)}${opt(45, "bis 45 Min.", state.zeit)}${opt(60, "bis 60 Min.", state.zeit)}</select>
     </div>
-    <p class="muted" id="count">${treffer.length} ${treffer.length === 1 ? "Rezept" : "Rezepte"}${activeTokens().length ? " gefunden" : ""}</p>
+    <p class="muted" id="count">${anz(treffer.length)}${activeTokens().length ? " gefunden" : ""}</p>
     <div id="liste">${treffer.map(karte).join("") || '<p class="muted">Nichts gefunden. Probier eine andere Zutat oder lockere die Filter.</p>'}</div>`;
+  $app.innerHTML = `${kopf}
+    <label class="sr" for="q">Zutaten</label>
+    <div class="search">${tags}<input id="q" type="search" enterkeyhint="done" autocomplete="off" autocapitalize="none"
+      placeholder="${esc(platz)}" value="${esc(state.draft)}"></div>${liste}`;
   const q = document.getElementById("q");
   q.addEventListener("input", () => {
     if (q.value.includes(",")) { addTokens(q.value); return; }
-    state.draft = q.value; updateListe();
+    const vorher = zeigeKacheln();
+    state.draft = q.value;
+    if (vorher !== zeigeKacheln()) { renderListe(); focusQ(); } else updateListe();
   });
   q.addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); addTokens(q.value); }
     else if (e.key === "Backspace" && !q.value && state.tokens.length) { state.tokens.pop(); renderListe(); focusQ(); }
   });
   $app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { state.tokens.splice(+b.dataset.del, 1); renderListe(); focusQ(); });
-  document.getElementById("tm6").onclick = () => { state.tm6 = !state.tm6; renderListe(); };
-  document.getElementById("kat").onchange = e => { state.kat = e.target.value; renderListe(); };
-  document.getElementById("zeit").onchange = e => { state.zeit = +e.target.value; renderListe(); };
+  const los = () => { renderListe(); window.scrollTo(0, 0); };
+  $app.querySelectorAll("[data-kat]").forEach(b => b.onclick = () => { state.kat = b.dataset.kat; los(); });
+  const alle = $app.querySelector("[data-alle]"); if (alle) alle.onclick = () => { state.alle = true; los(); };
+  $app.querySelectorAll("[data-schnell]").forEach(b => b.onclick = () => { if (b.dataset.schnell === "zeit") state.zeit = 30; else state.tm6 = true; los(); });
+  const zu = document.getElementById("zurueck"); if (zu) zu.onclick = e => { e.preventDefault(); zuruecksetzen(); };
+  const t = document.getElementById("tm6"); if (t) t.onclick = () => { state.tm6 = !state.tm6; renderListe(); };
+  const k = document.getElementById("kat"); if (k) k.onchange = e => { state.kat = e.target.value; renderListe(); };
+  const z = document.getElementById("zeit"); if (z) z.onchange = e => { state.zeit = +e.target.value; renderListe(); };
 }
 const focusQ = () => { const q = document.getElementById("q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } };
 
@@ -129,9 +166,10 @@ function addTokens(text) {
 }
 // Nur die Trefferliste neu zeichnen, damit die Tastatur beim Tippen offen bleibt.
 function updateListe() {
+  if (!document.getElementById("liste")) return;
   const treffer = suche();
   document.getElementById("liste").innerHTML = treffer.map(karte).join("") || '<p class="muted">Nichts gefunden. Probier eine andere Zutat oder lockere die Filter.</p>';
-  document.getElementById("count").textContent = `${treffer.length} ${treffer.length === 1 ? "Rezept" : "Rezepte"}${activeTokens().length ? " gefunden" : ""}`;
+  document.getElementById("count").textContent = `${anz(treffer.length)}${activeTokens().length ? " gefunden" : ""}`;
 }
 
 function karte({ r, treffer, fehlt }) {
