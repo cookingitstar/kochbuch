@@ -1328,5 +1328,48 @@
       "Trockene Zutaten: 20 Sek./Linkslauf/Stufe 3 unterrühren, bei Bedarf Milch ergänzen.",
       "In die Kastenform füllen und im Ofen backen (180 °C, 40–50 Min.)."
     ]
+  },
+  {
+    "id": "r040",
+    "name": "Crispy-Rice-Bowl mit Mango-Dressing",
+    "beschreibung": "Knuspriger Ofenreis mit Gemüse, Edamame und cremigem Mango-Curry-Dressing.",
+    "portionen": 2,
+    "vorbereitung": 25,
+    "gesamt": 50,
+    "kategorie": "Hauptgericht",
+    "eignung": "🔶 TM6 für Dressing, Raspeln, Reis und Edamame; Crispy Rice im Ofen",
+    "zutaten": [
+      "100 g Reis",
+      "1 EL Öl",
+      "3 EL Sojasauce",
+      "1 TL Paprikapulver",
+      "2 Karotten",
+      "1 Gurke",
+      "1 Avocado",
+      "150 g TK-Edamame",
+      "2 Frühlingszwiebeln",
+      "1 EL Sesam",
+      "200 g Joghurt",
+      "150 g TK-Mango",
+      "1 Knoblauchzehe",
+      "3 EL Essig",
+      "1 TL Sriracha",
+      "1 TL Currypulver",
+      "1 TL Kurkuma"
+    ],
+    "klassisch": [
+      "Reis kochen und abkühlen lassen (am besten am Vortag).",
+      "Reis mit Öl, 2 EL Sojasauce, Salz, Pfeffer und Paprikapulver mischen.",
+      "Flach auf einem Backblech verteilen und bei 220 °C Umluft ca. 20 Min. knusprig backen.",
+      "Karotten raspeln, Gurke und Avocado klein schneiden, Edamame nach Packungsanleitung garen, Frühlingszwiebeln in Ringe schneiden.",
+      "Joghurt, Mango, Knoblauch, 1 EL Sojasauce, Essig, Sriracha und Gewürze fein pürieren, bei Bedarf Wasser ergänzen.",
+      "Reis kurz abkühlen lassen, mit Gemüse toppen, Dressing darübergeben und mit Sesam garnieren."
+    ],
+    "tm6": [
+      "Karotten: 4 Sek./Stufe 5 raspeln, umfüllen.",
+      "Dressing: Knoblauch 3 Sek./Stufe 5, dann übrige Zutaten 30 Sek./Stufe 8, bei Bedarf Wasser und 10 Sek./Stufe 6.",
+      "Reis im Garkorb, Edamame im Varoma: 18–20 Min./Varoma/Stufe 2 (1000 g Wasser).",
+      "Reis würzen und im Ofen bei 220 °C Umluft ca. 20 Min. knusprig backen."
+    ]
   }
 ]
