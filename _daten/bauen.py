@@ -47,7 +47,7 @@ ZRE = re.compile(r"^(?P<m>\d+/\d+|\d+(?:[.,]\d+)?)\s+(?:(?P<u>" + "|".join(UNITS
 def zutat(t):
     m = ZRE.match(t)
     if not m:
-        return {"text": t, "menge": None, "einheit": "", "name": t, "plural": None, "basis": False}
+        return {"text": t, "menge": None, "einheit": "", "name": t, "plural": None, "basis": any(b in t.lower() for b in BASIS)}
     a = m["m"]
     menge = int(a.split("/")[0]) / int(a.split("/")[1]) if "/" in a else float(a.replace(",", "."))
     unit = UNITS.get(m["u"] or "", "")
