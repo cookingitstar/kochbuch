@@ -1,7 +1,7 @@
 // Offline-Cache: immer zuerst frisch aus dem Netz holen (so kommen Änderungen sofort an),
 // ohne Netz greift die zuletzt gespeicherte Fassung.
-const CACHE = "kochbuch-v3";
-const SHELL = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "daten.json"];
+const CACHE = "kochbuch-v4";
+const SHELL = ["./", "index.html", "app.js", "plan.js", "style.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "daten.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => fetch(new Request(u, { cache: "reload" })).then(r => r.ok && c.put(u, r)).catch(() => {})))));
   self.skipWaiting();
