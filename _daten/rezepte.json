@@ -1225,5 +1225,37 @@
       "Frischkäse: 30 Sek./Linkslauf/Stufe 2.",
       "Füllen, in der Pfanne anbraten und im Ofen backen wie klassisch."
     ]
+  },
+  {
+    "id": "r037",
+    "name": "Protein Choco Brownies (Kidneybohnen)",
+    "beschreibung": "Fudgige Brownies ohne Proteinpulver: Kidneybohnen, Eier, Skyr und Kakao glatt gemixt und im Ofen gebacken.",
+    "portionen": 4,
+    "vorbereitung": 15,
+    "gesamt": 50,
+    "kategorie": "Snack / Süßes",
+    "eignung": "🔶 TM6 für den Teig, Backen im Ofen",
+    "zutaten": [
+      "200 g Kidneybohnen (Dose)",
+      "3 Eier",
+      "50 g Skyr",
+      "40 g Dinkelmehl",
+      "30 g Kakaopulver",
+      "50 g Erythrit",
+      "2 TL Backpulver",
+      "30 g Schokodrops"
+    ],
+    "klassisch": [
+      "Ofen auf 170 °C vorheizen.",
+      "Bohnen abspülen und abtropfen lassen.",
+      "Alle Zutaten außer Schokodrops im Mixer glatt mixen.",
+      "Teig in eine mit Backpapier ausgelegte Form gießen, mit Schokodrops bestreuen.",
+      "Ca. 35 Min. bei 170 °C backen, auskühlen lassen und in Stücke schneiden."
+    ],
+    "tm6": [
+      "Erythrit: 10 Sek./Stufe 10 mahlen (optional).",
+      "Bohnen, Eier, Skyr, Mehl, Kakao, Backpulver: 40 Sek./Stufe 8, schaben, 20 Sek./Stufe 8.",
+      "In die Form gießen, Schokodrops darüber, im Ofen backen (170 °C, ca. 35 Min.)."
+    ]
   }
 ]
