@@ -1109,5 +1109,39 @@
       "Sauce: Kokosjoghurt, Tahin, Zitronensaft, 1–2 EL Coco Aminos und etwas Wasser: 20 Sek./Stufe 4.",
       "Gemüse wie klassisch im Ofen rösten (190 °C, ca. 40 Min.), Zwiebel von Hand in Ringe schneiden."
     ]
+  },
+  {
+    "id": "r034",
+    "name": "Kichererbsen-Bark",
+    "beschreibung": "Schoko-Bark ohne Backen: Teig aus Haferflocken und Kichererbsen, dünn ausgerollt, mit Zartbitterschokolade und Meersalz, im Kühlschrank fest.",
+    "portionen": 4,
+    "vorbereitung": 15,
+    "gesamt": 75,
+    "kategorie": "Snack / Süßes",
+    "eignung": "✅ Teig und Schokolade im TM6",
+    "zutaten": [
+      "200 g Haferflocken",
+      "240 g Kichererbsen (Dose)",
+      "1 EL Kakao-Nibs",
+      "1 EL Ahornsirup",
+      "1 EL Erdnussmus",
+      "175 g Zartbitterschokolade",
+      "1 Prise Salz",
+      "1 Prise Meersalz"
+    ],
+    "klassisch": [
+      "Kichererbsen abspülen und abtropfen lassen.",
+      "Alle Zutaten außer Schokolade und Meersalz im Mixer glatt pürieren, bei Bedarf esslöffelweise etwas Flüssigkeit zugeben.",
+      "Masse zwischen zwei Bögen Backpapier dünn ausrollen.",
+      "Zartbitterschokolade schmelzen, gleichmäßig verstreichen und mit Meersalz bestreuen.",
+      "Ca. 1 Std. kühlen, bis die Schokolade fest ist, dann in Stücke brechen."
+    ],
+    "tm6": [
+      "Haferflocken: 10 Sek./Stufe 9 mahlen.",
+      "Kichererbsen, Kakao-Nibs, Sirup, Salz, Nussmus: 20 Sek./Stufe 6, schaben, nochmals 20 Sek./Stufe 6; bei Bedarf 1 EL Flüssigkeit.",
+      "Masse dünn zwischen Backpapier ausrollen, Mixtopf ausspülen und trocknen.",
+      "Schokolade: 5 Sek./Stufe 5 zerkleinern, dann 4 Min./50 °C/Stufe 2 schmelzen.",
+      "Verstreichen, Meersalz darüber, ca. 1 Std. kühlen."
+    ]
   }
 ]
