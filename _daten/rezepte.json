@@ -1257,5 +1257,38 @@
       "Bohnen, Eier, Skyr, Mehl, Kakao, Backpulver: 40 Sek./Stufe 8, schaben, 20 Sek./Stufe 8.",
       "In die Form gießen, Schokodrops darüber, im Ofen backen (170 °C, ca. 35 Min.)."
     ]
+  },
+  {
+    "id": "r038",
+    "name": "Vegane Kidneybohnen-Burger-Patties",
+    "beschreibung": "Außen knusprig, innen saftig: vegane Burger-Patties aus Kidneybohnen und wenigen Zutaten.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 25,
+    "kategorie": "Hauptgericht",
+    "eignung": "🔶 TM6 nur zum Mixen der Masse",
+    "zutaten": [
+      "1 Dose Kidneybohnen (250 g)",
+      "60 g Haferflocken",
+      "85 g Zwiebel",
+      "25 g Mehl",
+      "1 EL Sojasauce",
+      "1 EL Senf",
+      "Salz",
+      "Pfeffer",
+      "Öl zum Braten"
+    ],
+    "klassisch": [
+      "Kidneybohnen, Haferflocken, Mehl, Sojasauce, Senf, Salz und Pfeffer zu einer groben Masse mixen.",
+      "Zwiebel fein würfeln und unter die Masse kneten.",
+      "Patties formen und in etwas Öl von beiden Seiten goldbraun und knusprig anbraten (ca. 4–5 Min. pro Seite).",
+      "Alternativ im Airfryer (180 °C, ca. 12 Min.) oder im Ofen (200 °C, ca. 20 Min.) garen, nach der Hälfte wenden.",
+      "Mit Lieblingszutaten im Burgerbrötchen servieren."
+    ],
+    "tm6": [
+      "Kidneybohnen, Haferflocken, Mehl, Sojasauce, Senf, Salz, Pfeffer: 8 Sek./Stufe 4, Masse soll grob bleiben.",
+      "Zwiebel fein würfeln und von Hand unterkneten.",
+      "Patties formen und in Pfanne, Airfryer oder Ofen garen (Anbraten im Mixtopf geht nicht)."
+    ]
   }
 ]
