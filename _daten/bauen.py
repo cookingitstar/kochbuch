@@ -1,5 +1,5 @@
 """Erzeugt die Rezeptseiten aus _daten/rezepte.json. Aufruf: python3 _daten/bauen.py"""
-import json, html, pathlib
+import json, html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 R = json.loads((ROOT/"_daten/rezepte.json").read_text(encoding="utf-8"))
 e = html.escape
@@ -31,5 +31,36 @@ for r in R:
 <p class="muted">Teilen → Bring! übernimmt die Zutaten in die Einkaufsliste.</p></main></body></html>"""
     (ROOT/"rezepte"/f'{r["id"]}.html').write_text(page, encoding="utf-8")
 cards = "".join(f'<a class="card" href="rezepte/{r["id"]}.html"><b>{e(r["name"])}</b><br><span class="muted">{e(r["eignung"])} · {r["gesamt"]} Min.</span></a>' for r in R)
-(ROOT/"index.html").write_text(head("Kochbuch")+f"<h1>Kochbuch</h1><p class=\"muted\">{len(R)} Rezepte · mit Thermomix-TM6-Anleitung</p>{cards}</main></body></html>", encoding="utf-8")
+(ROOT/"index.html").write_text(head("Kochbuch")+f"<h1>Kochbuch</h1><p class=\"muted\">{len(R)} Rezepte · mit Thermomix-TM6-Anleitung · <a href=\"app/\">Zutatensuche →</a></p>{cards}</main></body></html>", encoding="utf-8")
+
+# ---------- App-Daten (app/daten.json) ----------
+UNITS = {"g":"g","ml":"ml","EL":"EL","TL":"TL","Prise":"Prise","Prisen":"Prise","Bund":"Bund","Glas":"Glas",
+         "Handvoll":"Handvoll","Päckchen":"Päckchen","Stiel":"Stiel","Stiele":"Stiel","Stück":"Stück"}
+PLURAL = {"Ei":"Eier","Knoblauchzehe":"Knoblauchzehen","Kartoffel":"Kartoffeln","Tomate":"Tomaten","Apfel":"Äpfel",
+          "Frühlingszwiebel":"Frühlingszwiebeln","Zwiebel":"Zwiebeln","rote Zwiebel":"rote Zwiebeln","Karotte":"Karotten",
+          "Möhre":"Möhren","Fleischtomate":"Fleischtomaten","Cherrytomate":"Cherrytomaten","saure Gurke":"saure Gurken",
+          "Gurke":"Gurken","Lasagneplatte":"Lasagneplatten","getrocknete Tomate in Öl":"getrocknete Tomaten in Öl","Zitrone":"Zitronen"}
+SING = {v: k for k, v in PLURAL.items()}
+BASIS = ("salz","pfeffer","öl","wasser","backpulver","gemüsebrühe","pulver","oregano","kurkuma","zimt","kreuzkümmel",
+         "chiliflocken","gewürz","kräuter","vanille","süßungsmittel","agavendicksaft")
+ZRE = re.compile(r"^(?P<m>\d+/\d+|\d+(?:[.,]\d+)?)\s+(?:(?P<u>" + "|".join(UNITS) + r")\s+)?(?P<n>.+)$")
+def zutat(t):
+    m = ZRE.match(t)
+    if not m:
+        return {"text": t, "menge": None, "einheit": "", "name": t, "plural": None, "basis": any(b in t.lower() for b in BASIS)}
+    a = m["m"]
+    menge = int(a.split("/")[0]) / int(a.split("/")[1]) if "/" in a else float(a.replace(",", "."))
+    unit = UNITS.get(m["u"] or "", "")
+    name = m["n"] if unit else SING.get(m["n"], m["n"])
+    return {"text": t, "menge": round(menge, 4), "einheit": unit, "name": name,
+            "plural": None if unit else PLURAL.get(name), "basis": any(b in name.lower() for b in BASIS)}
+STUFE = {"✅": "voll", "🔶": "teil", "❌": "nein"}
+app = []
+for r in R:
+    d = dict(r)
+    d["tm6stufe"] = STUFE.get(r["eignung"][:1], "teil")
+    d["zutaten"] = [zutat(z) for z in r["zutaten"]]
+    app.append(d)
+(ROOT/"app").mkdir(exist_ok=True)
+(ROOT/"app/daten.json").write_text(json.dumps({"rezepte": app}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("ok", len(R))
