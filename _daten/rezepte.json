@@ -1180,5 +1180,50 @@
       "Teig auf das Blech gießen, Belag von Hand vorbereiten und verteilen.",
       "Im Ofen wie klassisch backen (190 °C, 25–30 Min.)."
     ]
+  },
+  {
+    "id": "r036",
+    "name": "High Protein Hot Pockets",
+    "beschreibung": "Quark-Dinkel-Teigtaschen mit würziger Rinderhack-Käse-Füllung, in der Pfanne angebraten und im Ofen fertig gebacken (8 Stück).",
+    "portionen": 4,
+    "vorbereitung": 40,
+    "gesamt": 60,
+    "kategorie": "Hauptgericht",
+    "eignung": "🔶 TM6 für Teig und Hackfüllung",
+    "zutaten": [
+      "500 g Magerquark",
+      "350 g Dinkelmehl Typ 630",
+      "1,5 TL Backpulver",
+      "500 g Rinderhack (mager)",
+      "1 rote Zwiebel",
+      "1 EL Jalapeños (eingelegt)",
+      "50 g Tomatenmark",
+      "100 g Light Frischkäse",
+      "160 g Streukäse (fettarm)",
+      "1,5 TL Rauchpaprikapulver",
+      "0,5 TL Chipotle-Chili",
+      "1 TL Oregano",
+      "1 TL Kreuzkümmel",
+      "1 TL Knoblauchpulver",
+      "1 Spritzer Ölspray"
+    ],
+    "klassisch": [
+      "Magerquark, Mehl, Backpulver und Salz zu einem glatten Teig verkneten.",
+      "Hack mit Ölspray anbraten, Gewürze, Zwiebel und Jalapeños kurz mitbraten, Tomatenmark unterrühren.",
+      "Wenn das Hack durch ist, Frischkäse einrühren.",
+      "Teig in 8 Stücke teilen und ausrollen, je 20 g Streukäse und ein Achtel der Füllung darauf geben.",
+      "Ränder hochklappen und gut verschließen.",
+      "In beschichteter Pfanne mit Ölspray beidseitig goldbraun anbraten.",
+      "Auf Backpapier bei 180 °C Ober-/Unterhitze ca. 20 Min. fertig backen."
+    ],
+    "tm6": [
+      "Teig: Quark, Mehl, Backpulver, Salz: Teigknet-Funktion 2 Min., Teig teilen, Mixtopf ausspülen.",
+      "Zwiebel und Jalapeños: 3 Sek./Stufe 5.",
+      "Andünsten: 3 Min./120 °C/Stufe 1.",
+      "Hack und Gewürze: 8–10 Min./120 °C/Linkslauf/Stufe 1.",
+      "Tomatenmark: 2 Min./120 °C/Linkslauf/Stufe 1.",
+      "Frischkäse: 30 Sek./Linkslauf/Stufe 2.",
+      "Füllen, in der Pfanne anbraten und im Ofen backen wie klassisch."
+    ]
   }
 ]
