@@ -18,6 +18,14 @@ const SYNONYME = [
 const SYN = new Map();
 SYNONYME.forEach((g, i) => g.forEach(w => SYN.set(w, i)));
 
+// Lebensmittelfarben je Kategorie: [Farbe, Schriftfarbe auf der Farbe, Symbol]
+const KAT = {
+  "Hauptgericht": ["#d9461a", "#fff", "🍲"], "Frühstück": ["#f5c400", "#2d2a20", "🥣"], "Salat": ["#5c8a24", "#fff", "🥗"],
+  "Suppe": ["#e0961f", "#2d2a20", "🍜"], "Dessert": ["#8f5fa8", "#fff", "🍰"],
+};
+const katStil = k => { const [c, t] = KAT[k] || ["#9a8f78", "#fff"]; return `--k:${c};--kt:${t}`; };
+const katText = k => `${(KAT[k] || [])[2] || "🍽"} ${esc(k)}`;
+
 const state = { daten: [], tokens: [], draft: "", kat: "", tm6: false, zeit: 0, tab: null, portionen: null };
 const $app = document.getElementById("app");
 
@@ -134,7 +142,7 @@ function karte({ r, treffer, fehlt }) {
     if (fehlt.length) info += `<br><span class="miss">Fehlt: ${fehlt.slice(0, 4).map(z => esc(z.name)).join(", ")}${fehlt.length > 4 ? ` +${fehlt.length - 4}` : ""}</span>`;
     else info += `<br><span class="ok">Alles da!</span>`;
   }
-  return `<a class="card" href="#/${r.id}"><b>${esc(r.name)}</b><br><span class="muted">${esc(r.eignung)} · ${r.gesamt} Min.</span>${info}</a>`;
+  return `<a class="card" style="${katStil(r.kategorie)}" href="#/${r.id}"><b>${esc(r.name)}</b><br><span class="bd">${katText(r.kategorie)}</span><span class="muted">${r.gesamt} Min. · ${esc(r.eignung)}</span>${info}</a>`;
 }
 
 let wakeLock = null;
@@ -153,7 +161,7 @@ function renderRezept(id) {
   $app.innerHTML = `
     <a class="back muted" href="#/">← Alle Rezepte</a>
     <h1>${esc(r.name)}</h1><p>${esc(r.beschreibung)}</p>
-    <div class="chips"><span>${r.vorbereitung} Min. aktiv</span><span>${r.gesamt} Min. gesamt</span><span>${esc(r.kategorie)}</span><span>${esc(r.eignung)}</span></div>
+    <div class="chips"><span>${r.vorbereitung} Min. aktiv</span><span>${r.gesamt} Min. gesamt</span><span class="bd" style="${katStil(r.kategorie)}">${katText(r.kategorie)}</span><span>${esc(r.eignung)}</span></div>
     <div class="row"><div class="step"><button data-p="-1" aria-label="Eine Portion weniger">−</button>
       <span>${state.portionen.n} ${state.portionen.n === 1 ? "Portion" : "Portionen"}</span>
       <button data-p="1" aria-label="Eine Portion mehr">+</button></div>
