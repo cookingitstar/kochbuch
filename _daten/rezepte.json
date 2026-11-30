@@ -938,5 +938,35 @@
       "Rotkohl, Brokkoli, Paprika und Apfel in Chargen je 3 Sek./Stufe 4 zerkleinern (nicht zu fein).",
       "Alles mit den Granatapfelkernen vermengen und 10–15 Min. ziehen lassen."
     ]
+  },
+  {
+    "id": "r031",
+    "name": "High Protein Quark-Pizza (5 Zutaten)",
+    "beschreibung": "Schneller Eiweiß-Pizzaboden aus Magerquark, Dinkelmehl und Flohsamenschalen mit Tomatensoße und Käse. Zubereitung ergänzt, nicht getestet.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 20,
+    "kategorie": "Hauptgericht",
+    "eignung": "🔶 TM6 nur zum Anrühren des Teigs",
+    "zutaten": [
+      "1000 g Magerquark",
+      "100 g Dinkelmehl",
+      "30 g Flohsamenschalen",
+      "2 Prisen Salz",
+      "400 g Tomatensoße",
+      "50 g Eatlean Käse",
+      "1 Handvoll Petersilie"
+    ],
+    "klassisch": [
+      "Quark, Mehl, Flohsamenschalen und Salz verrühren und 5 Min. quellen lassen.",
+      "Teig mit nassen Händen in 2 runde Fladen (ca. 1 cm dick) formen.",
+      "In einer beschichteten Pfanne ohne Fett bei mittlerer Hitze mit Deckel 4–5 Min. backen, wenden, weitere 3–4 Min.",
+      "Mit Tomatensoße bestreichen, Käse darüber, Deckel auf und 2–3 Min. schmelzen lassen. Petersilie darüber.",
+      "Alternativ Airfryer: 180 °C, 10–12 Min., belegen, 3 Min. überbacken."
+    ],
+    "tm6": [
+      "Quark, Mehl, Flohsamenschalen und Salz in den Mixtopf: 30 Sek./Stufe 3.",
+      "5 Min. quellen lassen, dann wie bei der klassischen Variante formen, backen und belegen."
+    ]
   }
 ]
