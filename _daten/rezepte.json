@@ -968,5 +968,38 @@
       "Quark, Mehl, Flohsamenschalen und Salz in den Mixtopf: 30 Sek./Stufe 3.",
       "5 Min. quellen lassen, dann wie bei der klassischen Variante formen, backen und belegen."
     ]
+  },
+  {
+    "id": "r032",
+    "name": "Kichererbsen-Schoko-Riegel mit Himbeeren",
+    "beschreibung": "Fudgy Riegel ohne Backen aus Kichererbsen, Datteln und Kakao mit Haselnuss-Schoko-Topping und gefriergetrockneten Himbeeren.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 15,
+    "kategorie": "Snack / Süßes",
+    "eignung": "✅ Basis komplett im TM6",
+    "zutaten": [
+      "250 g Kichererbsen (Abtropfgewicht)",
+      "4 EL Haselnussmus",
+      "20 g Kakao",
+      "80 g Medjool-Datteln",
+      "1 Prise Salz",
+      "40 g Schokolade",
+      "gefriergetrocknete Himbeeren"
+    ],
+    "klassisch": [
+      "Kichererbsen abgießen, abspülen und gut abtropfen lassen.",
+      "Mit 2 EL Haselnussmus, Kakao, Datteln und Salz im Food Processor zu einer feinen Masse verarbeiten.",
+      "Masse in eine kleine, mit Backpapier ausgelegte Form drücken.",
+      "Schokolade schmelzen, mit 2–3 EL Haselnussmus verrühren und darauf verteilen.",
+      "Mit Himbeeren toppen, 1–2 Std. kühlen und in Riegel schneiden."
+    ],
+    "tm6": [
+      "Datteln: 5 Sek./Stufe 7.",
+      "Kichererbsen, 2 EL Haselnussmus, Kakao, Salz dazu: 30 Sek./Stufe 8, nach der Hälfte nach unten schieben, bei Bedarf 20 Sek. nachmixen.",
+      "In die Form drücken.",
+      "Schokolade im sauberen Mixtopf: 5 Sek./Stufe 6, dann 3 Min./50 °C/Stufe 2 schmelzen, 2–3 EL Haselnussmus dazu: 20 Sek./Stufe 3.",
+      "Verteilen, toppen, 1–2 Std. kühlen und schneiden."
+    ]
   }
 ]
