@@ -233,4 +233,10 @@ laden().then(d => {
   route();
 }).catch(() => { $app.innerHTML = '<h1>Kochbuch</h1><p>Die Rezepte konnten nicht geladen werden. Bitte mit Internet erneut öffnen.</p>'; });
 
-if (!IST_APP && "serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!IST_APP && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  // Bei einer neuen App-Version einmal automatisch neu laden.
+  const hatteSW = !!navigator.serviceWorker.controller;
+  let neu = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hatteSW && !neu) { neu = true; location.reload(); } });
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
