@@ -1290,5 +1290,43 @@
       "Zwiebel fein würfeln und von Hand unterkneten.",
       "Patties formen und in Pfanne, Airfryer oder Ofen garen (Anbraten im Mixtopf geht nicht)."
     ]
+  },
+  {
+    "id": "r039",
+    "name": "Rote-Bete-Schoko-Kuchen",
+    "beschreibung": "Saftiger Schokokuchen aus der Kastenform mit Rote Bete, Datteln, Buchweizen- und Hafermehl.",
+    "portionen": 4,
+    "vorbereitung": 15,
+    "gesamt": 60,
+    "kategorie": "Dessert",
+    "eignung": "🔶 TM6 für Pürieren und Teig, Backen im Ofen",
+    "zutaten": [
+      "250 g Rote Bete (gekocht)",
+      "2 Eier",
+      "80 g Kokosöl",
+      "4 Medjool-Datteln",
+      "80 g Buchweizenmehl",
+      "100 g Hafermehl",
+      "40 g Backkakao",
+      "1 TL Backpulver",
+      "½ TL Natron",
+      "1 TL Bourbon-Vanille",
+      "Salz",
+      "Pflanzenmilch"
+    ],
+    "klassisch": [
+      "Backofen auf 180 °C Ober-/Unterhitze vorheizen.",
+      "Datteln entsteinen und bei Bedarf kurz in warmem Wasser einweichen.",
+      "Rote Bete mit Datteln, Eiern, geschmolzenem Kokosöl und Vanille fein pürieren.",
+      "Trockene Zutaten mischen und unterrühren; bei festem Teig etwas Milch ergänzen, bis er dick und cremig ist.",
+      "Teig in eine gefettete Kastenform füllen (optional Schokostückchen unterheben).",
+      "Ca. 40–50 Min. backen, Stäbchenprobe machen, auskühlen lassen."
+    ],
+    "tm6": [
+      "Datteln: 5 Sek./Stufe 8 zerkleinern.",
+      "Rote Bete, Eier, geschmolzenes Fett, Vanille: 30 Sek./Stufe 8, schaben, 20 Sek./Stufe 8.",
+      "Trockene Zutaten: 20 Sek./Linkslauf/Stufe 3 unterrühren, bei Bedarf Milch ergänzen.",
+      "In die Kastenform füllen und im Ofen backen (180 °C, 40–50 Min.)."
+    ]
   }
 ]
