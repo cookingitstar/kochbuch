@@ -193,18 +193,30 @@ function route() {
   document.title = id ? (state.daten.find(r => r.id === id) || {}).name + " · Kochbuch" : "Kochbuch";
 }
 
-async function laden() {
+// In der Android-App (Capacitor) kommen die Rezepte frisch von GitHub Pages;
+// ohne Netz greift die zuletzt gespeicherte Fassung, zuletzt die mitgelieferte daten.json.
+const IST_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const REMOTE_URL = "https://cookingitstar.github.io/kochbuch/app/daten.json";
+
+async function holen(url, ms) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
   try {
-    const res = await fetch(DATA_URL, { cache: "no-cache" });
+    const res = await fetch(url, { cache: "no-cache", signal: ctl.signal });
     if (!res.ok) throw new Error(res.status);
     const text = await res.text();
+    JSON.parse(text); // nur gültige Daten übernehmen
     try { localStorage.setItem(LS_KEY, text); } catch (_) {}
-    return JSON.parse(text).rezepte;
-  } catch (_) {
-    const alt = (() => { try { return localStorage.getItem(LS_KEY); } catch (_) { return null; } })();
-    if (alt) return JSON.parse(alt).rezepte;
-    throw new Error("keine Daten");
-  }
+    return text;
+  } finally { clearTimeout(t); }
+}
+function gespeichert() { try { return localStorage.getItem(LS_KEY); } catch (_) { return null; } }
+
+async function laden() {
+  const quellen = IST_APP
+    ? [() => holen(REMOTE_URL, 6000), async () => { const a = gespeichert(); if (!a) throw 0; return a; }, () => holen(DATA_URL, 6000)]
+    : [() => holen(DATA_URL, 8000), async () => { const a = gespeichert(); if (!a) throw 0; return a; }];
+  for (const q of quellen) { try { return JSON.parse(await q()).rezepte; } catch (_) {} }
+  throw new Error("keine Daten");
 }
 
 laden().then(d => {
@@ -213,4 +225,4 @@ laden().then(d => {
   route();
 }).catch(() => { $app.innerHTML = '<h1>Kochbuch</h1><p>Die Rezepte konnten nicht geladen werden. Bitte mit Internet erneut öffnen.</p>'; });
 
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!IST_APP && "serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});

@@ -1,0 +1,11 @@
+{
+  "name": "kochbuch",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Kochbuch-App als Android-APK (Capacitor-Wrapper um app/)",
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  }
+}
