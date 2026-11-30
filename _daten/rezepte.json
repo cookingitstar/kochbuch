@@ -1007,5 +1007,68 @@
       "Kürbiskerne, Mandelmehl, Orangenabrieb, Gewürz, Kakao und Salz zugeben: 1 Min./Teigknetstufe.",
       "Pralinen formen. Schokolade: 5 Sek./Stufe 5 zerkleinern, 4 Min./50 °C/Stufe 1 schmelzen, Pralinen wälzen und kühlen."
     ]
+  },
+  {
+    "id": "r031",
+    "name": "High Protein Quark-Pizza (5 Zutaten)",
+    "beschreibung": "Schneller Eiweiß-Pizzaboden aus Magerquark, Dinkelmehl und Flohsamenschalen mit Tomatensoße und Käse. Zubereitung ergänzt, nicht getestet.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 20,
+    "kategorie": "Hauptgericht",
+    "eignung": "🔶 TM6 nur zum Anrühren des Teigs",
+    "zutaten": [
+      "1000 g Magerquark",
+      "100 g Dinkelmehl",
+      "30 g Flohsamenschalen",
+      "2 Prisen Salz",
+      "400 g Tomatensoße",
+      "50 g Eatlean Käse",
+      "1 Handvoll Petersilie"
+    ],
+    "klassisch": [
+      "Quark, Mehl, Flohsamenschalen und Salz verrühren und 5 Min. quellen lassen.",
+      "Teig mit nassen Händen in 2 runde Fladen (ca. 1 cm dick) formen.",
+      "In einer beschichteten Pfanne ohne Fett bei mittlerer Hitze mit Deckel 4–5 Min. backen, wenden, weitere 3–4 Min.",
+      "Mit Tomatensoße bestreichen, Käse darüber, Deckel auf und 2–3 Min. schmelzen lassen. Petersilie darüber.",
+      "Alternativ Airfryer: 180 °C, 10–12 Min., belegen, 3 Min. überbacken."
+    ],
+    "tm6": [
+      "Quark, Mehl, Flohsamenschalen und Salz in den Mixtopf: 30 Sek./Stufe 3.",
+      "5 Min. quellen lassen, dann wie bei der klassischen Variante formen, backen und belegen."
+    ]
+  },
+  {
+    "id": "r032",
+    "name": "Kichererbsen-Schoko-Riegel mit Himbeeren",
+    "beschreibung": "Fudgy Riegel ohne Backen aus Kichererbsen, Datteln und Kakao mit Haselnuss-Schoko-Topping und gefriergetrockneten Himbeeren.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 15,
+    "kategorie": "Snack / Süßes",
+    "eignung": "✅ Basis komplett im TM6",
+    "zutaten": [
+      "250 g Kichererbsen (Abtropfgewicht)",
+      "4 EL Haselnussmus",
+      "20 g Kakao",
+      "80 g Medjool-Datteln",
+      "1 Prise Salz",
+      "40 g Schokolade",
+      "gefriergetrocknete Himbeeren"
+    ],
+    "klassisch": [
+      "Kichererbsen abgießen, abspülen und gut abtropfen lassen.",
+      "Mit 2 EL Haselnussmus, Kakao, Datteln und Salz im Food Processor zu einer feinen Masse verarbeiten.",
+      "Masse in eine kleine, mit Backpapier ausgelegte Form drücken.",
+      "Schokolade schmelzen, mit 2–3 EL Haselnussmus verrühren und darauf verteilen.",
+      "Mit Himbeeren toppen, 1–2 Std. kühlen und in Riegel schneiden."
+    ],
+    "tm6": [
+      "Datteln: 5 Sek./Stufe 7.",
+      "Kichererbsen, 2 EL Haselnussmus, Kakao, Salz dazu: 30 Sek./Stufe 8, nach der Hälfte nach unten schieben, bei Bedarf 20 Sek. nachmixen.",
+      "In die Form drücken.",
+      "Schokolade im sauberen Mixtopf: 5 Sek./Stufe 6, dann 3 Min./50 °C/Stufe 2 schmelzen, 2–3 EL Haselnussmus dazu: 20 Sek./Stufe 3.",
+      "Verteilen, toppen, 1–2 Std. kühlen und schneiden."
+    ]
   }
 ]
