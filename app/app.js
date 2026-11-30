@@ -46,14 +46,20 @@ function matches(token, zutat) {
   const zw = words(zutat.name);
   return words(token).every(t => zw.some(w => wordMatch(t, w)));
 }
+// Passt der Suchbegriff auf den Rezeptnamen oder die Kategorie? ("Wraps" → "Haferflocken-Chia-Wraps")
+function nameMatches(token, r) {
+  const rw = words(r.name + " " + r.kategorie);
+  return words(token).every(t => rw.some(w => wordMatch(t, w)));
+}
 const activeTokens = () => state.tokens.concat(state.draft.trim() ? [state.draft.trim()] : []);
 
 function suche() {
   const tokens = activeTokens();
   let list = state.daten.map(r => {
-    const treffer = tokens.filter(t => r.zutaten.some(z => matches(t, z)));
+    const zt = tokens.filter(t => r.zutaten.some(z => matches(t, z)));           // Treffer bei den Zutaten
+    const nt = tokens.filter(t => !zt.includes(t) && nameMatches(t, r));          // Treffer im Namen/der Kategorie
     const fehlt = r.zutaten.filter(z => !z.basis && !tokens.some(t => matches(t, z)));
-    return { r, treffer, fehlt };
+    return { r, treffer: zt.concat(nt), zt, nt, fehlt };
   });
   if (state.kat) list = list.filter(x => x.r.kategorie === state.kat);
   if (state.tm6) list = list.filter(x => x.r.tm6stufe !== "nein");
@@ -121,7 +127,7 @@ function renderListe() {
   const treffer = start ? [] : suche();
   const tags = state.tokens.map((t, i) => `<span class="tag">${esc(t)}<button data-del="${i}" aria-label="${esc(t)} entfernen">×</button></span>`).join("");
   const opt = (v, l, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${l}</option>`;
-  const platz = state.tokens.length ? "weitere Zutat …" : state.kat ? `In ${state.kat} suchen …` : "Was hast du da? z. B. Feta, Linsen";
+  const platz = state.tokens.length ? "weitere Zutat …" : state.kat ? `In ${state.kat} suchen …` : "Zutat oder Rezept, z. B. Feta, Wraps";
   const kopf = start
     ? `<h1>Kochbuch</h1><p class="muted">${state.daten.length} Rezepte · mit Thermomix-TM6-Anleitung</p>`
     : `<a class="back muted" href="#/" id="zurueck">← Alle Kategorien</a>` +
@@ -173,13 +179,16 @@ function updateListe() {
   document.getElementById("count").textContent = `${anz(treffer.length)}${activeTokens().length ? " gefunden" : ""}`;
 }
 
-function karte({ r, treffer, fehlt }) {
-  const hat = activeTokens().length;
+function karte({ r, zt, nt, fehlt }) {
   let info = "";
-  if (hat) {
-    info = `<br><span class="ok">✓ ${treffer.map(esc).join(", ")}</span>`;
-    if (fehlt.length) info += `<br><span class="miss">Fehlt: ${fehlt.slice(0, 4).map(z => esc(z.name)).join(", ")}${fehlt.length > 4 ? ` +${fehlt.length - 4}` : ""}</span>`;
-    else info += `<br><span class="ok">Alles da!</span>`;
+  if (activeTokens().length) {
+    if (zt.length) {
+      info += `<br><span class="ok">✓ ${zt.map(esc).join(", ")}</span>`;
+      info += fehlt.length
+        ? `<br><span class="miss">Fehlt: ${fehlt.slice(0, 4).map(z => esc(z.name)).join(", ")}${fehlt.length > 4 ? ` +${fehlt.length - 4}` : ""}</span>`
+        : `<br><span class="ok">Alles da!</span>`;
+    }
+    if (nt.length) info += `<br><span class="ok">✓ im Rezeptnamen: ${nt.map(esc).join(", ")}</span>`;
   }
   const ziel = planState.pick ? `href="#/" data-pick="${r.id}"` : `href="#/${r.id}"`;
   return `<a class="card" style="${katStil(r.kategorie)}" ${ziel}><b>${esc(r.name)}</b><br><span class="bd">${katText(r.kategorie)}</span><span class="muted">${r.gesamt} Min. · ${esc(r.eignung)}</span>${info}</a>`;
