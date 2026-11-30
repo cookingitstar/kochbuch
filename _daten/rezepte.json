@@ -940,6 +940,75 @@
     ]
   },
   {
+    "id": "r029",
+    "name": "Erdnuss-Karamell-Riegel",
+    "beschreibung": "Ungebackene Riegel mit Haferflocken-Boden, Dattel-Erdnuss-Karamell und Schokolade, ideal für Meal-Prep.",
+    "portionen": 2,
+    "vorbereitung": 30,
+    "gesamt": 90,
+    "kategorie": "Snack / Süßes",
+    "eignung": "🔶 TM6 für Boden, Karamell und Schokolade",
+    "zutaten": [
+      "50 g Haferflocken",
+      "55 g Erdnussmus",
+      "½ EL Ahornsirup",
+      "1 EL Milch",
+      "60 g weiche Datteln",
+      "20 g gesalzene Erdnüsse",
+      "50 g Zartbitterschokolade",
+      "½ TL Kokosöl",
+      "2 Prisen Salz"
+    ],
+    "klassisch": [
+      "Haferflocken fein mixen, mit 30 g Erdnussmus, Ahornsirup, Salz und Milch zu einem formbaren Teig verkneten.",
+      "Teig in eine kleine, mit Backpapier ausgelegte Form drücken.",
+      "Datteln, 25 g Erdnussmus, 2–3 EL Wasser und Salz cremig pürieren, auf dem Boden verteilen, Erdnüsse hineindrücken.",
+      "Ca. 1 Std. einfrieren und in Riegel schneiden.",
+      "Schokolade mit Kokosöl schmelzen, Riegel überziehen und kalt stellen."
+    ],
+    "tm6": [
+      "Haferflocken: 10 Sek./Stufe 9 mahlen. Erdnussmus, Ahornsirup, Salz und Milch zugeben: 20 Sek./Stufe 4, Teig in die Form drücken.",
+      "Datteln: 5 Sek./Stufe 7. Erdnussmus, Wasser und Salz zugeben: 30 Sek./Stufe 6, auf dem Boden verteilen, Erdnüsse eindrücken.",
+      "Ca. 1 Std. einfrieren, in Riegel schneiden.",
+      "Schokolade: 5 Sek./Stufe 5 zerkleinern, mit Kokosöl 3 Min./50 °C/Stufe 1 schmelzen, Riegel überziehen und kalt stellen."
+    ]
+  },
+  {
+    "id": "r030",
+    "name": "Lebkuchen-Pralinen",
+    "beschreibung": "Ungebackene, glutenfreie Pralinen aus Datteln, Mandelmehl und Kürbiskernen mit Lebkuchengewürz und Schokolade.",
+    "portionen": 2,
+    "vorbereitung": 40,
+    "gesamt": 60,
+    "kategorie": "Snack / Süßes",
+    "eignung": "🔶 TM6 für Datteln, Teig und Schokolade",
+    "zutaten": [
+      "250 g weiche Medjool-Datteln",
+      "100 ml Mandeldrink",
+      "50 g geröstete Kürbiskerne",
+      "100 g Mandelmehl",
+      "½ Bio-Orange",
+      "½ EL Lebkuchengewürz",
+      "1 EL Rohkakao",
+      "1 EL Backkakao",
+      "1 Prise Salz",
+      "50 g dunkle Schokolade"
+    ],
+    "klassisch": [
+      "Kürbiskerne ohne Fett anrösten und abkühlen lassen.",
+      "Datteln entsteinen und mit dem Mandeldrink pürieren; Kürbiskerne fein mixen.",
+      "Alle Zutaten (außer Schokolade) gut verkneten, zu einem Quadrat ausrollen und kleine Pralinen formen.",
+      "Schokolade schmelzen, Pralinen darin wälzen und kühl lagern."
+    ],
+    "tm6": [
+      "Kürbiskerne extern rösten und abkühlen lassen, Orange abreiben.",
+      "Kürbiskerne: 10 Sek./Stufe 8, umfüllen.",
+      "Datteln und Mandeldrink: 20 Sek./Stufe 8, zwischendurch nach unten schieben.",
+      "Kürbiskerne, Mandelmehl, Orangenabrieb, Gewürz, Kakao und Salz zugeben: 1 Min./Teigknetstufe.",
+      "Pralinen formen. Schokolade: 5 Sek./Stufe 5 zerkleinern, 4 Min./50 °C/Stufe 1 schmelzen, Pralinen wälzen und kühlen."
+    ]
+  },
+  {
     "id": "r031",
     "name": "High Protein Quark-Pizza (5 Zutaten)",
     "beschreibung": "Schneller Eiweiß-Pizzaboden aus Magerquark, Dinkelmehl und Flohsamenschalen mit Tomatensoße und Käse. Zubereitung ergänzt, nicht getestet.",
