@@ -1371,5 +1371,174 @@
       "Reis im Garkorb, Edamame im Varoma: 18–20 Min./Varoma/Stufe 2 (1000 g Wasser).",
       "Reis würzen und im Ofen bei 220 °C Umluft ca. 20 Min. knusprig backen."
     ]
+  },
+  {
+    "id": "r041",
+    "name": "Kakao-Kidneybohnen-Donuts",
+    "beschreibung": "Saftige Kakao-Donuts oder Muffins mit Kidneybohnen und Datteln, ohne Zucker.",
+    "portionen": 2,
+    "vorbereitung": 20,
+    "gesamt": 40,
+    "kategorie": "Snack / Süßes",
+    "eignung": "🔶 TM6 zum Pürieren und Mischen, Backen im Ofen",
+    "zutaten": [
+      "50 g Kidneybohnen",
+      "1 EL Apfelmark",
+      "½ EL Haselnussmus",
+      "3 Datteln",
+      "100 ml Milch",
+      "½ EL Backkakao",
+      "125 g Dinkelmehl",
+      "1 TL Backpulver",
+      "Salz"
+    ],
+    "klassisch": [
+      "Datteln 10 Min. in heißem Wasser einweichen, abtropfen lassen.",
+      "Kidneybohnen, Apfelmark, Haselnussmus, Datteln, Milch und Backkakao fein pürieren.",
+      "Mehl, Backpulver und Salz mischen und mit der Masse verrühren.",
+      "Teig in eine Donutform oder Muffinform füllen.",
+      "Bei 180 °C Umluft ca. 15–20 Min. backen."
+    ],
+    "tm6": [
+      "Datteln 10 Min. einweichen, abtropfen lassen.",
+      "Bohnen, Apfelmark, Haselnussmus, Datteln, Milch und Kakao: 30 Sek./Stufe 8, Rand abschaben, bei Bedarf weitere 20 Sek./Stufe 8.",
+      "Mehl, Backpulver und Salz zugeben: 20 Sek./Stufe 3, Rest mit dem Spatel unterheben.",
+      "Im Ofen bei 180 °C Umluft 15–20 Min. backen."
+    ]
+  },
+  {
+    "id": "r042",
+    "name": "Linsenbrot",
+    "beschreibung": "Proteinreiches Brot aus eingeweichten Linsen, Eiern und Joghurt mit Kernen.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 75,
+    "kategorie": "Brot / Snack",
+    "eignung": "🔶 TM6 zum Mixen, Backen im Ofen",
+    "zutaten": [
+      "150 g Linsen",
+      "3 Eier",
+      "150 g Naturjoghurt",
+      "1 TL Salz",
+      "1 TL Backpulver",
+      "20 g Butter",
+      "30 g Kürbiskerne",
+      "30 g Sonnenblumenkerne"
+    ],
+    "klassisch": [
+      "Linsen mit Wasser bedecken und über Nacht einweichen, abgießen und abspülen.",
+      "Linsen, Eier, Joghurt, Salz, Backpulver und geschmolzene Butter cremig pürieren.",
+      "Kürbis- und Sonnenblumenkerne unterrühren.",
+      "Teig in eine mit Backpapier ausgelegte Form füllen.",
+      "Bei 180 °C 60 Min. backen."
+    ],
+    "tm6": [
+      "Eingeweichte Linsen abgießen, abspülen und in den Mixtopf geben.",
+      "Eier, Joghurt, Salz, Backpulver und Butter zugeben: 40 Sek./Linkslauf/Stufe 8, bei Bedarf 20 Sek. nachmixen.",
+      "Kerne mit dem Spatel unterheben.",
+      "Im Ofen bei 180 °C 60 Min. backen."
+    ]
+  },
+  {
+    "id": "r043",
+    "name": "Geröstetes Butternut-Carpaccio mit Feta & Walnüssen",
+    "beschreibung": "Dünne geröstete Kürbisscheiben mit Honig-Zitronen-Dressing, Feta und Walnüssen.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 25,
+    "kategorie": "Vorspeise",
+    "eignung": "🔶 TM6 + Backofen (Kürbis wird im Ofen geröstet)",
+    "zutaten": [
+      "175 g Butternut-Kürbis",
+      "3 EL Olivenöl",
+      "20 g Walnusskerne",
+      "50 g Feta",
+      "2 TL Honig",
+      "1 EL Zitronensaft",
+      "½ TL Thymian",
+      "Salz",
+      "Pfeffer"
+    ],
+    "klassisch": [
+      "Backofen auf 200 °C Umluft vorheizen, Kürbis in 2–3 mm dünne Scheiben schneiden.",
+      "Scheiben mit Öl bepinseln, salzen und 12–15 Min. rösten.",
+      "Walnüsse grob hacken.",
+      "Öl, Honig, Zitronensaft, Thymian, Salz und Pfeffer verrühren.",
+      "Kürbis anrichten, mit Dressing, Feta und Walnüssen toppen."
+    ],
+    "tm6": [
+      "Kürbis in 2–3 mm dünne Scheiben schneiden, mit Öl bepinseln und bei 200 °C Umluft 12–15 Min. rösten.",
+      "Walnüsse: 3 Sek./Stufe 5 grob hacken, umfüllen.",
+      "Dressing: Öl, Honig, Zitronensaft, Thymian, Salz, Pfeffer 5 Sek./Stufe 4 mischen.",
+      "Anrichten, Feta darüberbröckeln, Walnüsse streuen."
+    ]
+  },
+  {
+    "id": "r044",
+    "name": "Cremiges Butternut-Salbei-Risotto",
+    "beschreibung": "Cremiges Risotto mit Kürbiswürfeln, Parmesan und knusprigem Salbei komplett im Thermomix.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 32,
+    "kategorie": "Hauptgericht",
+    "eignung": "✅ komplett im TM6",
+    "zutaten": [
+      "235 g Butternut-Kürbis",
+      "45 g Parmesan",
+      "1 Schalotte",
+      "1 Knoblauchzehe",
+      "31 g Butter",
+      "160 g Risottoreis",
+      "40 g Weißwein",
+      "420 g Gemüsebrühe",
+      "7 Blätter Salbei",
+      "Salz",
+      "Pfeffer"
+    ],
+    "klassisch": [
+      "Kürbis würfeln, Parmesan reiben, Schalotte und Knoblauch fein würfeln.",
+      "Schalotte und Knoblauch in 15 g Butter glasig dünsten, Reis und Kürbis 3 Min. mitdünsten.",
+      "Mit Weißwein ablöschen und einkochen.",
+      "Heiße Brühe nach und nach zugeben, 18–20 Min. unter Rühren garen.",
+      "Salbei in Butter knusprig braten, Parmesan und 15 g kalte Butter unterheben, anrichten."
+    ],
+    "tm6": [
+      "Parmesan: 10 Sek./Stufe 10 reiben, umfüllen.",
+      "Kürbis: 4 Sek./Stufe 5 würfeln, umfüllen.",
+      "Schalotte und Knoblauch 5 Sek./Stufe 5, mit 15 g Butter 3 Min./120 °C/Stufe 1 dünsten.",
+      "Reis und Kürbis: 3 Min./120 °C/Linkslauf/Sanftrührstufe andünsten.",
+      "Wein: 1 Min./100 °C/Linkslauf/Sanftrührstufe einkochen.",
+      "Brühe, Salz und Pfeffer zugeben: 16–18 Min./100 °C/Linkslauf/Sanftrührstufe, Gareinsatz als Spritzschutz.",
+      "Salbei in Butter knusprig braten, Parmesan und 15 g kalte Butter unterheben."
+    ]
+  },
+  {
+    "id": "r045",
+    "name": "Warmes Zimt-Butternut-Püree mit Mascarpone & Spekulatius",
+    "beschreibung": "Warmes Kürbis-Dessert mit Zimt und Ahornsirup, dazu Mascarpone und Spekulatius.",
+    "portionen": 2,
+    "vorbereitung": 5,
+    "gesamt": 17,
+    "kategorie": "Dessert",
+    "eignung": "✅ komplett im TM6",
+    "zutaten": [
+      "135 g Butternut-Kürbis",
+      "40 g Wasser",
+      "½ TL Zimt",
+      "½ TL Vanilleextrakt",
+      "1 EL Ahornsirup",
+      "80 g Mascarpone",
+      "4 Gewürzspekulatius"
+    ],
+    "klassisch": [
+      "Kürbis mit Wasser, Zimt, Vanille und Ahornsirup 12–15 Min. weich garen.",
+      "Mit dem Stabmixer glatt pürieren.",
+      "Warm in Gläser füllen, Mascarpone daraufsetzen, Spekulatius darüber zerbröseln."
+    ],
+    "tm6": [
+      "Kürbis, Wasser, Zimt, Vanille und Ahornsirup: 12 Min./100 °C/Stufe 1 weich kochen.",
+      "Messbecher einsetzen: 20 Sek./Stufe 4 steigernd auf Stufe 8 pürieren.",
+      "Warm anrichten, Mascarpone daraufsetzen, Spekulatius zerbröseln."
+    ]
   }
 ]
