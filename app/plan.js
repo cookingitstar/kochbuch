@@ -44,7 +44,7 @@ const wtName = d => WT[(d.getDay() + 6) % 7];
 
 function vorschlag(kategorie) {
   if (kategorie === "Frühstück") return "fruehstueck";
-  if (["Suppe", "Salat", "Dessert"].includes(kategorie)) return "mittag";
+  if (["Suppe / Vorspeise", "Salat", "Dessert"].includes(kategorie)) return "mittag";
   return "abend";
 }
 const sortiert = list => list.slice().sort((a, b) => MAHL.findIndex(m => m.k === a.mahlzeit) - MAHL.findIndex(m => m.k === b.mahlzeit));

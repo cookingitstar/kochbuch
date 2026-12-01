@@ -448,7 +448,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 40,
-    "kategorie": "Suppe",
+    "kategorie": "Suppe / Vorspeise",
     "eignung": "✅ Komplett im TM6",
     "zutaten": [
       "150 g rote Linsen",
@@ -843,7 +843,7 @@
     "portionen": 2,
     "vorbereitung": 5,
     "gesamt": 25,
-    "kategorie": "Suppe",
+    "kategorie": "Suppe / Vorspeise",
     "eignung": "✅ Komplett im TM6",
     "zutaten": [
       "450 g Butternut-Kürbis",
@@ -1446,7 +1446,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 25,
-    "kategorie": "Suppe",
+    "kategorie": "Suppe / Vorspeise",
     "eignung": "🔶 TM6 + Backofen (Kürbis wird im Ofen geröstet)",
     "zutaten": [
       "175 g Butternut-Kürbis",

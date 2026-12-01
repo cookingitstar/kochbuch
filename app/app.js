@@ -22,7 +22,7 @@ SYNONYME.forEach((g, i) => g.forEach(w => SYN.set(w, i)));
 // Lebensmittelfarben je Kategorie: [Farbe, Schriftfarbe auf der Farbe, Symbol]
 const KAT = {
   "Hauptgericht": ["#d9461a", "#fff", "🍲"], "Frühstück": ["#f5c400", "#2d2a20", "🥣"], "Salat": ["#5c8a24", "#fff", "🥗"],
-  "Suppe": ["#e0961f", "#2d2a20", "🍜"], "Dessert": ["#8f5fa8", "#fff", "🍰"],
+  "Suppe / Vorspeise": ["#e0961f", "#2d2a20", "🍜"], "Dessert": ["#8f5fa8", "#fff", "🍰"],
 };
 const katStil = k => { const [c, t] = KAT[k] || ["#9a8f78", "#fff"]; return `--k:${c};--kt:${t}`; };
 const katText = k => `${(KAT[k] || [])[2] || "🍽"} ${esc(k)}`;
