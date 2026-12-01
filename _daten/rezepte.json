@@ -1413,7 +1413,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 75,
-    "kategorie": "Brot / Snack",
+    "kategorie": "Snack / Süßes",
     "eignung": "🔶 TM6 zum Mixen, Backen im Ofen",
     "zutaten": [
       "150 g Linsen",
@@ -1446,7 +1446,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 25,
-    "kategorie": "Vorspeise",
+    "kategorie": "Suppe",
     "eignung": "🔶 TM6 + Backofen (Kürbis wird im Ofen geröstet)",
     "zutaten": [
       "175 g Butternut-Kürbis",
