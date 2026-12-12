@@ -1540,5 +1540,254 @@
       "Messbecher einsetzen: 20 Sek./Stufe 4 steigernd auf Stufe 8 pürieren.",
       "Warm anrichten, Mascarpone daraufsetzen, Spekulatius zerbröseln."
     ]
+  },
+  {
+    "id": "r046",
+    "name": "Kichererbsen-Skyr-Creme mit Paprika und Gemüsesticks",
+    "beschreibung": "Cremiger Kichererbsen-Dip mit Skyr und gerösteter Paprika, dazu knackige Gemüsesticks.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 20,
+    "kategorie": "Dip / Snack",
+    "eignung": "✅ komplett im TM6",
+    "zutaten": [
+      "250 g Kichererbsen, gekocht (abgetropft)",
+      "125 g Skyr natur",
+      "100 g Paprika aus dem Glas, geröstet (abgetropft)",
+      "1 TL Kräutersalz",
+      "½ TL Pfeffer",
+      "1 TL geräuchertes Paprikapulver",
+      "1 Bund Schnittlauch",
+      "1 TL Hanfsamen",
+      "1½ TL Olivenöl",
+      "4 Karotten",
+      "1 Paprika",
+      "1 kleine Salatgurke",
+      "1 kleiner Kohlrabi"
+    ],
+    "klassisch": [
+      "Kichererbsen abgießen. In Wasser einen Teil der Schale abreiben und das Wasser abgießen. Das macht die Creme zarter.",
+      "Kichererbsen mit Skyr, Paprika, Kräutersalz, Pfeffer und Paprikapulver in einem hohen Gefäß fein pürieren, bis die Creme glatt ist.",
+      "Schnittlauch fein schneiden. Die Hälfte der Hanfsamen unterrühren, mit Salz abschmecken.",
+      "Creme anrichten, mit restlichen Hanfsamen bestreuen und mit wenig Olivenöl beträufeln.",
+      "Gemüse putzen und in Sticks schneiden. Dazu servieren."
+    ],
+    "tm6": [
+      "Kichererbsen abgießen. Schale wie oben von Hand in Wasser abreiben und abgießen.",
+      "Kichererbsen, Skyr, Paprika, Kräutersalz, Pfeffer und Paprikapulver in den Mixtopf: 30 Sek. / Stufe 6, dann 45 Sek. / Stufe 8. Bei Bedarf 1 bis 2 EL Wasser und 15 Sek. / Stufe 8 nachmixen.",
+      "Creme in eine Schüssel umfüllen. Schnittlauch von Hand mit der Schere schneiden, Hanfsamen unterrühren, abschmecken.",
+      "Anrichten wie oben. Gemüse von Hand in Sticks schneiden."
+    ]
+  },
+  {
+    "id": "r047",
+    "name": "Protein Skyr-Brownies",
+    "beschreibung": "Saftige Protein-Brownies aus Skyr, Ei und Kakao, mit Erythrit gesüßt und mit Schokostückchen.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 30,
+    "kategorie": "Dessert",
+    "eignung": "🔶 TM6 zum Mixen, Ofen zum Backen",
+    "zutaten": [
+      "150 g Skyr",
+      "1 Ei",
+      "50 g Weizenmehl",
+      "10 g Backkakao",
+      "40 g Erythrit",
+      "½ TL Backpulver",
+      "15 g Zartbitterschokolade"
+    ],
+    "klassisch": [
+      "Ei und Erythrit verrühren.",
+      "Skyr unterrühren.",
+      "Mehl, Kakao und Backpulver dazugeben und glatt rühren.",
+      "Schokolade grob hacken und unterheben.",
+      "Masse in eine kleine Backform geben und bei 180 °C Ober-/Unterhitze 15–20 Min. backen. Die Brownies sollen innen noch saftig sein."
+    ],
+    "tm6": [
+      "Schokolade zerkleinern: 5 Sek. / Stufe 6.",
+      "Ei und Erythrit: 20 Sek. / Stufe 4.",
+      "Skyr zugeben: 10 Sek. / Linkslauf / Stufe 3.",
+      "Mehl, Kakao und Backpulver zugeben: 15 Sek. / Stufe 4.",
+      "Schokolade mit dem Spatel unterheben, Masse in die Form füllen und im Ofen bei 180 °C 15–20 Min. backen."
+    ]
+  },
+  {
+    "id": "r048",
+    "name": "Rote-Linsen-Sticks für Kleinkinder",
+    "beschreibung": "Herzhafte Linsen-Käse-Sticks aus dem Ofen, als Fingerfood für Kleinkinder (plus 1–2 Std. Einweichen).",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 30,
+    "kategorie": "Snack",
+    "eignung": "🔶 TM6 für den Teig, Backofen zum Backen",
+    "zutaten": [
+      "100 g Rote Linsen, trocken",
+      "50 g Käse (4er-Mix), gerieben",
+      "1 EL Olivenöl",
+      "1 EL Apfelessig",
+      "1 Ei",
+      "½ TL Backpulver",
+      "½ Knoblauchzehe",
+      "½ TL Oregano",
+      "¼ TL Paprikapulver",
+      "1 Prise Pfeffer",
+      "1 EL Sesam"
+    ],
+    "klassisch": [
+      "Linsen 1–2 Std. in Wasser einweichen, abgießen und gut abtropfen lassen.",
+      "Backofen auf 160 °C Ober-/Unterhitze vorheizen, Backblech mit Backpapier belegen.",
+      "Alle Zutaten außer Sesam in eine Schüssel geben und mit dem Stabmixer fein pürieren.",
+      "Aus der Masse mit den Händen oder einem Spritzbeutel Stangen formen und auf das Blech legen. Mit Sesam bestreuen.",
+      "Ca. 15 Min. backen, bis die Sticks knackig sind und nicht mehr am Blech kleben. Gut auskühlen lassen."
+    ],
+    "tm6": [
+      "Linsen wie oben einweichen und abtropfen lassen.",
+      "Käse in den Mixtopf: 5 Sek. / Stufe 7 zerkleinern, dann in eine Schüssel umfüllen.",
+      "Linsen, Öl, Essig, Ei, Backpulver, Knoblauch, Oregano, Paprikapulver und Pfeffer in den Mixtopf: 20 Sek. / Stufe 8 fein pürieren. Bei Bedarf 1 EL Wasser zugeben.",
+      "Masse mit dem Spatel auf Backpapier oder in einen Spritzbeutel geben, formen, mit Sesam bestreuen.",
+      "Bei 160 °C ca. 15 Min. backen."
+    ]
+  },
+  {
+    "id": "r049",
+    "name": "Protein-Handbrot",
+    "beschreibung": "Herzhaftes Handbrot aus Magerquark und Dinkelmehl, belegt mit Frischkäse, Schinken und Käse.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 35,
+    "kategorie": "Snack / Brot",
+    "eignung": "🔶 TM6 nur für den Teig, Backen im Ofen",
+    "zutaten": [
+      "140 g Magerquark",
+      "120 g Dinkelmehl 1050",
+      "4 g Backpulver",
+      "0,8 TL Salz",
+      "56 g körniger Frischkäse light",
+      "16 g Schinkenwürfel",
+      "26 g Käse light, gerieben"
+    ],
+    "klassisch": [
+      "Ofen auf 180 °C Ober-/Unterhitze vorheizen.",
+      "Quark, Dinkelmehl, Backpulver und Salz zu einem Teig vermengen und gut verkneten.",
+      "Teig auf Backpapier ausrollen, mit Frischkäse bestreichen, Schinkenwürfel und Käse verteilen.",
+      "Die Seiten zusammenklappen bzw. übereinanderlegen.",
+      "Teig in 2 Stücke teilen, eindrücken und jeweils einen kleinen Schlitz einschneiden.",
+      "Ca. 25 Min. backen."
+    ],
+    "tm6": [
+      "Quark, Dinkelmehl, Backpulver und Salz in den Mixtopf: 30 Sek. / Stufe 4.",
+      "Teig mit Knetprogramm 1 Min. kneten. Ist er noch klebrig, von Hand fertig kneten.",
+      "Ofen auf 180 °C vorheizen.",
+      "Teig auf Backpapier ausrollen, belegen, falten und einschneiden wie oben.",
+      "Ca. 25 Min. bei 180 °C backen."
+    ]
+  },
+  {
+    "id": "r050",
+    "name": "Schoko-Süßkartoffel-Donuts",
+    "beschreibung": "Gesunde Schoko-Donuts aus Süßkartoffel, Banane und Mandelmus, ohne Industriezucker.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 35,
+    "kategorie": "Snack / Gebäck",
+    "eignung": "🔶 TM6 für den Teig, Backen im Ofen",
+    "zutaten": [
+      "100 g Süßkartoffel, gegart",
+      "½ Banane, sehr reif",
+      "1 kleines Ei",
+      "50 g Dinkelmehl 630",
+      "15 g gemahlene Mandeln",
+      "12 g Backkakao",
+      "20 g Mandelmus",
+      "25 ml Milch",
+      "1 TL Backpulver",
+      "½ TL Vanille"
+    ],
+    "klassisch": [
+      "Ofen auf 175 °C Ober-/Unterhitze vorheizen, Donutform fetten. Süßkartoffel vorab weich garen.",
+      "Süßkartoffel, Banane, Ei, Mandelmus und Milch cremig pürieren.",
+      "Mehl, Mandeln, Kakao, Backpulver und Vanille kurz unterrühren, nicht zu lange rühren.",
+      "Teig in die Form füllen und glatt streichen.",
+      "18–22 Min. backen (Stäbchenprobe), kurz in der Form abkühlen lassen, dann auf einem Gitter auskühlen."
+    ],
+    "tm6": [
+      "Süßkartoffel (gegart, in Stücken), Banane, Ei, Mandelmus und Milch in den Mixtopf: 30 Sek. / Linkslauf / Stufe 8, bei Bedarf Spatel nutzen.",
+      "Mehl, Mandeln, Kakao, Backpulver und Vanille zugeben: 15 Sek. / Linkslauf / Stufe 3.",
+      "Teig mit dem Spatel in die Donutform füllen.",
+      "Im Ofen bei 175 °C 18–22 Min. backen."
+    ]
+  },
+  {
+    "id": "r051",
+    "name": "Hackfleisch-Pide mit Quark-Mandel-Teig",
+    "beschreibung": "Türkische Pide-Boote ohne Weizenmehl, mit Quark-Mandel-Teig und würzigem Hackbelag.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 40,
+    "kategorie": "Hauptgericht",
+    "eignung": "🔶 TM6 für Teig und Hackbelag, Backen im Ofen",
+    "zutaten": [
+      "250 g Quark",
+      "90 g Mandelmehl",
+      "100 g geriebener Käse",
+      "2 Eier",
+      "250 g Rinderhackfleisch",
+      "½ Paprika",
+      "½ Bund Petersilie",
+      "½ EL Tomatenmark",
+      "½ TL Paprikapulver",
+      "½ TL Salz",
+      "1 Prise Pfeffer",
+      "1 EL Sesam",
+      "½ Zitrone"
+    ],
+    "klassisch": [
+      "Quark, Mandelmehl, Käse, Eier, Salz und Pfeffer zu einem Teig mischen. Der Teig muss nicht ruhen.",
+      "Mit feuchten Händen auf einem mit Backpapier belegten Blech kleine Pide-Boote formen, Ränder mit Sesam bestreuen.",
+      "Bei 170 °C ca. 10–12 Min. vorbacken.",
+      "Paprika und Petersilie fein hacken und mit Hackfleisch, Tomatenmark und Paprikapulver vermischen.",
+      "Hackmasse auf den vorgebackenen Pide-Booten verteilen.",
+      "Bei 170 °C weitere 15–20 Min. backen, bis das Hackfleisch durchgegart ist.",
+      "Warm mit frischer Petersilie und Zitronenspalten servieren."
+    ],
+    "tm6": [
+      "Teig: Quark, Eier, Mandelmehl, Salz und Pfeffer in den Mixtopf: 20 Sek. / Stufe 4. Käse zugeben: 10 Sek. / Stufe 3 / Linkslauf.",
+      "Paprika und Petersilie in den trockenen Mixtopf: 4 Sek. / Stufe 6 fein hacken.",
+      "Hackfleisch, Tomatenmark und Paprikapulver zugeben: 3 Min. / 120 °C / Linkslauf / Stufe 1.",
+      "Pide-Boote formen und bei 170 °C ca. 10–12 Min. vorbacken.",
+      "Hackmasse verteilen und bei 170 °C 15–20 Min. fertig backen."
+    ]
+  },
+  {
+    "id": "r052",
+    "name": "Cheesy Snack",
+    "beschreibung": "Einfache Käse-Frischkäse-Snacks aus dem Ofen mit Haferflocken, rund 47 kcal pro Stück.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 30,
+    "kategorie": "Snack",
+    "eignung": "🔶 TM6 nur zum Mischen, Backen im Ofen",
+    "zutaten": [
+      "100 g geriebener Käse, leicht",
+      "100 g körniger Frischkäse, leicht",
+      "½ Ei, verquirlt",
+      "15 g Haferflocken",
+      "¼ TL Salz",
+      "¼ TL Paprikapulver",
+      "1 Prise Pfeffer"
+    ],
+    "klassisch": [
+      "Käse und Frischkäse in einer Schüssel vermengen.",
+      "Ei, Haferflocken und Gewürze unterrühren, bis eine formbare Masse entsteht.",
+      "Mit feuchten Händen 9 kleine Häufchen formen und auf ein Blech mit Backpapier setzen.",
+      "Bei 180 °C Ober-/Unterhitze ca. 20 Min. backen, bis sie goldbraun sind."
+    ],
+    "tm6": [
+      "Haferflocken 10 Sek. / Stufe 10 zu feinem Mehl mahlen.",
+      "Käse, Frischkäse, Ei, Haferflocken und Gewürze 15 Sek. / Stufe 4 / Linkslauf vermischen. Zwischendurch mit dem Spatel nach unten schieben.",
+      "Masse mit feuchten Händen zu 9 Häufchen formen und auf Backpapier setzen.",
+      "Im Ofen bei 180 °C ca. 20 Min. backen."
+    ]
   }
 ]
