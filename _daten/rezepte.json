@@ -1789,5 +1789,305 @@
       "Masse mit feuchten Händen zu 9 Häufchen formen und auf Backpapier setzen.",
       "Im Ofen bei 180 °C ca. 20 Min. backen."
     ]
+  },
+  {
+    "id": "r053",
+    "name": "Bauernfrühstück High Protein mit Eiklar & Kochschinken",
+    "beschreibung": "Herzhaftes Kartoffel-Frühstück mit Eiklar und magerem Kochschinken, eiweißreich und gut vorzukochen.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 25,
+    "kategorie": "Frühstück",
+    "eignung": "🔶 TM6 + Pfanne (Zwiebel und Eiermasse im TM6)",
+    "zutaten": [
+      "500 g gekochte Kartoffeln (vom Vortag)",
+      "4 Eier (Größe M)",
+      "300 ml flüssiges Eiklar",
+      "150 g magerer Kochschinken",
+      "2 kleine Zwiebeln",
+      "2 TL Rapsöl",
+      "1/2 TL Salz",
+      "1 Prise Pfeffer",
+      "1/2 TL Paprikapulver",
+      "1 Bund Schnittlauch"
+    ],
+    "klassisch": [
+      "Kartoffeln in Scheiben schneiden und in einer beschichteten Pfanne mit dem Öl goldbraun anbraten.",
+      "Zwiebelwürfel und Schinkenwürfel kurz mitrösten.",
+      "Eier und Eiklar verquirlen, mit Salz, Pfeffer und Paprika würzen, über die Kartoffeln gießen und bei mittlerer Hitze stocken lassen.",
+      "Mit Schnittlauch bestreuen und servieren."
+    ],
+    "tm6": [
+      "Zwiebel 3 Sek. / Stufe 5 zerkleinern.",
+      "Öl zugeben und 3 Min. / 120 °C / Stufe 1 andünsten, die Zwiebel danach in eine Pfanne umfüllen.",
+      "Schinken von Hand würfeln.",
+      "Eier, Eiklar und Gewürze 10 Sek. / Stufe 4 verquirlen.",
+      "Kartoffeln, Zwiebel und Schinken in der Pfanne anbraten, die Eiermasse darübergießen und stocken lassen.",
+      "Mit Schnittlauch bestreuen."
+    ]
+  },
+  {
+    "id": "r054",
+    "name": "Kartoffel-Rösti-Waffeln mit Hüttenkäse & Räucherlachs",
+    "beschreibung": "Knusprige Waffeln aus geriebenen Kartoffeln, belegt mit Frischkäse und Räucherlachs.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 25,
+    "kategorie": "Frühstück",
+    "eignung": "🔶 TM6 nur für den Dip, Ausbacken im Waffeleisen oder in der Pfanne",
+    "zutaten": [
+      "500 g rohe Kartoffeln, geschält",
+      "2 Eier (Größe M)",
+      "200 g körniger Frischkäse light",
+      "100 g Räucherlachs",
+      "2 EL frischer Dill",
+      "1 TL Zitronensaft",
+      "1/2 TL Salz",
+      "1/4 TL Muskat"
+    ],
+    "klassisch": [
+      "Kartoffeln grob raspeln und in einem Küchentuch kräftig ausdrücken.",
+      "Mit Ei, Salz und Muskat vermengen.",
+      "Im vorgeheizten Waffeleisen oder als dünne Puffer in der Pfanne 6 bis 8 Min. knusprig ausbacken.",
+      "Frischkäse daraufstreichen, Räucherlachs auflegen und mit Dill und Zitronensaft verfeinern."
+    ],
+    "tm6": [
+      "Kartoffeln mit der Reibe von Hand raspeln und ausdrücken, nicht im TM6 raspeln, sie werden matschig.",
+      "Für den Dip Frischkäse, Dill, Zitronensaft und eine Prise Salz 15 Sek. / Stufe 4 cremig rühren.",
+      "Waffeln wie beim klassischen Rezept im Waffeleisen oder in der Pfanne ausbacken.",
+      "Mit Dip und Räucherlachs servieren."
+    ]
+  },
+  {
+    "id": "r055",
+    "name": "Shakshuka-Kartoffelpfanne mit Eiern & Feta light",
+    "beschreibung": "Kartoffel-Tomaten-Pfanne mit Kreuzkümmel und Chili, Eier darin gestockt und mit Feta light verfeinert.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 25,
+    "kategorie": "Frühstück",
+    "eignung": "🔶 TM6 + Pfanne (Kartoffeln und Tomaten im TM6, Eier in der Pfanne)",
+    "zutaten": [
+      "500 g Kartoffeln, klein gewürfelt",
+      "400 g Dosentomaten, gehackt",
+      "4 Eier (Größe M)",
+      "100 g Feta light",
+      "2 Knoblauchzehen",
+      "1 TL Rapsöl",
+      "1 TL Kreuzkümmel",
+      "1 Prise Chili",
+      "1/2 TL Salz"
+    ],
+    "klassisch": [
+      "Kartoffelwürfel mit Öl und gehacktem Knoblauch 5 Min. anbraten.",
+      "Tomaten, Kreuzkümmel, Chili und Salz zugeben und mit Deckel ca. 10 Min. köcheln, bis die Kartoffeln weich sind.",
+      "Zwei Mulden formen, Eier hineinschlagen und Feta darüberbröseln.",
+      "Abgedeckt ca. 5 Min. stocken lassen."
+    ],
+    "tm6": [
+      "Knoblauch 3 Sek. / Stufe 5 zerkleinern.",
+      "Öl zugeben und 3 Min. / 120 °C / Stufe 1 andünsten.",
+      "Kartoffelwürfel, Tomaten und Gewürze zugeben und 12 Min. / 100 °C / Linkslauf / Stufe 1 garen.",
+      "Masse in eine Pfanne umfüllen, Mulden formen, Eier hineinschlagen, Feta darüberbröseln und abgedeckt stocken lassen."
+    ]
+  },
+  {
+    "id": "r056",
+    "name": "Kartoffel-Hähnchen-Auflauf mit Brokkoli & Harzer Käse",
+    "beschreibung": "Schichtauflauf mit Kartoffeln, Hähnchenbrust und Brokkoli in einer Brühe-Sahne-Sauce, mit Harzer Käse überbacken.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 40,
+    "kategorie": "Mittagessen",
+    "eignung": "🔶 TM6 für Sauce und Käse, Garen im Ofen",
+    "zutaten": [
+      "500 g Kartoffeln in dünnen Scheiben",
+      "360 g Hähnchenbrustfilet",
+      "300 g Brokkoli in Röschen",
+      "200 ml Gemüsebrühe",
+      "60 ml Kochsahne 7 %",
+      "100 g Harzer Käse",
+      "1/2 TL Salz",
+      "1 Prise Pfeffer",
+      "1 Prise Muskatnuss"
+    ],
+    "klassisch": [
+      "Kartoffelscheiben, Brokkoli und gewürfeltes, gewürztes Hähnchen in eine kleine Auflaufform schichten.",
+      "Brühe mit Sahne, Salz, Pfeffer und Muskat verrühren und darübergießen.",
+      "Bei 190 °C Umluft ca. 25 Min. backen.",
+      "Die letzten 8 Min. den geriebenen Käse darüber schmelzen lassen."
+    ],
+    "tm6": [
+      "Harzer Käse 10 Sek. / Stufe 8 fein reiben.",
+      "Hähnchen von Hand würfeln und würzen.",
+      "Brühe, Sahne und Gewürze im Mixtopf 3 Min. / 90 °C / Linkslauf / Stufe 1 erwärmen.",
+      "Auflauf wie beim klassischen Rezept schichten, mit der Sauce übergießen, mit dem Käse bestreuen und im Ofen backen."
+    ]
+  },
+  {
+    "id": "r057",
+    "name": "Knusprige Kartoffel-Thunfisch-Frikadellen mit Kräuter-Skyr",
+    "beschreibung": "Bratlinge aus Kartoffeln und Thunfisch mit Frühlingszwiebel, dazu ein Skyr-Dip mit Kräutern und Knoblauch.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 30,
+    "kategorie": "Mittagessen",
+    "eignung": "🔶 TM6 für Masse und Dip, Braten in Pfanne oder Airfryer",
+    "zutaten": [
+      "500 g gekochte Kartoffeln",
+      "280 g Thunfisch im eigenen Saft, abgetropft",
+      "2 Eier (Größe M)",
+      "2 Frühlingszwiebeln",
+      "2 TL Senf",
+      "300 g Skyr mit Kräutern und Knoblauch",
+      "1/2 TL Salz",
+      "1 Prise Pfeffer"
+    ],
+    "klassisch": [
+      "Kartoffeln zerstampfen und mit Thunfisch, Ei, fein geschnittener Frühlingszwiebel, Senf und Gewürzen verkneten.",
+      "6 Bratlinge formen.",
+      "In der Pfanne mit wenig Öl oder im Airfryer bei 190 °C ca. 12 Min. goldbraun backen.",
+      "Skyr glattrühren und als Dip servieren."
+    ],
+    "tm6": [
+      "Gekochte Kartoffeln mit Senf, Ei, Thunfisch und Gewürzen 10 Sek. / Stufe 3 vermengen, nicht überkneten.",
+      "Frühlingszwiebel 3 Sek. / Stufe 4 unterrühren.",
+      "6 Bratlinge formen und wie beim klassischen Rezept braten oder im Airfryer backen.",
+      "Skyr 10 Sek. / Stufe 4 glattrühren und als Dip servieren."
+    ]
+  },
+  {
+    "id": "r058",
+    "name": "Herzhafter Kartoffel-Rote-Linsen-Eintopf mit Geflügel-Wiener",
+    "beschreibung": "Sämiger Eintopf aus Kartoffeln, roten Linsen und Suppengrün mit Geflügel-Wiener, ohne Sahne.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 25,
+    "kategorie": "Mittagessen",
+    "eignung": "✅ komplett im TM6",
+    "zutaten": [
+      "500 g Kartoffeln, gewürfelt",
+      "100 g rote Linsen",
+      "300 g Suppengrün aus Karotte, Sellerie und Lauch",
+      "900 ml Gemüsebrühe",
+      "4 Geflügel-Wiener, fettreduziert",
+      "1 TL Majoran",
+      "1/2 TL Salz"
+    ],
+    "klassisch": [
+      "Kartoffelwürfel, Suppengrün und abgespülte rote Linsen in der Brühe 15 Min. weich kochen.",
+      "Eine Kelle herausnehmen, pürieren und wieder unterrühren, so wird der Eintopf sämig.",
+      "Wiener in Scheiben schneiden und 3 Min. im heißen Eintopf ziehen lassen.",
+      "Mit Majoran und Salz abschmecken."
+    ],
+    "tm6": [
+      "Für den TM6 nur 760 ml Gemüsebrühe verwenden, da im Mixtopf weniger verdampft; bei Bedarf nachgießen.",
+      "Suppengrün 3 Sek. / Stufe 4 grob zerkleinern.",
+      "Brühe, Kartoffelwürfel, Linsen und Suppengrün in den Mixtopf geben und 15 Min. / 100 °C / Linkslauf / Stufe 1 garen.",
+      "Wiener in Scheiben schneiden und die letzten 3 Min. mitgaren: 3 Min. / 100 °C / Linkslauf / Stufe 1.",
+      "1 Kelle abnehmen, 10 Sek. / Stufe 6 pürieren und wieder unterrühren.",
+      "Mit Majoran und Salz abschmecken."
+    ]
+  },
+  {
+    "id": "r059",
+    "name": "Ofenkartoffel mit Kräuter-Quark & Putenbrust",
+    "beschreibung": "Ofenkartoffel mit cremigem Kräuter-Quark und scharf angebratener Putenbrust, reich an Eiweiß.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 40,
+    "kategorie": "Abendessen",
+    "eignung": "🔶 TM6 für Kräuter-Quark, Kartoffeln im Ofen oder Airfryer",
+    "zutaten": [
+      "600 g große Kartoffeln mit Schale",
+      "300 g Magerquark",
+      "100 g Skyr",
+      "300 g Putenbrust in Streifen",
+      "2 Knoblauchzehen",
+      "1 Bund Schnittlauch",
+      "1 Bund Petersilie",
+      "4 EL Mineralwasser",
+      "1/2 TL Salz"
+    ],
+    "klassisch": [
+      "Kartoffeln waschen, einstechen und im Ofen bei 200 °C ca. 35 Min. oder im Airfryer ca. 25 Min. garen.",
+      "Magerquark, Skyr, gehackte Kräuter, gepresste Knoblauchzehen, Mineralwasser und Salz verrühren.",
+      "Putenstreifen in der Pfanne scharf anbraten und würzen.",
+      "Kartoffeln einschneiden, Quark hineingeben und mit der Pute toppen."
+    ],
+    "tm6": [
+      "Kräuter 3 Sek. / Stufe 7 zerkleinern.",
+      "Knoblauch 3 Sek. / Stufe 5 zerkleinern, im Mixtopf belassen.",
+      "Quark, Skyr, Mineralwasser und Salz zugeben und 10 Sek. / Stufe 3 unterrühren.",
+      "Kartoffeln wie beim klassischen Rezept im Ofen oder Airfryer garen, Pute in der Pfanne braten."
+    ]
+  },
+  {
+    "id": "r060",
+    "name": "Warmer Kartoffel-Spinat-Salat mit Senf-Dressing & Rindersteak",
+    "beschreibung": "Warmer Kartoffelsalat mit Babyspinat, Senf-Quark-Dressing und gebratenem Rindersteak.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 25,
+    "kategorie": "Abendessen",
+    "eignung": "🔶 TM6 für Dressing, Steak in der Pfanne",
+    "zutaten": [
+      "500 g gekochte Kartoffeln, in Scheiben",
+      "300 g mageres Rinder-Minutensteak",
+      "200 g frischer Babyspinat",
+      "160 ml heiße Rinderbrühe",
+      "2 TL Senf",
+      "2 EL Apfelessig",
+      "2 EL Magerquark",
+      "1/2 TL Salz",
+      "1 Prise Pfeffer"
+    ],
+    "klassisch": [
+      "Heiße Brühe mit Senf, Apfelessig, Magerquark, Salz und Pfeffer verquirlen.",
+      "Über die warmen Kartoffelscheiben gießen.",
+      "Babyspinat vorsichtig unterheben, sodass er leicht zusammenfällt.",
+      "Rindersteak von jeder Seite 1 bis 2 Min. scharf anbraten, ruhen lassen und in Tranchen auf dem Salat anrichten."
+    ],
+    "tm6": [
+      "Brühe 3 Min. / 100 °C / Stufe 1 erhitzen.",
+      "Senf, Apfelessig, Quark, Salz und Pfeffer zugeben und 10 Sek. / Stufe 4 verquirlen.",
+      "Dressing über die warmen Kartoffelscheiben gießen und den Spinat unterheben.",
+      "Steak in der Pfanne anbraten und wie beim klassischen Rezept anrichten."
+    ]
+  },
+  {
+    "id": "r061",
+    "name": "Airfryer-Kartoffel-Wedges mit Garnelen & Knoblauch-Hüttenkäse",
+    "beschreibung": "Kartoffelspalten aus Airfryer oder Ofen mit Garnelen und einem Knoblauch-Frischkäse mit Kräutern.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 30,
+    "kategorie": "Abendessen",
+    "eignung": "🔶 TM6 für Frischkäse-Creme, Wedges im Airfryer oder Ofen",
+    "zutaten": [
+      "500 g Kartoffeln mit Schale, in Spalten",
+      "300 g Garnelen, küchenfertig",
+      "300 g körniger Frischkäse light",
+      "2 TL Olivenöl",
+      "1 TL Rosmarin",
+      "1 TL Paprikapulver",
+      "1 EL Zitronensaft",
+      "2 Knoblauchzehen",
+      "1 Bund Petersilie",
+      "1/2 TL Salz",
+      "1 Prise Pfeffer"
+    ],
+    "klassisch": [
+      "Kartoffelspalten mit Olivenöl, Rosmarin, Paprikapulver und Salz mischen.",
+      "Im Ofen bei 200 °C ca. 25 Min. oder im Airfryer ca. 18 Min. rösten.",
+      "Garnelen mit einer gehackten Knoblauchzehe und Zitronensaft in der Pfanne 3 Min. glasig braten.",
+      "Frischkäse mit der zweiten Knoblauchzehe, Pfeffer und gehackter Petersilie abschmecken und mit den Wedges und Garnelen servieren."
+    ],
+    "tm6": [
+      "Knoblauch 3 Sek. / Stufe 5 zerkleinern.",
+      "Frischkäse, Zitronensaft, Pfeffer und Petersilie zugeben und 10 Sek. / Stufe 3 verrühren.",
+      "Wedges wie beim klassischen Rezept im Airfryer oder Ofen rösten, Garnelen in der Pfanne braten.",
+      "Mit dem Knoblauch-Frischkäse servieren."
+    ]
   }
 ]
