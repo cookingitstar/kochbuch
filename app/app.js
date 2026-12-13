@@ -190,7 +190,8 @@ function karte({ r, zt, nt, fehlt }) {
     if (nt.length) info += `<br><span class="ok">✓ im Rezeptnamen: ${nt.map(esc).join(", ")}</span>`;
   }
   const ziel = planState.pick ? `href="#/" data-pick="${r.id}"` : `href="#/${r.id}"`;
-  return `<a class="card" style="${katStil(r.kategorie)}" ${ziel}><b>${esc(r.name)}</b><br><span class="bd">${katText(r.kategorie)}</span><span class="muted">${r.gesamt} Min. · ${esc(r.eignung)}</span>${info}</a>`;
+  const th = r.thumb ? `<img class="th" src="${esc(bildUrl(r.thumb))}" alt="" width="76" height="76" loading="lazy">` : "";
+  return `<a class="card${th ? " mitbild" : ""}" style="${katStil(r.kategorie)}" ${ziel}>${th}<span class="ct"><b>${esc(r.name)}</b><br><span class="bd">${katText(r.kategorie)}</span><span class="muted">${r.gesamt} Min. · ${esc(r.eignung)}</span>${info}</span></a>`;
 }
 
 let wakeLock = null;
@@ -208,6 +209,7 @@ function renderRezept(id) {
   const schritte = (state.tab.v === "tm6" && hatTm6 ? r.tm6 : r.klassisch).map(s => `<li>${esc(s)}</li>`).join("");
   $app.innerHTML = `
     <a class="back muted" href="#/">← Alle Rezepte</a>
+    ${r.bild ? `<figure class="hero"><img src="${esc(bildUrl(r.bild))}" alt="${esc(r.name)}" width="800" height="600"><figcaption>Bild KI-generiert, kein Foto des echten Gerichts</figcaption></figure>` : ""}
     <h1>${esc(r.name)}</h1><p>${esc(r.beschreibung)}</p>
     <div class="chips"><span>${r.vorbereitung} Min. aktiv</span><span>${r.gesamt} Min. gesamt</span><span class="bd" style="${katStil(r.kategorie)}">${katText(r.kategorie)}</span><span>${esc(r.eignung)}</span></div>
     ${typeof sterneHtml === "function" ? sterneHtml(r) : ""}
@@ -236,6 +238,8 @@ function renderRezept(id) {
 
 // Bring! liest die Zutaten aus der öffentlichen Rezeptseite (schema.org-Daten), nicht aus Text.
 const SEITEN_BASIS = "https://cookingitstar.github.io/kochbuch/rezepte/";
+// Bilder liegen im Wurzelordner (bilder/…); in der Android-App kommen sie von GitHub Pages.
+const bildUrl = p => (IST_APP ? "https://cookingitstar.github.io/kochbuch/" : "../") + p;
 const seitenLink = r => `${SEITEN_BASIS}${r.id}.html`;
 const bringLink = (r, n) => "https://api.getbring.com/rest/bringrecipes/deeplink?url=" + encodeURIComponent(seitenLink(r)) +
   `&source=web&baseQuantity=${r.portionen}&requestedQuantity=${n}`;
