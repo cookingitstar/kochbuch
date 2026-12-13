@@ -148,7 +148,7 @@ function kacheln() {
     const bild = state.daten.filter(r => r.kategorie === k && r.bild).sort((a, b) => a.id.localeCompare(b.id))[0];
     const bg = bild ? `background-image:url('${esc(bildUrl(bild.bild))}');` : "";
     return `<button class="kap" style="${bg}--k:${(KAT[k] || ["#888"])[0]}" data-kat="${esc(k)}"><span class="n">${zahl[k]}</span>
-      <span class="kt"><small>KAPITEL</small><b>${esc(k)}</b></span></button>`;
+      <span class="kt"><b>${esc(k)}</b></span></button>`;
   };
   const schnell = state.daten.filter(r => r.gesamt <= 30).length;
   const tm6 = state.daten.filter(r => r.tm6stufe !== "nein").length;
