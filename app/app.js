@@ -21,8 +21,8 @@ SYNONYME.forEach((g, i) => g.forEach(w => SYN.set(w, i)));
 
 // Lebensmittelfarben je Kategorie: [Farbe, Schriftfarbe auf der Farbe, Symbol]
 const KAT = {
-  "Hauptgericht": ["#d9461a", "#fff", "🍲"], "Frühstück": ["#f5c400", "#2d2a20", "🥣"], "Salat": ["#5c8a24", "#fff", "🥗"],
-  "Suppe / Vorspeise": ["#e0961f", "#2d2a20", "🍜"], "Dessert": ["#8f5fa8", "#fff", "🍰"],
+  "Frühstück": ["#f5c400", "#2d2a20", "🥣"], "Hauptgerichte": ["#d9461a", "#fff", "🍲"], "Suppen & Vorspeisen": ["#14a89d", "#fff", "🍜"],
+  "Salate": ["#5c8a24", "#fff", "🥗"], "Snacks & Süßes": ["#e8467c", "#fff", "🍪"], "Desserts": ["#8f5fa8", "#fff", "🍰"],
 };
 const katStil = k => { const [c, t] = KAT[k] || ["#9a8f78", "#fff"]; return `--k:${c};--kt:${t}`; };
 const katText = k => `${(KAT[k] || [])[2] || "🍽"} ${esc(k)}`;
@@ -96,7 +96,6 @@ function zutatText(z, faktor) {
 }
 
 // ---------- Ansichten ----------
-const KAT_NAME = { Hauptgericht: "Hauptgerichte" };
 const anz = n => `${n} ${n === 1 ? "Rezept" : "Rezepte"}`;
 // Startseite mit Kacheln, solange nichts gesucht oder gefiltert wird.
 const zeigeKacheln = () => !(state.tokens.length || state.draft.trim() || state.kat || state.alle || state.tm6 || state.zeit);
@@ -111,7 +110,7 @@ function kacheln() {
   const reihe = k => (Object.keys(KAT).includes(k) ? Object.keys(KAT).indexOf(k) : 99);
   const kats = Object.keys(zahl).sort((x, y) => reihe(x) - reihe(y) || x.localeCompare(y, "de"));
   const tile = k => `<button class="tile" style="${katStil(k)}" data-kat="${esc(k)}"><span class="e">${(KAT[k] || [])[2] || "🍽"}</span>
-      <span><b>${esc(KAT_NAME[k] || k)}</b><small>${anz(zahl[k])}</small></span></button>`;
+      <span><b>${esc(k)}</b><small>${anz(zahl[k])}</small></span></button>`;
   const schnell = state.daten.filter(r => r.gesamt <= 30).length;
   const tm6 = state.daten.filter(r => r.tm6stufe !== "nein").length;
   return `<h2 class="lab">Was möchtest du kochen?</h2>

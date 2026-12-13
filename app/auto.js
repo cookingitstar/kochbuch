@@ -26,10 +26,10 @@ function bindSterne(r) {
 const auto = { woche: 1, personen: 2, aus: new Set(), haben: [], eingabe: "", vor: null, seed: 1 };
 const AUTO_POOL = {
   fruehstueck: r => r.kategorie === "Frühstück",
-  mittag: r => ["Mittagessen", "Suppe / Vorspeise", "Salat", "Hauptgericht"].includes(r.kategorie),
-  abend: r => ["Abendessen", "Hauptgericht"].includes(r.kategorie),
+  mittag: r => ["Suppen & Vorspeisen", "Salate", "Hauptgerichte"].includes(r.kategorie),
+  abend: r => ["Hauptgerichte"].includes(r.kategorie),
 };
-const AUTO_PASST = { mittag: { "Mittagessen": 2, "Suppe / Vorspeise": 1, "Salat": 1 }, abend: { "Abendessen": 2 } };
+const AUTO_PASST = { mittag: { "Suppen & Vorspeisen": 1, "Salate": 1 } };
 const SPAET = 45; // Rezepte über 45 Minuten nur am Wochenende
 
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

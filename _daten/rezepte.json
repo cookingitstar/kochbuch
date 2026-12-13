@@ -6,7 +6,7 @@
     "portionen": 4,
     "vorbereitung": 5,
     "gesamt": 65,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 Sehr gut im TM6 möglich (ca. 25 Min.)",
     "zutaten": [
       "250 g rote Linsen",
@@ -45,7 +45,7 @@
     "portionen": 4,
     "vorbereitung": 15,
     "gesamt": 40,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Soße und Zwiebel, backen im Ofen",
     "zutaten": [
       "300 g Dönerfleisch",
@@ -84,7 +84,7 @@
     "portionen": 3,
     "vorbereitung": 5,
     "gesamt": 25,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "✅ Komplett im TM6",
     "zutaten": [
       "100 g rote Linsen",
@@ -123,7 +123,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 25,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Hack und Corn-Mischung, Süßkartoffel im Airfryer",
     "zutaten": [
       "400 g Süßkartoffel",
@@ -162,7 +162,7 @@
     "portionen": 2,
     "vorbereitung": 5,
     "gesamt": 25,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für den Teig, Ausbacken in der Pfanne",
     "zutaten": [
       "110 g Quinoa",
@@ -191,7 +191,7 @@
     "portionen": 4,
     "vorbereitung": 10,
     "gesamt": 45,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für die Linsen, Feta im Ofen",
     "zutaten": [
       "150 g rote Linsen",
@@ -225,7 +225,7 @@
     "portionen": 4,
     "vorbereitung": 15,
     "gesamt": 50,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 nur zum Anrühren",
     "zutaten": [
       "250 g körniger Frischkäse",
@@ -315,7 +315,7 @@
     "portionen": 3,
     "vorbereitung": 15,
     "gesamt": 30,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "✅ Teig im TM6, Braten in Pfanne oder Airfryer",
     "zutaten": [
       "200 g rote Linsen",
@@ -349,7 +349,7 @@
     "portionen": 2,
     "vorbereitung": 5,
     "gesamt": 30,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für den Teig, Ausbacken in der Pfanne",
     "zutaten": [
       "170 g Haferflocken",
@@ -376,7 +376,7 @@
     "portionen": 2,
     "vorbereitung": 5,
     "gesamt": 20,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "❌ Besser in der Pfanne",
     "zutaten": [
       "2 Kartoffeln",
@@ -407,7 +407,7 @@
     "portionen": 4,
     "vorbereitung": 15,
     "gesamt": 15,
-    "kategorie": "Salat",
+    "kategorie": "Salate",
     "eignung": "🔶 Kein Kochen, TM6 zum Zerkleinern",
     "zutaten": [
       "1 Glas Mais",
@@ -448,7 +448,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 40,
-    "kategorie": "Suppe / Vorspeise",
+    "kategorie": "Suppen & Vorspeisen",
     "eignung": "✅ Komplett im TM6",
     "zutaten": [
       "150 g rote Linsen",
@@ -484,7 +484,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 35,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 optional zum Mixen, Backen im Ofen",
     "zutaten": [
       "300 g Hüttenkäse",
@@ -512,7 +512,7 @@
     "portionen": 2,
     "vorbereitung": 20,
     "gesamt": 20,
-    "kategorie": "Dessert",
+    "kategorie": "Desserts",
     "eignung": "✅ Komplett im TM6",
     "zutaten": [
       "150 g Blumenkohl",
@@ -568,7 +568,7 @@
     "portionen": 2,
     "vorbereitung": 20,
     "gesamt": 60,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 zum Raspeln und Verrühren, Backen im Ofen",
     "zutaten": [
       "1 Zucchini",
@@ -677,7 +677,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 40,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 nur zum Raspeln",
     "zutaten": [
       "300 g Süßkartoffel",
@@ -712,7 +712,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 25,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 nur zum Kneten",
     "zutaten": [
       "250 g Dinkelmehl",
@@ -741,7 +741,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 40,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "❌ Besser klassisch (Ofen)",
     "zutaten": [
       "200 g Feta",
@@ -773,7 +773,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 35,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 zum Raspeln und Vermengen",
     "zutaten": [
       "100 g Couscous",
@@ -808,7 +808,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 30,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "✅ Soße komplett im TM6",
     "zutaten": [
       "200 g Nudeln",
@@ -843,7 +843,7 @@
     "portionen": 2,
     "vorbereitung": 5,
     "gesamt": 25,
-    "kategorie": "Suppe / Vorspeise",
+    "kategorie": "Suppen & Vorspeisen",
     "eignung": "✅ Komplett im TM6",
     "zutaten": [
       "450 g Butternut-Kürbis",
@@ -874,7 +874,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 35,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "❌ Besser klassisch (Ofen)",
     "zutaten": [
       "700 g Butternut-Kürbis",
@@ -904,7 +904,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 25,
-    "kategorie": "Salat",
+    "kategorie": "Salate",
     "eignung": "🔶 TM6 nur zum Zerkleinern und fürs Dressing",
     "zutaten": [
       "¼ Rotkohl",
@@ -946,7 +946,7 @@
     "portionen": 2,
     "vorbereitung": 30,
     "gesamt": 90,
-    "kategorie": "Snack / Süßes",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 für Boden, Karamell und Schokolade",
     "zutaten": [
       "50 g Haferflocken",
@@ -980,7 +980,7 @@
     "portionen": 2,
     "vorbereitung": 40,
     "gesamt": 60,
-    "kategorie": "Snack / Süßes",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 für Datteln, Teig und Schokolade",
     "zutaten": [
       "250 g weiche Medjool-Datteln",
@@ -1015,7 +1015,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 20,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 nur zum Anrühren des Teigs",
     "zutaten": [
       "1000 g Magerquark",
@@ -1045,7 +1045,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 15,
-    "kategorie": "Snack / Süßes",
+    "kategorie": "Snacks & Süßes",
     "eignung": "✅ Basis komplett im TM6",
     "zutaten": [
       "250 g Kichererbsen (Abtropfgewicht)",
@@ -1078,7 +1078,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 55,
-    "kategorie": "Salat",
+    "kategorie": "Salate",
     "eignung": "🔶 TM6 nur für Sauce und Kräuter",
     "zutaten": [
       "10 Röschen Rosenkohl",
@@ -1117,7 +1117,7 @@
     "portionen": 4,
     "vorbereitung": 15,
     "gesamt": 75,
-    "kategorie": "Snack / Süßes",
+    "kategorie": "Snacks & Süßes",
     "eignung": "✅ Teig und Schokolade im TM6",
     "zutaten": [
       "200 g Haferflocken",
@@ -1151,7 +1151,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 45,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 nur zum Anrühren des Teigs",
     "zutaten": [
       "150 g Dinkelvollkornmehl",
@@ -1188,7 +1188,7 @@
     "portionen": 4,
     "vorbereitung": 40,
     "gesamt": 60,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Teig und Hackfüllung",
     "zutaten": [
       "500 g Magerquark",
@@ -1233,7 +1233,7 @@
     "portionen": 4,
     "vorbereitung": 15,
     "gesamt": 50,
-    "kategorie": "Snack / Süßes",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 für den Teig, Backen im Ofen",
     "zutaten": [
       "200 g Kidneybohnen (Dose)",
@@ -1265,7 +1265,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 25,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 nur zum Mixen der Masse",
     "zutaten": [
       "1 Dose Kidneybohnen (250 g)",
@@ -1298,7 +1298,7 @@
     "portionen": 4,
     "vorbereitung": 15,
     "gesamt": 60,
-    "kategorie": "Dessert",
+    "kategorie": "Desserts",
     "eignung": "🔶 TM6 für Pürieren und Teig, Backen im Ofen",
     "zutaten": [
       "250 g Rote Bete (gekocht)",
@@ -1336,7 +1336,7 @@
     "portionen": 2,
     "vorbereitung": 25,
     "gesamt": 50,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Dressing, Raspeln, Reis und Edamame; Crispy Rice im Ofen",
     "zutaten": [
       "100 g Reis",
@@ -1379,7 +1379,7 @@
     "portionen": 2,
     "vorbereitung": 20,
     "gesamt": 40,
-    "kategorie": "Snack / Süßes",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 zum Pürieren und Mischen, Backen im Ofen",
     "zutaten": [
       "50 g Kidneybohnen",
@@ -1413,7 +1413,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 75,
-    "kategorie": "Snack / Süßes",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 zum Mixen, Backen im Ofen",
     "zutaten": [
       "150 g Linsen",
@@ -1446,7 +1446,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 25,
-    "kategorie": "Suppe / Vorspeise",
+    "kategorie": "Suppen & Vorspeisen",
     "eignung": "🔶 TM6 + Backofen (Kürbis wird im Ofen geröstet)",
     "zutaten": [
       "175 g Butternut-Kürbis",
@@ -1480,7 +1480,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 32,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "✅ komplett im TM6",
     "zutaten": [
       "235 g Butternut-Kürbis",
@@ -1519,7 +1519,7 @@
     "portionen": 2,
     "vorbereitung": 5,
     "gesamt": 17,
-    "kategorie": "Dessert",
+    "kategorie": "Desserts",
     "eignung": "✅ komplett im TM6",
     "zutaten": [
       "135 g Butternut-Kürbis",
@@ -1548,7 +1548,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 20,
-    "kategorie": "Dip / Snack",
+    "kategorie": "Snacks & Süßes",
     "eignung": "✅ komplett im TM6",
     "zutaten": [
       "250 g Kichererbsen, gekocht (abgetropft)",
@@ -1586,7 +1586,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 30,
-    "kategorie": "Dessert",
+    "kategorie": "Desserts",
     "eignung": "🔶 TM6 zum Mixen, Ofen zum Backen",
     "zutaten": [
       "150 g Skyr",
@@ -1619,7 +1619,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 30,
-    "kategorie": "Snack",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 für den Teig, Backofen zum Backen",
     "zutaten": [
       "100 g Rote Linsen, trocken",
@@ -1656,7 +1656,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 35,
-    "kategorie": "Snack / Brot",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 nur für den Teig, Backen im Ofen",
     "zutaten": [
       "140 g Magerquark",
@@ -1690,7 +1690,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 35,
-    "kategorie": "Snack / Gebäck",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 für den Teig, Backen im Ofen",
     "zutaten": [
       "100 g Süßkartoffel, gegart",
@@ -1725,7 +1725,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 40,
-    "kategorie": "Hauptgericht",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Teig und Hackbelag, Backen im Ofen",
     "zutaten": [
       "250 g Quark",
@@ -1766,7 +1766,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 30,
-    "kategorie": "Snack",
+    "kategorie": "Snacks & Süßes",
     "eignung": "🔶 TM6 nur zum Mischen, Backen im Ofen",
     "zutaten": [
       "100 g geriebener Käse, leicht",
@@ -1898,7 +1898,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 40,
-    "kategorie": "Mittagessen",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Sauce und Käse, Garen im Ofen",
     "zutaten": [
       "500 g Kartoffeln in dünnen Scheiben",
@@ -1931,7 +1931,7 @@
     "portionen": 2,
     "vorbereitung": 15,
     "gesamt": 30,
-    "kategorie": "Mittagessen",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Masse und Dip, Braten in Pfanne oder Airfryer",
     "zutaten": [
       "500 g gekochte Kartoffeln",
@@ -1963,7 +1963,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 25,
-    "kategorie": "Mittagessen",
+    "kategorie": "Hauptgerichte",
     "eignung": "✅ komplett im TM6",
     "zutaten": [
       "500 g Kartoffeln, gewürfelt",
@@ -1996,7 +1996,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 40,
-    "kategorie": "Abendessen",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Kräuter-Quark, Kartoffeln im Ofen oder Airfryer",
     "zutaten": [
       "600 g große Kartoffeln mit Schale",
@@ -2029,7 +2029,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 25,
-    "kategorie": "Abendessen",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Dressing, Steak in der Pfanne",
     "zutaten": [
       "500 g gekochte Kartoffeln, in Scheiben",
@@ -2062,7 +2062,7 @@
     "portionen": 2,
     "vorbereitung": 10,
     "gesamt": 30,
-    "kategorie": "Abendessen",
+    "kategorie": "Hauptgerichte",
     "eignung": "🔶 TM6 für Frischkäse-Creme, Wedges im Airfryer oder Ofen",
     "zutaten": [
       "500 g Kartoffeln mit Schale, in Spalten",
