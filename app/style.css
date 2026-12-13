@@ -187,3 +187,8 @@ body.druck main{max-width:none}
   body.druck .bogenwrap{zoom:1!important;display:block}
   body.druck .bogen{margin:0;box-shadow:none}
 }
+
+/* Verschieben per Ziehen */
+.ml .grip{touch-action:none;cursor:grab;font-size:1.25rem;width:44px;height:44px;border-radius:12px;color:var(--muted)}
+.ml.zieht{position:relative;z-index:5;background:var(--chip);border-radius:12px;box-shadow:var(--shadow);opacity:.95}
+.ml .x{flex:none}

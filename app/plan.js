@@ -87,6 +87,7 @@ function renderPlan() {
       if (!r) return `<div class="ml"><div class="t">${mh.e}</div><div class="r" style="--k:#9a8f78">Rezept nicht mehr vorhanden</div><button class="x" data-del="${e.id}" aria-label="Entfernen">✕</button></div>`;
       return `<div class="ml"><div class="t" title="${mh.n}">${mh.e}</div>
         <a class="r" style="${katStil(r.kategorie)}" href="#/${r.id}" data-open="${e.portionen}">${esc(r.name)}<small>${e.portionen} ${e.portionen === 1 ? "Portion" : "Portionen"} · ${r.gesamt} Min.</small></a>
+        <button class="x grip" data-grip="${e.id}" aria-label="${esc(r.name)}: nach oben oder unten ziehen, um die Mahlzeit zu wechseln" title="Ziehen: Mittag ⇄ Abend">⇅</button>
         <button class="x" data-del="${e.id}" aria-label="${esc(r.name)} entfernen">✕</button></div>`;
     }).join("");
     const frei = MAHL.filter(mh => !es.some(e => e.mahlzeit === mh.k))
@@ -100,7 +101,7 @@ function renderPlan() {
     <div class="wk"><button class="wk-btn" data-w="-1" aria-label="Vorige Woche">‹</button>
       <div>${wochenText(m)}${planState.woche !== 0 ? ` <button class="pill klein" data-heute>Diese Woche</button>` : ""}</div>
       <button class="wk-btn" data-w="1" aria-label="Nächste Woche">›</button></div>
-    <p class="row"><a class="pill" href="#/vorschlag">✨ Woche vorschlagen</a>${inWoche.length ? `<a class="pill" href="#/druck">🖨 Drucken / PDF</a>` : ""}</p>
+    <p class="row"><a class="pill" href="#/vorschlag">✨ Woche vorschlagen</a>${inWoche.length ? `<a class="pill" href="#/druck">📤 Teilen / Drucken</a>` : ""}</p>
     ${inWoche.length ? "" : `<p class="muted">Noch nichts geplant. Tippe unten bei einer Mahlzeit auf „＋“ oder öffne ein Rezept und wähle „Zum Wochenplan hinzufügen“.</p>`}
     ${tage}
     ${inWoche.length ? `<a class="bring" href="#/einkauf"><span class="ico">🛒</span><span><b>Einkaufsliste (${anz(inWoche.length)})</b><small>Zutaten zusammenfassen, prüfen und an Bring! senden</small></span></a>
@@ -108,6 +109,7 @@ function renderPlan() {
   $app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { planState.woche += +b.dataset.w; renderPlan(); });
   const hb = $app.querySelector("[data-heute]"); if (hb) hb.onclick = () => { planState.woche = 0; renderPlan(); };
   $app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { plan = plan.filter(e => e.id !== b.dataset.del); speicherePlan(); updateNav(); renderPlan(); });
+  if (typeof ziehbar === "function") ziehbar($app, verschiebeEintrag);
   $app.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", () => { const id = a.getAttribute("href").slice(2); state.portionen = { id, n: +a.dataset.open }; }));
   $app.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
     const [datum, mahlzeit] = b.dataset.add.split("|");
@@ -120,6 +122,17 @@ function renderPlan() {
     if (!confirm(`Alle ${inWoche.length} Rezepte dieser Woche aus dem Plan nehmen?`)) return;
     const ids = new Set(inWoche.map(e => e.id)); plan = plan.filter(e => !ids.has(e.id)); speicherePlan(); updateNav(); renderPlan();
   };
+}
+
+// Mahlzeit per Ziehen am Griff wechseln (Mittag ⇄ Abend …); ist der Platz belegt, tauschen beide.
+function verschiebeEintrag(id, richtung) {
+  const e = plan.find(x => x.id === id); if (!e) return;
+  const ziel = zielMahlzeit(e.mahlzeit, richtung);
+  if (!ziel) { toast(richtung > 0 ? "Weiter nach unten geht es nicht." : "Weiter nach oben geht es nicht."); return; }
+  const andere = plan.find(x => x !== e && x.datum === e.datum && x.mahlzeit === ziel);
+  if (andere) andere.mahlzeit = e.mahlzeit;
+  e.mahlzeit = ziel; speicherePlan(); renderPlan();
+  toast(andere ? `${mahl(ziel).n} und ${mahl(andere.mahlzeit).n} getauscht` : `Jetzt ${mahl(ziel).n}`);
 }
 
 // Auswahlmodus: Rezept für einen freien Platz aussuchen (Banner über der Liste, Klick fügt hinzu).

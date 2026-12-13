@@ -27,16 +27,16 @@ const auto = { woche: 1, personen: 2, aus: new Set(), haben: [], eingabe: "", vo
 const AUTO_POOL = {
   fruehstueck: r => r.kategorie === "Frühstück",
   mittag: r => ["Suppen & Vorspeisen", "Salate", "Hauptgerichte"].includes(r.kategorie),
-  abend: r => ["Hauptgerichte"].includes(r.kategorie),
+  abend: r => ["Suppen & Vorspeisen", "Salate", "Hauptgerichte"].includes(r.kategorie),
 };
-const AUTO_PASST = { mittag: { "Suppen & Vorspeisen": 1, "Salate": 1 } };
+const AUTO_PASST = { mittag: { "Suppen & Vorspeisen": 1, "Salate": 1 }, abend: { "Hauptgerichte": 1 } };
 const SPAET = 45; // Rezepte über 45 Minuten nur am Wochenende
 
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function nutztZutat(r, t) {
   return r.zutaten.some(z => !z.basis && norm(z.name).split(/[\s\-\/(),]+/).some(w => w.startsWith(t) || (t.length >= 4 && w.includes(t))));
 }
-function waehle(ti, mk, belegt, rnd, ausser) {
+function waehle(ti, mk, belegt, rnd, ausser, streuung = 3) {
   const we = ti >= 5;
   let kand = state.daten.filter(AUTO_POOL[mk]);
   const passend = kand.filter(r => we || r.gesamt <= SPAET);
@@ -46,7 +46,7 @@ function waehle(ti, mk, belegt, rnd, ausser) {
     benutzt[b.rid] = (benutzt[b.rid] || 0) + 1;
     const r = rez(b.rid); if (r) auto.haben.forEach(t => { if (nutztZutat(r, t)) tokNutz[t] = (tokNutz[t] || 0) + 1; });
   });
-  const wertung = kand.filter(r => r.id !== ausser).map(r => {
+  const wertung = kand.filter(r => !(ausser instanceof Set ? ausser.has(r.id) : r.id === ausser)).map(r => {
     const abst = belegt.filter(b => b.rid === r.id).map(b => Math.abs(b.tag - ti));
     const nah = abst.length ? Math.min(...abst) : 99;
     let s = 0;
@@ -56,7 +56,7 @@ function waehle(ti, mk, belegt, rnd, ausser) {
     auto.haben.forEach(t => { if (nutztZutat(r, t)) s += 6 / (1 + (tokNutz[t] || 0)); });
     s += (AUTO_PASST[mk] || {})[r.kategorie] || 0;
     if (!we) s -= Math.max(0, r.gesamt - 30) / 8;
-    s += rnd() * 3;
+    s += rnd() * streuung;
     return { r, s };
   }).sort((a, b) => b.s - a.s);
   return wertung.length ? wertung[0].r.id : null;
@@ -79,8 +79,33 @@ function neuFuer(i) {
   auto.seed++;
   const s = auto.vor.slots[i], rnd = mulberry(auto.seed * 104729 + 7);
   const rest = auto.vor.slots.filter((_, j) => j !== i);
-  const neu = waehle(s.tag, s.mk, rest, rnd, s.rid);
-  if (neu) s.rid = neu;
+  s.gesehen = s.gesehen || new Set([s.rid]);
+  let neu = waehle(s.tag, s.mk, rest, rnd, s.gesehen, 8);
+  if (!neu) { s.gesehen = new Set([s.rid]); neu = waehle(s.tag, s.mk, rest, rnd, s.gesehen, 8); } // alle gesehen: von vorn
+  if (neu) { s.rid = neu; s.gesehen.add(neu); }
+}
+
+// ---------- Verschieben (Mittag ⇄ Abend …) per Ziehen am Griff ----------
+const MAHL_REIHE = MAHL.map(m => m.k);
+function zielMahlzeit(mk, richtung) { const n = MAHL_REIHE.indexOf(mk) + richtung; return n >= 0 && n < MAHL_REIHE.length ? MAHL_REIHE[n] : null; }
+function ziehbar(root, onMove) {
+  root.querySelectorAll("[data-grip]").forEach(g => {
+    const row = g.closest(".ml"), id = g.dataset.grip; let y0 = null;
+    const zurueck = () => { y0 = null; row.style.transform = ""; row.classList.remove("zieht"); };
+    g.addEventListener("pointerdown", e => { y0 = e.clientY; try { g.setPointerCapture(e.pointerId); } catch (_) {} row.classList.add("zieht"); e.preventDefault(); });
+    g.addEventListener("pointermove", e => { if (y0 != null) row.style.transform = `translateY(${Math.max(-90, Math.min(90, e.clientY - y0))}px)`; });
+    g.addEventListener("pointerup", e => { if (y0 == null) return; const dy = e.clientY - y0; zurueck(); if (Math.abs(dy) >= 24) onMove(id, dy > 0 ? 1 : -1); });
+    g.addEventListener("pointercancel", zurueck);
+    g.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); onMove(id, e.key === "ArrowDown" ? 1 : -1); } });
+  });
+}
+function verschiebeSlot(i, richtung) {
+  const s = auto.vor.slots[+i], ziel = zielMahlzeit(s.mk, richtung);
+  if (!ziel) { toast(richtung > 0 ? "Weiter nach unten geht es nicht." : "Weiter nach oben geht es nicht."); return; }
+  const andere = auto.vor.slots.find(x => x !== s && x.tag === s.tag && x.mk === ziel);
+  if (andere) andere.mk = s.mk;
+  s.mk = ziel; renderAuto();
+  toast(andere ? `${mahl(ziel).n} und ${mahl(andere.mk).n} getauscht` : `Jetzt ${mahl(ziel).n}`);
 }
 
 function renderAuto() {
@@ -127,6 +152,7 @@ function renderAuto() {
   function addTokQuiet() { auto.eingabe.split(",").map(s => norm(s)).filter(Boolean).forEach(t => { if (auto.haben.length < 5 && !auto.haben.includes(t)) auto.haben.push(t); }); auto.eingabe = ""; }
   $app.querySelectorAll("[data-neu]").forEach(b => b.onclick = () => { neuFuer(+b.dataset.neu); renderAuto(); });
   $app.querySelectorAll("[data-weg]").forEach(b => b.onclick = () => { auto.vor.slots.splice(+b.dataset.weg, 1); renderAuto(); });
+  ziehbar($app, verschiebeSlot);
   const ok = document.getElementById("a-ok"); if (ok) ok.onclick = uebernehmen;
 }
 
@@ -134,12 +160,13 @@ function vorschlagHtml(m) {
   const s = auto.vor.slots;
   if (!s.length) return `<p class="muted" style="margin-top:14px">Keine Mahlzeit ausgewählt.</p>`;
   const tage = [...Array(7)].map((_, ti) => {
-    const es = s.map((x, i) => ({ ...x, i })).filter(x => x.tag === ti); if (!es.length) return "";
+    const es = s.map((x, i) => ({ ...x, i })).filter(x => x.tag === ti).sort((a, b) => MAHL_REIHE.indexOf(a.mk) - MAHL_REIHE.indexOf(b.mk)); if (!es.length) return "";
     const d = tagN(m, ti);
     return `<section class="day"><div class="dh">${WT[ti]} <span>${kurzDatum(d)}</span></div>${es.map(x => {
       const r = rez(x.rid), mh = mahl(x.mk);
       return `<div class="ml"><div class="t" title="${mh.n}">${mh.e}</div>
         <a class="r" style="${katStil(r.kategorie)}" href="#/${r.id}">${esc(r.name)}<small>${r.gesamt} Min.${sterne(r) ? " · " + "★".repeat(sterne(r)) : ""}</small></a>
+        <button class="x grip" data-grip="${x.i}" aria-label="${esc(mh.n)}: nach oben oder unten ziehen, um die Mahlzeit zu wechseln" title="Ziehen: Mittag ⇄ Abend">⇅</button>
         <button class="x" data-neu="${x.i}" aria-label="Anderes Rezept für ${esc(mh.n)}" title="Anderes Rezept">🎲</button>
         <button class="x" data-weg="${x.i}" aria-label="Mahlzeit freilassen" title="Freilassen">✕</button></div>`;
     }).join("")}</section>`;
@@ -150,7 +177,7 @@ function vorschlagHtml(m) {
   }).join("");
   const anzR = new Set(s.map(x => x.rid)).size;
   return `<h2 id="a-ergebnis">Dein Vorschlag</h2>
-    <p class="muted">${s.length} Mahlzeiten, ${anzR} verschiedene Rezepte, je ${auto.personen} ${auto.personen === 1 ? "Portion" : "Portionen"}. 🎲 tauscht ein Gericht, ✕ lässt die Mahlzeit frei.</p>
+    <p class="muted">${s.length} Mahlzeiten, ${anzR} verschiedene Rezepte, je ${auto.personen} ${auto.personen === 1 ? "Portion" : "Portionen"}. 🎲 zeigt das nächste Gericht, ⇅ nach oben oder unten ziehen wechselt die Mahlzeit (z. B. Mittag → Abend), ✕ lässt sie frei.</p>
     ${stat ? `<ul class="auto-stat">${stat}</ul>` : ""}${tage}
     <button class="cta" id="a-ok" style="margin-top:14px">✓ Plan übernehmen</button>`;
 }
@@ -177,14 +204,16 @@ const BEREICHE = [
 ];
 const bereichVon = n => (BEREICHE.find(([, re]) => re.test(n)) || ["🛒 Sonstiges"])[0];
 
-function druckListe(eintr) {
+function listeGruppen(eintr) {
   const { items } = sammeln(eintr), grp = new Map();
   items.forEach(i => {
     const text = i.hatMenge ? zutatText({ menge: i.summe, einheit: i.einheit, name: i.name, plural: i.plural, text: i.name }, 1) : i.name;
     const b = bereichVon(i.name); if (!grp.has(b)) grp.set(b, []); grp.get(b).push(text);
   });
-  const reihe = [...BEREICHE.map(b => b[0]), "🛒 Sonstiges"];
-  return reihe.filter(b => grp.has(b)).map(b => `<div class="bereich"><h3>${b}</h3>${grp.get(b).map(t => `<div class="pos"><i></i>${esc(t)}</div>`).join("")}</div>`).join("");
+  return [...BEREICHE.map(b => b[0]), "🛒 Sonstiges"].filter(b => grp.has(b)).map(b => [b, grp.get(b)]);
+}
+function druckListe(eintr) {
+  return listeGruppen(eintr).map(([b, t]) => `<div class="bereich"><h3>${b}</h3>${t.map(x => `<div class="pos"><i></i>${esc(x)}</div>`).join("")}</div>`).join("");
 }
 
 function renderDruck() {
@@ -205,8 +234,11 @@ function renderDruck() {
     <div class="druckbar">
       <a class="back muted" href="#/plan">← Wochenplan</a>
       <div class="wk"><button class="wk-btn" data-w="-1" aria-label="Vorige Woche">‹</button><div>${wochenText(m)}</div><button class="wk-btn" data-w="1" aria-label="Nächste Woche">›</button></div>
-      ${eintr.length ? `<button class="cta" id="d-print">🖨 Drucken / Als PDF speichern</button>
-        <p class="muted">Im Druckdialog „Querformat“ und „Hintergrundgrafiken“ wählen. Seite 1: Wochenplan zum Aufhängen, Seite 2: Einkaufsliste.</p>`
+      ${eintr.length ? `<button class="cta" id="d-share" disabled>⏳ PDF wird erstellt …</button>
+        <p class="row weiter"><a class="pill" id="d-wa" target="_blank" rel="noopener" href="${esc(waLink(planText(eintr, m)))}">💬 Plan als Text (WhatsApp)</a>
+          <a class="pill" target="_blank" rel="noopener" href="${esc(waLink(listeText(eintr, m)))}">🛒 Einkaufsliste als Text</a>
+          <button class="pill" id="d-print">🖨 Drucken</button></p>
+        <p class="muted">„PDF teilen“ öffnet das Teilen-Menü deines Geräts (WhatsApp, Mail, Speichern). Seite 1: Wochenplan zum Aufhängen, Seite 2: Einkaufsliste. Beim Drucken „Querformat“ und „Hintergrundgrafiken“ wählen.</p>`
       : `<p class="muted">Für diese Woche ist noch nichts geplant. <a href="#/vorschlag">Wochenvorschlag erstellen</a></p>`}
     </div>
     ${eintr.length ? `<div class="bogenwrap" style="zoom:${z}">
@@ -214,4 +246,5 @@ function renderDruck() {
       <section class="bogen liste">${kopf("EINKAUFSLISTE", `${titel} <span>${zeitraum}</span>`)}<div class="spalten">${druckListe(eintr)}</div></section></div>` : ""}`;
   $app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { planState.woche += +b.dataset.w; renderDruck(); });
   const p = document.getElementById("d-print"); if (p) p.onclick = () => window.print();
+  if (eintr.length && typeof druckVorbereiten === "function") druckVorbereiten(eintr, m);
 }
