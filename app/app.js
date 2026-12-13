@@ -168,7 +168,7 @@ function renderListe() {
   const opt = (v, l, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${l}</option>`;
   const platz = state.tokens.length ? "weitere Zutat …" : state.kat ? `In ${state.kat} suchen …` : "Zutat oder Rezept, z. B. Feta, Wraps";
   const kopf = start
-    ? `<span class="tag-rot">Sammle · Plane · Koche</span><h1 class="gross">Dein<br>Kochbuch</h1><p class="sub">Aus Reels wird dein Rezeptschatz.</p>`
+    ? `<span class="tag-rot">Video · Post · Foto</span><h1 class="gross">Dein<br>Kochbuch</h1><p class="sub">Nie wieder Rezepte suchen. Du sammelst, wir machen den Rest.</p>`
     : `<a class="back muted" href="#/" id="zurueck">← Alle Kategorien</a>` +
       (state.kat ? `<h1 class="kat">${(KAT[state.kat] || [])[2] || "🍽"} ${esc(state.kat)}</h1>` : "<h1>Kochbuch</h1>");
   const liste = start ? kacheln() : `
