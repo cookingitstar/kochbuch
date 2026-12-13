@@ -186,7 +186,8 @@ function renderAuto() {
   function addTokQuiet() { auto.eingabe.split(",").map(s => norm(s)).filter(Boolean).forEach(t => { if (auto.haben.length < 5 && !auto.haben.includes(t)) auto.haben.push(t); }); auto.eingabe = ""; }
   $app.querySelectorAll("[data-neu]").forEach(b => b.onclick = () => { neuFuer(+b.dataset.neu); renderAuto(); });
   $app.querySelectorAll("[data-weg]").forEach(b => b.onclick = () => { auto.vor.slots.splice(+b.dataset.weg, 1); renderAuto(); });
-  ziehbar($app, verschiebeSlot);
+  const as = document.getElementById("a-sort"); if (as) as.onclick = () => { auto.sortieren = !auto.sortieren; renderAuto(); };
+  if (auto.sortieren) ziehbar($app, verschiebeSlot);
   const ok = document.getElementById("a-ok"); if (ok) ok.onclick = uebernehmen;
 }
 
@@ -200,7 +201,7 @@ function vorschlagHtml(m) {
       const r = rez(x.rid), mh = mahl(x.mk);
       return `<div class="ml" data-slot="${x.tag}|${x.mk}"><div class="t" title="${mh.n}">${mh.e}</div>
         <a class="r" style="${katStil(r.kategorie)}" href="#/${r.id}">${esc(r.name)}<small>${r.gesamt} Min.${sterne(r) ? " · " + "★".repeat(sterne(r)) : ""}</small></a>
-        <button class="x grip" data-grip="${x.i}" aria-label="${esc(mh.n)}: nach oben oder unten ziehen, um die Mahlzeit zu wechseln" title="Ziehen: Mittag ⇄ Abend">⇅</button>
+        ${auto.sortieren ? `<button class="x grip" data-grip="${x.i}" aria-label="${esc(mh.n)}: ziehen, um das Gericht zu verschieben oder zu tauschen" title="Ziehen">⇅</button>` : ""}
         <button class="x" data-neu="${x.i}" aria-label="Anderes Rezept für ${esc(mh.n)}" title="Anderes Rezept">🎲</button>
         <button class="x" data-weg="${x.i}" aria-label="Mahlzeit freilassen" title="Freilassen">✕</button></div>`;
     }).join("")}</section>`;
@@ -211,7 +212,9 @@ function vorschlagHtml(m) {
   }).join("");
   const anzR = new Set(s.map(x => x.rid)).size;
   return `<h2 id="a-ergebnis">Dein Vorschlag</h2>
-    <p class="muted">${s.length} Mahlzeiten, ${anzR} verschiedene Rezepte, je ${auto.personen} ${auto.personen === 1 ? "Portion" : "Portionen"}. 🎲 zeigt das nächste Gericht, ⇅ ziehen: auf ein anderes Gericht tauscht, auf einen anderen Tag oder eine andere Mahlzeit verschiebt, ✕ lässt sie frei.</p>
+    <p class="muted">${s.length} Mahlzeiten, ${anzR} verschiedene Rezepte, je ${auto.personen} ${auto.personen === 1 ? "Portion" : "Portionen"}. 🎲 zeigt das nächste Gericht, ✕ lässt die Mahlzeit frei.</p>
+    <p class="row"><button class="pill" id="a-sort" aria-pressed="${!!auto.sortieren}">${auto.sortieren ? "✓ Fertig" : "↕ Umsortieren"}</button></p>
+    ${auto.sortieren ? `<div class="note pick">↕ <b>Umsortieren:</b> Zieh ein Gericht am Griff ⇅ auf ein anderes Gericht (tauscht) oder auf einen anderen Tag bzw. eine freie Mahlzeit (verschiebt). Zum Scrollen erst auf „Fertig“ tippen.</div>` : ""}
     ${stat ? `<ul class="auto-stat">${stat}</ul>` : ""}${tage}
     <button class="cta" id="a-ok" style="margin-top:14px">✓ Plan übernehmen</button>`;
 }

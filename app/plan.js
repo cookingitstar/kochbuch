@@ -87,7 +87,7 @@ function renderPlan() {
       if (!r) return `<div class="ml"><div class="t">${mh.e}</div><div class="r" style="--k:#9a8f78">Rezept nicht mehr vorhanden</div><button class="x" data-del="${e.id}" aria-label="Entfernen">✕</button></div>`;
       return `<div class="ml" data-slot="${e.datum}|${e.mahlzeit}"><div class="t" title="${mh.n}">${mh.e}</div>
         <a class="r" style="${katStil(r.kategorie)}" href="#/${r.id}" data-open="${e.portionen}">${esc(r.name)}<small>${e.portionen} ${e.portionen === 1 ? "Portion" : "Portionen"} · ${r.gesamt} Min.</small></a>
-        <button class="x grip" data-grip="${e.id}" aria-label="${esc(r.name)}: nach oben oder unten ziehen, um die Mahlzeit zu wechseln" title="Ziehen: Mittag ⇄ Abend">⇅</button>
+        ${planState.sortieren ? `<button class="x grip" data-grip="${e.id}" aria-label="${esc(r.name)}: ziehen, um das Gericht zu verschieben oder zu tauschen" title="Ziehen">⇅</button>` : ""}
         <button class="x" data-del="${e.id}" aria-label="${esc(r.name)} entfernen">✕</button></div>`;
     }).join("");
     const frei = MAHL.filter(mh => !es.some(e => e.mahlzeit === mh.k))
@@ -101,7 +101,8 @@ function renderPlan() {
     <div class="wk"><button class="wk-btn" data-w="-1" aria-label="Vorige Woche">‹</button>
       <div>${wochenText(m)}${planState.woche !== 0 ? ` <button class="pill klein" data-heute>Diese Woche</button>` : ""}</div>
       <button class="wk-btn" data-w="1" aria-label="Nächste Woche">›</button></div>
-    <p class="row"><a class="pill" href="#/vorschlag">✨ Woche vorschlagen</a>${inWoche.length ? `<a class="pill" href="#/druck">📤 Teilen / Drucken</a>` : ""}</p>
+    <p class="row"><a class="pill" href="#/vorschlag">✨ Woche vorschlagen</a>${inWoche.length ? `<button class="pill" id="sortier" aria-pressed="${!!planState.sortieren}">${planState.sortieren ? "✓ Fertig" : "↕ Umsortieren"}</button><a class="pill" href="#/druck">📤 Teilen / Drucken</a>` : ""}</p>
+    ${planState.sortieren ? `<div class="note pick">↕ <b>Umsortieren:</b> Zieh ein Gericht am Griff ⇅ auf ein anderes Gericht (tauscht) oder auf einen anderen Tag bzw. eine freie Mahlzeit (verschiebt). Zum Scrollen erst auf „Fertig“ tippen.</div>` : ""}
     ${inWoche.length ? "" : `<p class="muted">Noch nichts geplant. Tippe unten bei einer Mahlzeit auf „＋“ oder öffne ein Rezept und wähle „Zum Wochenplan hinzufügen“.</p>`}
     ${tage}
     ${inWoche.length ? `<a class="bring" href="#/einkauf"><span class="ico">🛒</span><span><b>Einkaufsliste (${anz(inWoche.length)})</b><small>Zutaten zusammenfassen, prüfen und an Bring! senden</small></span></a>
@@ -109,7 +110,8 @@ function renderPlan() {
   $app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { planState.woche += +b.dataset.w; renderPlan(); });
   const hb = $app.querySelector("[data-heute]"); if (hb) hb.onclick = () => { planState.woche = 0; renderPlan(); };
   $app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { plan = plan.filter(e => e.id !== b.dataset.del); speicherePlan(); updateNav(); renderPlan(); });
-  if (typeof ziehbar === "function") ziehbar($app, verschiebeEintrag);
+  const so = document.getElementById("sortier"); if (so) so.onclick = () => { planState.sortieren = !planState.sortieren; renderPlan(); };
+  if (planState.sortieren && typeof ziehbar === "function") ziehbar($app, verschiebeEintrag);
   $app.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", () => { const id = a.getAttribute("href").slice(2); state.portionen = { id, n: +a.dataset.open }; }));
   $app.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
     const [datum, mahlzeit] = b.dataset.add.split("|");
