@@ -104,18 +104,58 @@ function zuruecksetzen() {
   renderListe(); window.scrollTo(0, 0);
 }
 
+// Startseite im Magazin-Stil: Vorschlag für heute, Kapitel zum Wischen, Wochenplan.
+const TIPP_KATS = ["Hauptgerichte", "Suppen & Vorspeisen", "Salate"];
+function tippListe() {
+  const l = state.daten.filter(r => r.bild && TIPP_KATS.includes(r.kategorie)).sort((a, b) => a.id.localeCompare(b.id));
+  const t = heute(), tag = Math.floor((t - new Date(t.getFullYear(), 0, 0)) / 864e5);
+  const n = l.length; if (!n) return [];
+  const start = (tag * 7) % n;
+  return l.slice(start).concat(l.slice(0, start));
+}
+function tippHtml() {
+  const geplant = plan.filter(e => e.datum === iso(heute()) && rez(e.rezept)).sort((a, b) => MAHL_REIHE_START(b.mahlzeit) - MAHL_REIHE_START(a.mahlzeit))[0];
+  const liste = tippListe();
+  let r, label;
+  if (geplant && !state.tippNr) { r = rez(geplant.rezept); label = "Heute geplant"; }
+  else { r = liste[(state.tippNr || 0) % (liste.length || 1)]; label = "Vorschlag für heute"; }
+  if (!r) return "";
+  const bg = r.bild ? `background-image:url('${esc(bildUrl(r.bild))}')` : "";
+  return `<h2 class="lab">${label}</h2>
+    <div class="tipp"><a class="tipp-bild" style="${bg}" href="#/${r.id}" aria-label="${esc(r.name)}"><span class="min"><b>${r.gesamt}</b>Min.</span>
+      <span class="tipp-txt"><small>${katText(r.kategorie)}</small><b>${esc(r.name)}</b></span></a>
+      <div class="tipp-btn"><a class="pill an" href="#/${r.id}">Das koche ich</a><button class="pill" id="tipp-neu">🎲 Anderer Vorschlag</button></div></div>`;
+}
+const MAHL_REIHE_START = m => ({ fruehstueck: 0, mittag: 1, abend: 2 }[m] ?? 0);
+function wochenKarte() {
+  const m = montag(0), heuteS = iso(heute());
+  const chips = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((n, i) => {
+    const d = tagN(m, i), ds = iso(d), c = plan.filter(e => e.datum === ds && rez(e.rezept)).length;
+    return `<span class="wt${ds === heuteS ? " heute" : ""}${c ? " voll" : ""}"><small>${n}</small><b>${d.getDate()}</b><i>${c ? c : ""}</i></span>`;
+  }).join("");
+  const n = plan.filter(e => e.datum >= iso(m) && e.datum <= iso(tagN(m, 6)) && rez(e.rezept)).length;
+  return `<h2 class="lab">Wochenplan</h2>
+    <div class="wochen"><div class="wk"><b>KW ${kw(m)}</b><span>${n ? `${n} Mahlzeiten geplant` : "noch nichts geplant"}</span></div>
+      <div class="wtage">${chips}</div>
+      <div class="tipp-btn"><a class="pill an" href="#/vorschlag">✨ Woche vorschlagen</a><a class="pill" href="#/plan">Plan öffnen</a></div></div>`;
+}
 function kacheln() {
   const zahl = {};
   state.daten.forEach(r => { zahl[r.kategorie] = (zahl[r.kategorie] || 0) + 1; });
   const reihe = k => (Object.keys(KAT).includes(k) ? Object.keys(KAT).indexOf(k) : 99);
   const kats = Object.keys(zahl).sort((x, y) => reihe(x) - reihe(y) || x.localeCompare(y, "de"));
-  const tile = k => `<button class="tile" style="${katStil(k)}" data-kat="${esc(k)}"><span class="e">${(KAT[k] || [])[2] || "🍽"}</span>
-      <span><b>${esc(k)}</b><small>${anz(zahl[k])}</small></span></button>`;
+  const kap = k => {
+    const bild = state.daten.filter(r => r.kategorie === k && r.bild).sort((a, b) => a.id.localeCompare(b.id))[0];
+    const bg = bild ? `background-image:url('${esc(bildUrl(bild.bild))}');` : "";
+    return `<button class="kap" style="${bg}--k:${(KAT[k] || ["#888"])[0]}" data-kat="${esc(k)}"><span class="n">${zahl[k]}</span>
+      <span class="kt"><small>KAPITEL</small><b>${esc(k)}</b></span></button>`;
+  };
   const schnell = state.daten.filter(r => r.gesamt <= 30).length;
   const tm6 = state.daten.filter(r => r.tm6stufe !== "nein").length;
-  return `<h2 class="lab">Was möchtest du kochen?</h2>
-    <div class="tiles">${kats.map(tile).join("")}
-      <button class="tile alle" data-alle><span class="e">📖</span><span><b>Alle Rezepte</b><small>${anz(state.daten.length)}</small></span></button></div>
+  return `${tippHtml()}
+    <h2 class="lab">Kapitel <button class="link" data-alle>Alle ${state.daten.length} Rezepte →</button></h2>
+    <div class="kaps">${kats.map(kap).join("")}</div>
+    ${wochenKarte()}
     <h2 class="lab">Schnell gefunden</h2>
     <div class="q"><button class="pill" data-schnell="zeit">⏱ bis 30 Min. (${schnell})</button><button class="pill" data-schnell="tm6">🔶 Thermomix (${tm6})</button></div>`;
 }
@@ -128,7 +168,7 @@ function renderListe() {
   const opt = (v, l, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${l}</option>`;
   const platz = state.tokens.length ? "weitere Zutat …" : state.kat ? `In ${state.kat} suchen …` : "Zutat oder Rezept, z. B. Feta, Wraps";
   const kopf = start
-    ? `<h1>Kochbuch</h1><p class="muted">${state.daten.length} Rezepte · mit Thermomix-TM6-Anleitung</p>`
+    ? `<span class="tag-rot">Rezeptsammlung</span><h1 class="gross">Mein<br>Kochbuch</h1><p class="sub">${state.daten.length} Rezepte · mit Thermomix-TM6-Anleitung</p>`
     : `<a class="back muted" href="#/" id="zurueck">← Alle Kategorien</a>` +
       (state.kat ? `<h1 class="kat">${(KAT[state.kat] || [])[2] || "🍽"} ${esc(state.kat)}</h1>` : "<h1>Kochbuch</h1>");
   const liste = start ? kacheln() : `
@@ -139,10 +179,14 @@ function renderListe() {
     </div>
     <p class="muted" id="count">${anz(treffer.length)}${activeTokens().length ? " gefunden" : ""}</p>
     <div id="liste">${treffer.map(karte).join("") || '<p class="muted">Nichts gefunden. Probier eine andere Zutat oder lockere die Filter.</p>'}</div>`;
-  $app.innerHTML = `${pickBanner()}${kopf}
-    <label class="sr" for="q">Zutaten</label>
+  const suchfeld = `<label class="sr" for="q">Zutaten</label>
     <div class="search">${tags}<input id="q" type="search" enterkeyhint="done" autocomplete="off" autocapitalize="none"
-      placeholder="${esc(platz)}" value="${esc(state.draft)}"></div>${liste}`;
+      placeholder="${esc(platz)}" value="${esc(state.draft)}"></div>`;
+  $app.innerHTML = start
+    ? `${pickBanner()}<header class="startkopf"><i class="k1"></i><i class="k2"></i>${kopf}${suchfeld}</header>${liste}`
+    : `${pickBanner()}${kopf}${suchfeld}${liste}`;
+  document.body.classList.toggle("start", start);
+  const tn = document.getElementById("tipp-neu"); if (tn) tn.onclick = () => { state.tippNr = (state.tippNr || 0) + 1; renderListe(); };
   const q = document.getElementById("q");
   q.addEventListener("input", () => {
     if (q.value.includes(",")) { addTokens(q.value); return; }
@@ -270,6 +314,7 @@ function route() {
   const h = location.hash;
   const id = (h.match(/^#\/(r\d+)/) || [])[1];
   if (typeof closeSheet === "function") closeSheet();
+  document.body.classList.remove("start");
   if (id) renderRezept(id);
   else if (h.startsWith("#/plan")) { renderPlan(); window.scrollTo(0, 0); }
   else if (h.startsWith("#/einkauf")) { renderEinkauf(); window.scrollTo(0, 0); }

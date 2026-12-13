@@ -202,3 +202,49 @@ body.druck main{max-width:none}
 .card.mitbild{display:flex;gap:12px;align-items:center}
 .card.mitbild .th{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none;background:var(--chip)}
 .card.mitbild .ct{min-width:0;flex:1}
+
+/* ---------- Startseite (Magazin) ---------- */
+body.start main{padding-top:0}
+.startkopf{position:relative;overflow:hidden;margin:0 -16px 6px;padding:calc(22px + env(safe-area-inset-top)) 18px 20px;background:#ffc93c;color:#1a3329;border-radius:0 0 28px 28px}
+.startkopf .k1,.startkopf .k2{position:absolute;border-radius:50%;pointer-events:none}
+.startkopf .k1{width:190px;height:190px;right:-60px;top:-70px;background:#ffb21e;opacity:.7}
+.startkopf .k2{width:90px;height:90px;right:22px;top:92px;width:64px;height:64px;background:#f4512c;opacity:.9}
+.startkopf>*:not(i):not(.sr){position:relative}
+a.pill{text-decoration:none}
+.tag-rot{display:inline-block;background:#f4512c;color:#fff;font:800 .68rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+.startkopf h1.gross{font:900 2.5rem/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.04em;color:#1a3329;margin:14px 0 8px}
+.startkopf .sub{margin:0;color:#1a3329cc;font-size:.92rem}
+.startkopf .search{margin:16px 0 0;border:2px solid #f4512c;border-radius:99px;padding:6px 14px;background:#fff}
+.startkopf .search:focus-within{border-color:#1a3329}
+.lab .link{float:right;border:0;background:none;color:var(--accent);font:700 .8rem system-ui,sans-serif;cursor:pointer;padding:0}
+.tipp{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.tipp-bild{display:block;position:relative;aspect-ratio:4/3.1;background:#e9d9a0 center/cover;text-decoration:none;color:#fff}
+.tipp-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#14261dd9)}
+.tipp-txt{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.tipp-txt small{display:block;font:800 .65rem system-ui;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.tipp-txt b{display:block;font:800 1.3rem/1.2 system-ui;margin-top:2px}
+.min{position:absolute;z-index:1;top:12px;right:12px;width:58px;height:58px;border-radius:50%;background:#ffc93c;color:#1a3329;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 .62rem/1 system-ui}
+.min b{font:900 1.2rem/1 system-ui}
+.tipp-btn{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px}
+.tipp .tipp-btn{padding:12px 14px 14px}
+.pill.an{background:#f4512c;border-color:#f4512c;color:#fff;text-decoration:none;font-weight:700}
+.kaps{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x proximity;scroll-padding-left:16px;scrollbar-width:none}
+.kaps::-webkit-scrollbar{display:none}
+.kap{flex:0 0 138px;height:188px;scroll-snap-align:start;position:relative;border:0;border-radius:20px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;background:var(--k) center/cover;box-shadow:var(--shadow);padding:0}
+.kap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,var(--k) 100%);opacity:.95}
+.kap .n{position:absolute;z-index:1;top:10px;right:10px;min-width:28px;height:28px;padding:0 6px;border-radius:99px;background:#ffc93c;color:#1a3329;font:800 .8rem/28px system-ui;text-align:center}
+.kap .kt{position:absolute;z-index:1;left:12px;right:10px;bottom:12px}
+.kap small{display:block;font:800 .58rem system-ui;letter-spacing:.14em;opacity:.9}
+.kap b{display:block;font:800 1.02rem/1.15 system-ui;margin-top:2px}
+.wochen{background:#e3f4ea;border-radius:22px;padding:14px;color:#1a3329}
+@media (prefers-color-scheme:dark){.wochen{background:#22382d;color:#f3eedc}}
+.wk{display:flex;justify-content:space-between;align-items:baseline}
+.wk b{font:800 1.05rem system-ui}.wk span{font-size:.82rem;opacity:.75}
+.wtage{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 2px}
+.wt{background:#ffffffb3;border-radius:12px;padding:6px 0 4px;text-align:center;line-height:1.15}
+@media (prefers-color-scheme:dark){.wt{background:#ffffff14}}
+.wt small{display:block;font-size:.66rem;opacity:.7}.wt b{display:block;font-size:.95rem}
+.wt i{display:block;font:700 .62rem/1.2 system-ui;font-style:normal;height:.8rem;color:#f4512c}
+.wt.heute{outline:2px solid #f4512c}
+.wt.voll{background:#ffc93c;color:#1a3329}
+.wochen .tipp-btn{padding:10px 0 0}
