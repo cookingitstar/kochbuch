@@ -132,3 +132,58 @@ main{padding-bottom:96px}
 .br{background:#00827a;color:#fff;border-radius:10px;padding:8px 11px;font-weight:700;font-size:.82rem;white-space:nowrap;text-decoration:none}
 .br.ok{background:#dff0ee;color:#00695f}
 @media (prefers-color-scheme:dark){.br.ok{background:#16403c;color:#8fe0d6}}
+
+/* ---------- Wochenvorschlag ---------- */
+.stars{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:2px 0 6px}
+.stars button{background:none;border:0;font-size:1.7rem;line-height:1;color:var(--line);cursor:pointer;padding:2px}
+.stars button.on{color:#f5a300}
+.stars .muted{margin-left:8px;font-size:.78rem}
+.mgrid{display:grid;grid-template-columns:3.6rem repeat(3,1fr);gap:6px;align-items:center;max-width:420px}
+.mg-kopf{text-align:center;font-size:1.15rem;line-height:1.1}.mg-kopf small{display:block;font-size:.68rem;color:var(--muted)}
+.mg-tag{font-weight:800}.mg-tag span{display:block;font-weight:400;font-size:.7rem;color:var(--muted)}.mg-tag.vorbei{opacity:.4}
+.mg-z{height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:1.1rem;font-weight:700;cursor:pointer}
+.mg-z.an{background:var(--green);border-color:var(--green);color:#fff}
+.mg-z:disabled{opacity:.35;cursor:default}
+.auto-stat{list-style:none;padding:0;margin:8px 0}.auto-stat li{padding:2px 0}
+body:not(.druck) .sheetwrap{display:flex;flex-direction:column;align-items:center}
+
+/* ---------- Druckansicht A4 quer (Kochbuch-Look) ---------- */
+.bogenwrap{transform-origin:top left}
+.bogen{--g:#1b3a2f;position:relative;width:297mm;height:209mm;box-sizing:border-box;padding:11mm 13mm 9mm;margin:0 0 14px;background:#fffbf0;color:var(--g);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 14px #0003;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;break-after:page}
+.bogen:last-child{break-after:auto}
+.bogen .deko1{position:absolute;right:-20mm;top:-26mm;width:76mm;height:76mm;border-radius:50%;background:#ffc93c}
+.bogen .deko2{position:absolute;right:16mm;top:7mm;width:16mm;height:16mm;border-radius:50%;background:#f4512c}
+.bogen .kopf{position:relative}
+.pillrot{display:inline-block;background:#f4512c;color:#fff;font-weight:800;letter-spacing:.16em;font-size:8pt;padding:1.4mm 4.2mm;border-radius:99px}
+.bogen h2.titel{margin:2.5mm 0 0;font:800 28pt/1.05 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;color:var(--g)}
+.bogen h2.titel span{font-size:12pt;font-weight:600;letter-spacing:0;color:#5b7a6c;margin-left:3mm}
+.pgrid{position:relative;flex:1;margin-top:6mm;display:grid;grid-template-columns:21mm repeat(7,1fr);grid-template-rows:11mm repeat(3,1fr);gap:2mm;min-height:0}
+.tk{background:var(--g);color:#fff;border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:10.5pt;line-height:1.1}
+.tk small{font-weight:500;font-size:7pt;opacity:.8}
+.mk{background:#ffc93c;border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:7.5pt;gap:1mm}
+.mk b{font-size:14pt;line-height:1}
+.zelle{background:#fff;border-radius:3mm;border-left:1.8mm solid var(--k,#ccc);padding:2.4mm 2.2mm;overflow:hidden;display:flex;flex-direction:column;gap:1.6mm;min-height:0}
+.zelle b{font-size:9.4pt;line-height:1.2;font-weight:800;hyphens:auto;overflow-wrap:anywhere}
+.zelle small{font-size:6.8pt;color:#5b7a6c;font-weight:600}
+.zelle.leer{background:transparent;border:1px dashed #1b3a2f40;border-left:1px dashed #1b3a2f40}
+.bogen .fuss{position:relative;margin-top:4mm;font-size:7.5pt;color:#5b7a6c;font-weight:600}
+.bogen.liste{height:auto;min-height:209mm}
+.spalten{position:relative;margin-top:7mm;columns:4;column-fill:balance;column-gap:9mm;font-size:9.5pt}
+.bereich{margin-bottom:5mm}
+.pos{break-inside:avoid}
+.bereich h3{break-after:avoid;margin:0 0 1.6mm;font-size:10.5pt;font-weight:800;border-bottom:2px solid #ffc93c;padding-bottom:1mm}
+.pos{display:flex;gap:2.4mm;align-items:flex-start;padding:.9mm 0;line-height:1.25}
+.pos i{flex:none;width:3.2mm;height:3.2mm;margin-top:.6mm;border:1.2px solid var(--g);border-radius:.8mm}
+.druckbar{max-width:680px;margin:0 auto 14px}
+.druckbar .cta{margin:10px 0 6px}
+body.druck #nav{display:none}
+body.druck main{max-width:none}
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{background:#fffbf0}
+  body.druck *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.druck main{padding:0;margin:0;max-width:none}
+  body.druck .druckbar,body.druck #toast{display:none}
+  body.druck .bogenwrap{zoom:1!important;display:block}
+  body.druck .bogen{margin:0;box-shadow:none}
+}

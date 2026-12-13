@@ -57,7 +57,7 @@ function addEintrag(rid, datum, mahlzeit, n) {
 // ---------- Navigation unten ----------
 function updateNav() {
   const nav = document.getElementById("nav"); if (!nav) return;
-  const imPlan = /^#\/(plan|einkauf)/.test(location.hash);
+  const imPlan = /^#\/(plan|einkauf|vorschlag|druck)/.test(location.hash);
   const offen = plan.filter(e => e.datum >= iso(heute())).length;
   nav.innerHTML = `<a href="#/" class="${imPlan ? "" : "on"}"><span>🏠</span>Rezepte</a>
     <a href="#/plan" class="${imPlan ? "on" : ""}"><span>📅</span>Wochenplan${offen ? ` <b class="badge">${offen}</b>` : ""}</a>`;
@@ -100,6 +100,7 @@ function renderPlan() {
     <div class="wk"><button class="wk-btn" data-w="-1" aria-label="Vorige Woche">‹</button>
       <div>${wochenText(m)}${planState.woche !== 0 ? ` <button class="pill klein" data-heute>Diese Woche</button>` : ""}</div>
       <button class="wk-btn" data-w="1" aria-label="Nächste Woche">›</button></div>
+    <p class="row"><a class="pill" href="#/vorschlag">✨ Woche vorschlagen</a>${inWoche.length ? `<a class="pill" href="#/druck">🖨 Drucken / PDF</a>` : ""}</p>
     ${inWoche.length ? "" : `<p class="muted">Noch nichts geplant. Tippe unten bei einer Mahlzeit auf „＋“ oder öffne ein Rezept und wähle „Zum Wochenplan hinzufügen“.</p>`}
     ${tage}
     ${inWoche.length ? `<a class="bring" href="#/einkauf"><span class="ico">🛒</span><span><b>Einkaufsliste (${anz(inWoche.length)})</b><small>Zutaten zusammenfassen, prüfen und an Bring! senden</small></span></a>

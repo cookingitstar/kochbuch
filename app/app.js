@@ -211,6 +211,7 @@ function renderRezept(id) {
     <a class="back muted" href="#/">← Alle Rezepte</a>
     <h1>${esc(r.name)}</h1><p>${esc(r.beschreibung)}</p>
     <div class="chips"><span>${r.vorbereitung} Min. aktiv</span><span>${r.gesamt} Min. gesamt</span><span class="bd" style="${katStil(r.kategorie)}">${katText(r.kategorie)}</span><span>${esc(r.eignung)}</span></div>
+    ${typeof sterneHtml === "function" ? sterneHtml(r) : ""}
     <div class="row"><div class="step"><button data-p="-1" aria-label="Eine Portion weniger">−</button>
       <span>${state.portionen.n} ${state.portionen.n === 1 ? "Portion" : "Portionen"}</span>
       <button data-p="1" aria-label="Eine Portion mehr">+</button></div>
@@ -231,6 +232,7 @@ function renderRezept(id) {
   document.getElementById("share-link").onclick = () => linkTeilen(r);
   document.getElementById("share-text").onclick = () => teilen(r, faktor);
   document.getElementById("wake").onclick = toggleWake;
+  if (typeof bindSterne === "function") bindSterne(r);
 }
 
 // Bring! liest die Zutaten aus der öffentlichen Rezeptseite (schema.org-Daten), nicht aus Text.
@@ -268,9 +270,12 @@ function route() {
   if (id) renderRezept(id);
   else if (h.startsWith("#/plan")) { renderPlan(); window.scrollTo(0, 0); }
   else if (h.startsWith("#/einkauf")) { renderEinkauf(); window.scrollTo(0, 0); }
+  else if (h.startsWith("#/vorschlag")) { renderAuto(); window.scrollTo(0, 0); }
+  else if (h.startsWith("#/druck")) { renderDruck(); window.scrollTo(0, 0); }
   else renderListe();
+  document.body.classList.toggle("druck", h.startsWith("#/druck"));
   updateNav();
-  const titel = id ? (state.daten.find(r => r.id === id) || {}).name : h.startsWith("#/plan") ? "Wochenplan" : h.startsWith("#/einkauf") ? "Einkaufsliste" : "";
+  const titel = id ? (state.daten.find(r => r.id === id) || {}).name : h.startsWith("#/plan") ? "Wochenplan" : h.startsWith("#/einkauf") ? "Einkaufsliste" : h.startsWith("#/vorschlag") ? "Wochenvorschlag" : h.startsWith("#/druck") ? "Wochenplan drucken" : "";
   document.title = titel ? titel + " · Kochbuch" : "Kochbuch";
 }
 
