@@ -88,24 +88,58 @@ function neuFuer(i) {
 // ---------- Verschieben (Mittag ⇄ Abend …) per Ziehen am Griff ----------
 const MAHL_REIHE = MAHL.map(m => m.k);
 function zielMahlzeit(mk, richtung) { const n = MAHL_REIHE.indexOf(mk) + richtung; return n >= 0 && n < MAHL_REIHE.length ? MAHL_REIHE[n] : null; }
-function ziehbar(root, onMove) {
+// Griff ⇅ ziehen: auf ein anderes Gericht = tauschen, auf freie Mahlzeit oder anderen Tag = verschieben.
+// bewege(id, zielElement, dy) bekommt das Element unter dem Finger ([data-slot] oder [data-karte]) und die Ziehstrecke.
+function zielUnter(row, x, y) {
+  const pe = row.style.pointerEvents; row.style.pointerEvents = "none";
+  const el = document.elementFromPoint(x, y); row.style.pointerEvents = pe; return el;
+}
+function ziehbar(root, bewege) {
   root.querySelectorAll("[data-grip]").forEach(g => {
-    const row = g.closest(".ml"), id = g.dataset.grip; let y0 = null;
-    const zurueck = () => { y0 = null; row.style.transform = ""; row.classList.remove("zieht"); };
-    g.addEventListener("pointerdown", e => { y0 = e.clientY; try { g.setPointerCapture(e.pointerId); } catch (_) {} row.classList.add("zieht"); e.preventDefault(); });
-    g.addEventListener("pointermove", e => { if (y0 != null) row.style.transform = `translateY(${Math.max(-90, Math.min(90, e.clientY - y0))}px)`; });
-    g.addEventListener("pointerup", e => { if (y0 == null) return; const dy = e.clientY - y0; zurueck(); if (Math.abs(dy) >= 24) onMove(id, dy > 0 ? 1 : -1); });
-    g.addEventListener("pointercancel", zurueck);
-    g.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); onMove(id, e.key === "ArrowDown" ? 1 : -1); } });
+    const row = g.closest(".ml"), id = g.dataset.grip; let y0 = null, s0 = 0, px = 0, py = 0, raf = 0, markiert = null;
+    const markiere = el => { if (markiert) markiert.classList.remove("ziel"); markiert = el; if (el) el.classList.add("ziel"); };
+    const zeige = () => {
+      if (y0 == null) return;
+      if (py < 90) window.scrollBy(0, -14); else if (py > innerHeight - 90) window.scrollBy(0, 14); // am Rand mitscrollen
+      row.style.transform = `translateY(${py - y0 + (scrollY - s0)}px)`;
+      const el = zielUnter(row, px, py), z = el && el.closest("[data-slot],[data-karte]");
+      markiere(z && z !== row && !row.contains(z) ? z : null);
+      raf = requestAnimationFrame(zeige);
+    };
+    const ende = () => { cancelAnimationFrame(raf); y0 = null; row.style.transform = ""; row.classList.remove("zieht"); markiere(null); };
+    g.addEventListener("pointerdown", e => { y0 = py = e.clientY; px = e.clientX; s0 = scrollY; try { g.setPointerCapture(e.pointerId); } catch (_) {} row.classList.add("zieht"); e.preventDefault(); raf = requestAnimationFrame(zeige); });
+    g.addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; });
+    g.addEventListener("pointerup", e => {
+      if (y0 == null) return;
+      const dy = e.clientY - y0 + (scrollY - s0), ziel = zielUnter(row, e.clientX, e.clientY);
+      ende(); bewege(id, ziel, dy);
+    });
+    g.addEventListener("pointercancel", ende);
+    g.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); bewege(id, null, e.key === "ArrowDown" ? 100 : -100); } });
   });
 }
-function verschiebeSlot(i, richtung) {
-  const s = auto.vor.slots[+i], ziel = zielMahlzeit(s.mk, richtung);
-  if (!ziel) { toast(richtung > 0 ? "Weiter nach unten geht es nicht." : "Weiter nach oben geht es nicht."); return; }
-  const andere = auto.vor.slots.find(x => x !== s && x.tag === s.tag && x.mk === ziel);
-  if (andere) andere.mk = s.mk;
-  s.mk = ziel; renderAuto();
-  toast(andere ? `${mahl(ziel).n} und ${mahl(andere.mk).n} getauscht` : `Jetzt ${mahl(ziel).n}`);
+// Neuer Platz aus Ziel und Ziehstrecke: {tag, mk} oder null (dann ist Hinweis schon angezeigt / nichts zu tun).
+function zielPlatz(ziel, aktuell, istFrei, tage, dy) {
+  const slotEl = ziel && ziel.closest("[data-slot]"), karte = ziel && ziel.closest("[data-karte]");
+  if (slotEl && slotEl.dataset.slot !== aktuell.schluessel) { const [t, m] = slotEl.dataset.slot.split("|"); return { tag: t, mk: m }; }
+  if (karte && karte.dataset.karte !== String(aktuell.tag)) {
+    const tag = karte.dataset.karte, mk = istFrei(tag, aktuell.mk) ? aktuell.mk : MAHL_REIHE.find(m => istFrei(tag, m));
+    if (!mk) { toast("Der Tag ist voll. Zieh das Gericht auf eine Mahlzeit, um zu tauschen."); return null; }
+    return { tag, mk };
+  }
+  if (Math.abs(dy) < 24) return null;
+  const mk = zielMahlzeit(aktuell.mk, dy > 0 ? 1 : -1);
+  if (!mk) { toast(dy > 0 ? "Weiter nach unten geht es nicht." : "Weiter nach oben geht es nicht."); return null; }
+  return { tag: aktuell.tag, mk };
+}
+function verschiebeSlot(i, ziel, dy) {
+  const slots = auto.vor.slots, s = slots[+i];
+  const p = zielPlatz(ziel, { tag: String(s.tag), mk: s.mk, schluessel: `${s.tag}|${s.mk}` }, (t, m) => !slots.some(x => x !== s && String(x.tag) === t && x.mk === m), 7, dy);
+  if (!p) return;
+  const andere = slots.find(x => x !== s && String(x.tag) === p.tag && x.mk === p.mk);
+  if (andere) { andere.tag = s.tag; andere.mk = s.mk; }
+  s.tag = +p.tag; s.mk = p.mk; renderAuto();
+  toast(andere ? "Gerichte getauscht" : `Jetzt ${WT[s.tag]} · ${mahl(s.mk).n}`);
 }
 
 function renderAuto() {
@@ -158,13 +192,13 @@ function renderAuto() {
 
 function vorschlagHtml(m) {
   const s = auto.vor.slots;
-  if (!s.length) return `<p class="muted" style="margin-top:14px">Keine Mahlzeit ausgewählt.</p>`;
+  if (!s.length) return `<p class="muted" style="margin-top:14px">Keine Mahlzeit ausgewählt.</p>`; // (leere Tage bleiben als Ziel sichtbar)
   const tage = [...Array(7)].map((_, ti) => {
-    const es = s.map((x, i) => ({ ...x, i })).filter(x => x.tag === ti).sort((a, b) => MAHL_REIHE.indexOf(a.mk) - MAHL_REIHE.indexOf(b.mk)); if (!es.length) return "";
-    const d = tagN(m, ti);
-    return `<section class="day"><div class="dh">${WT[ti]} <span>${kurzDatum(d)}</span></div>${es.map(x => {
+    const es = s.map((x, i) => ({ ...x, i })).filter(x => x.tag === ti).sort((a, b) => MAHL_REIHE.indexOf(a.mk) - MAHL_REIHE.indexOf(b.mk));
+    const d = tagN(m, ti); if (iso(d) < iso(heute())) return "";
+    return `<section class="day" data-karte="${ti}"><div class="dh">${WT[ti]} <span>${kurzDatum(d)}</span></div>${es.length ? "" : `<p class="muted leer">Frei. Zieh ein Gericht (⇅) hierher.</p>`}${es.map(x => {
       const r = rez(x.rid), mh = mahl(x.mk);
-      return `<div class="ml"><div class="t" title="${mh.n}">${mh.e}</div>
+      return `<div class="ml" data-slot="${x.tag}|${x.mk}"><div class="t" title="${mh.n}">${mh.e}</div>
         <a class="r" style="${katStil(r.kategorie)}" href="#/${r.id}">${esc(r.name)}<small>${r.gesamt} Min.${sterne(r) ? " · " + "★".repeat(sterne(r)) : ""}</small></a>
         <button class="x grip" data-grip="${x.i}" aria-label="${esc(mh.n)}: nach oben oder unten ziehen, um die Mahlzeit zu wechseln" title="Ziehen: Mittag ⇄ Abend">⇅</button>
         <button class="x" data-neu="${x.i}" aria-label="Anderes Rezept für ${esc(mh.n)}" title="Anderes Rezept">🎲</button>
@@ -177,7 +211,7 @@ function vorschlagHtml(m) {
   }).join("");
   const anzR = new Set(s.map(x => x.rid)).size;
   return `<h2 id="a-ergebnis">Dein Vorschlag</h2>
-    <p class="muted">${s.length} Mahlzeiten, ${anzR} verschiedene Rezepte, je ${auto.personen} ${auto.personen === 1 ? "Portion" : "Portionen"}. 🎲 zeigt das nächste Gericht, ⇅ nach oben oder unten ziehen wechselt die Mahlzeit (z. B. Mittag → Abend), ✕ lässt sie frei.</p>
+    <p class="muted">${s.length} Mahlzeiten, ${anzR} verschiedene Rezepte, je ${auto.personen} ${auto.personen === 1 ? "Portion" : "Portionen"}. 🎲 zeigt das nächste Gericht, ⇅ ziehen: auf ein anderes Gericht tauscht, auf einen anderen Tag oder eine andere Mahlzeit verschiebt, ✕ lässt sie frei.</p>
     ${stat ? `<ul class="auto-stat">${stat}</ul>` : ""}${tage}
     <button class="cta" id="a-ok" style="margin-top:14px">✓ Plan übernehmen</button>`;
 }

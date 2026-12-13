@@ -85,14 +85,14 @@ function renderPlan() {
     const zeilen = es.map(e => {
       const r = rez(e.rezept), mh = mahl(e.mahlzeit);
       if (!r) return `<div class="ml"><div class="t">${mh.e}</div><div class="r" style="--k:#9a8f78">Rezept nicht mehr vorhanden</div><button class="x" data-del="${e.id}" aria-label="Entfernen">✕</button></div>`;
-      return `<div class="ml"><div class="t" title="${mh.n}">${mh.e}</div>
+      return `<div class="ml" data-slot="${e.datum}|${e.mahlzeit}"><div class="t" title="${mh.n}">${mh.e}</div>
         <a class="r" style="${katStil(r.kategorie)}" href="#/${r.id}" data-open="${e.portionen}">${esc(r.name)}<small>${e.portionen} ${e.portionen === 1 ? "Portion" : "Portionen"} · ${r.gesamt} Min.</small></a>
         <button class="x grip" data-grip="${e.id}" aria-label="${esc(r.name)}: nach oben oder unten ziehen, um die Mahlzeit zu wechseln" title="Ziehen: Mittag ⇄ Abend">⇅</button>
         <button class="x" data-del="${e.id}" aria-label="${esc(r.name)} entfernen">✕</button></div>`;
     }).join("");
     const frei = MAHL.filter(mh => !es.some(e => e.mahlzeit === mh.k))
-      .map(mh => `<button class="addchip" data-add="${ds}|${mh.k}">${mh.e} ${mh.n} ＋</button>`).join("");
-    return `<section class="day${ds === hd ? " heute" : ""}${ds < hd ? " vorbei" : ""}">
+      .map(mh => `<button class="addchip" data-add="${ds}|${mh.k}" data-slot="${ds}|${mh.k}">${mh.e} ${mh.n} ＋</button>`).join("");
+    return `<section class="day${ds === hd ? " heute" : ""}${ds < hd ? " vorbei" : ""}" data-karte="${ds}">
       <div class="dh">${WT[(d.getDay() + 6) % 7]} <span>${kurzDatum(d)}</span>${ds === hd ? "<em>Heute</em>" : ""}</div>${zeilen}
       ${frei ? `<div class="add">${frei}</div>` : ""}</section>`;
   }).join("");
@@ -124,15 +124,16 @@ function renderPlan() {
   };
 }
 
-// Mahlzeit per Ziehen am Griff wechseln (Mittag ⇄ Abend …); ist der Platz belegt, tauschen beide.
-function verschiebeEintrag(id, richtung) {
+// Gericht per Ziehen verschieben: auf freie Mahlzeit/anderen Tag = umziehen, auf ein Gericht = tauschen.
+function verschiebeEintrag(id, ziel, dy) {
   const e = plan.find(x => x.id === id); if (!e) return;
-  const ziel = zielMahlzeit(e.mahlzeit, richtung);
-  if (!ziel) { toast(richtung > 0 ? "Weiter nach unten geht es nicht." : "Weiter nach oben geht es nicht."); return; }
-  const andere = plan.find(x => x !== e && x.datum === e.datum && x.mahlzeit === ziel);
-  if (andere) andere.mahlzeit = e.mahlzeit;
-  e.mahlzeit = ziel; speicherePlan(); renderPlan();
-  toast(andere ? `${mahl(ziel).n} und ${mahl(andere.mahlzeit).n} getauscht` : `Jetzt ${mahl(ziel).n}`);
+  const p = zielPlatz(ziel, { tag: e.datum, mk: e.mahlzeit, schluessel: `${e.datum}|${e.mahlzeit}` }, (d, m) => !plan.some(x => x !== e && x.datum === d && x.mahlzeit === m), 7, dy);
+  if (!p) return;
+  if (p.tag < iso(heute())) { toast("Das liegt schon in der Vergangenheit."); return; }
+  const andere = plan.find(x => x !== e && x.datum === p.tag && x.mahlzeit === p.mk);
+  if (andere) { andere.datum = e.datum; andere.mahlzeit = e.mahlzeit; }
+  e.datum = p.tag; e.mahlzeit = p.mk; speicherePlan(); renderPlan();
+  toast(andere ? "Gerichte getauscht" : `Jetzt ${wtName(parse(e.datum))} · ${mahl(e.mahlzeit).n}`);
 }
 
 // Auswahlmodus: Rezept für einen freien Platz aussuchen (Banner über der Liste, Klick fügt hinzu).
