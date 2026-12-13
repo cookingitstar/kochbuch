@@ -153,7 +153,7 @@ function kacheln() {
   const schnell = state.daten.filter(r => r.gesamt <= 30).length;
   const tm6 = state.daten.filter(r => r.tm6stufe !== "nein").length;
   return `${tippHtml()}
-    <h2 class="lab">Kapitel <button class="link" data-alle>Alle ${state.daten.length} Rezepte →</button></h2>
+    <h2 class="lab">Was möchtest du kochen? <button class="link" data-alle>Alle ${state.daten.length} Rezepte →</button></h2>
     <div class="kaps">${kats.map(kap).join("")}</div>
     ${wochenKarte()}
     <h2 class="lab">Schnell gefunden</h2>
@@ -168,7 +168,7 @@ function renderListe() {
   const opt = (v, l, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${l}</option>`;
   const platz = state.tokens.length ? "weitere Zutat …" : state.kat ? `In ${state.kat} suchen …` : "Zutat oder Rezept, z. B. Feta, Wraps";
   const kopf = start
-    ? `<span class="tag-rot">Rezeptsammlung</span><h1 class="gross">Mein<br>Kochbuch</h1><p class="sub">${state.daten.length} Rezepte · mit Thermomix-TM6-Anleitung</p>`
+    ? `<span class="tag-rot">Sammle · Plane · Koche</span><h1 class="gross">Dein<br>Kochbuch</h1><p class="sub">Aus Reels wird dein Rezeptschatz.</p>`
     : `<a class="back muted" href="#/" id="zurueck">← Alle Kategorien</a>` +
       (state.kat ? `<h1 class="kat">${(KAT[state.kat] || [])[2] || "🍽"} ${esc(state.kat)}</h1>` : "<h1>Kochbuch</h1>");
   const liste = start ? kacheln() : `
