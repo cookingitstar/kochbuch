@@ -1962,11 +1962,11 @@
     "beschreibung": "Sämiger Eintopf aus Kartoffeln, roten Linsen und Suppengrün mit Geflügel-Wiener, ohne Sahne.",
     "portionen": 2,
     "vorbereitung": 10,
-    "gesamt": 25,
+    "gesamt": 35,
     "kategorie": "Hauptgerichte",
     "eignung": "✅ komplett im TM6",
     "zutaten": [
-      "500 g Kartoffeln, gewürfelt",
+      "500 g Kartoffeln, in 2,5–3 cm große Würfel geschnitten",
       "100 g rote Linsen",
       "300 g Suppengrün aus Karotte, Sellerie und Lauch",
       "900 ml Gemüsebrühe",
@@ -1975,7 +1975,7 @@
       "1/2 TL Salz"
     ],
     "klassisch": [
-      "Kartoffelwürfel, Suppengrün und abgespülte rote Linsen in der Brühe 15 Min. weich kochen.",
+      "Kartoffelwürfel (2,5–3 cm), Suppengrün und abgespülte rote Linsen in der Brühe 25 Min. weich kochen.",
       "Eine Kelle herausnehmen, pürieren und wieder unterrühren, so wird der Eintopf sämig.",
       "Wiener in Scheiben schneiden und 3 Min. im heißen Eintopf ziehen lassen.",
       "Mit Majoran und Salz abschmecken."
@@ -1983,7 +1983,7 @@
     "tm6": [
       "Für den TM6 nur 760 ml Gemüsebrühe verwenden, da im Mixtopf weniger verdampft; bei Bedarf nachgießen.",
       "Suppengrün 3 Sek. / Stufe 4 grob zerkleinern.",
-      "Brühe, Kartoffelwürfel, Linsen und Suppengrün in den Mixtopf geben und 15 Min. / 100 °C / Linkslauf / Stufe 1 garen.",
+      "Brühe, Kartoffelwürfel (2,5–3 cm), Linsen und Suppengrün in den Mixtopf geben und 25 Min. / 100 °C / Linkslauf / Stufe 1 garen.",
       "Wiener in Scheiben schneiden und die letzten 3 Min. mitgaren: 3 Min. / 100 °C / Linkslauf / Stufe 1.",
       "1 Kelle abnehmen, 10 Sek. / Stufe 6 pürieren und wieder unterrühren.",
       "Mit Majoran und Salz abschmecken."
