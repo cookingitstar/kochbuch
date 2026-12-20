@@ -2160,5 +2160,71 @@
       "Paprikamark, Tomatenmark, Olivenöl, Minze, Sumak, Granatapfelsirup, Zitronensaft, Salz und Pfeffer zugeben und 5 Sek. / Stufe 3 verrühren.",
       "In eine Schüssel umfüllen und 30 Min. ziehen lassen."
     ]
+  },
+  {
+    "id": "r064",
+    "name": "Datteln-Mandel-Tannenzapfen",
+    "beschreibung": "Kleine Tannenzapfen aus Datteln, Mandeln und Lebkuchengewürz, mit Zartbitterschokolade überzogen und ohne Backen zubereitet.",
+    "portionen": 2,
+    "vorbereitung": 30,
+    "gesamt": 60,
+    "kategorie": "Snacks & Süßes",
+    "eignung": "✅ komplett im TM6 (Pürieren, Mixen und Schokolade schmelzen)",
+    "zutaten": [
+      "100 g Datteln, eingeweicht und entsteint",
+      "1 EL Einweichflüssigkeit der Datteln",
+      "100 g gemahlene Mandeln",
+      "½ TL Lebkuchengewürz",
+      "1 EL ungesüßte Cornflakes",
+      "50 g Zartbitterschokolade"
+    ],
+    "klassisch": [
+      "Datteln einweichen, entsteinen und mit 1 EL der Einweichflüssigkeit cremig pürieren.",
+      "Dattelmus mit gemahlenen Mandeln und Lebkuchengewürz im Mixer zu einer klebrigen Masse verarbeiten.",
+      "Aus der Masse Dreiecke formen.",
+      "Cornflakes von oben nach unten in das Dreieck stecken, sodass ein kleiner Tannenbaum entsteht.",
+      "Zartbitterschokolade im Wasserbad oder in der Mikrowelle schmelzen und die Tannenzapfen damit überziehen.",
+      "Fest werden lassen, im Kühlschrank oder an einem kühlen Ort."
+    ],
+    "tm6": [
+      "Datteln mit 1 EL Einweichflüssigkeit 20 Sek. / Stufe 8 zerkleinern. Mit Spatel nachschieben, falls nötig.",
+      "Mandeln und Lebkuchengewürz zugeben und 20 Sek. / Stufe 6 mixen, bis die Masse klebrig wird.",
+      "Masse aus dem Mixtopf nehmen und Dreiecke formen, dann Cornflakes einstecken.",
+      "Schokolade in den sauberen, trockenen Mixtopf geben und 3 Min. / 50 °C / Stufe 2 schmelzen. Bei Bedarf in 30-Sekunden-Schritten nachschmelzen.",
+      "Tannenzapfen mit der Schokolade überziehen und fest werden lassen."
+    ]
+  },
+  {
+    "id": "r065",
+    "name": "Basilikum-Crostini",
+    "beschreibung": "Geröstete Baguettescheiben mit cremiger Feta-Frischkäse-Basilikum-Creme und honiggerösteten Cocktailtomaten.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 30,
+    "kategorie": "Suppen & Vorspeisen",
+    "eignung": "🔶 TM6 für Creme und Tomaten, Baguette im Ofen oder in der Pfanne",
+    "zutaten": [
+      "½ Baguette",
+      "150 g Cocktailtomaten",
+      "2 EL Olivenöl",
+      "2 TL Honig",
+      "75 g Feta",
+      "75 g Frischkäse",
+      "10 g Basilikum"
+    ],
+    "klassisch": [
+      "Ofen auf 180 °C Ober-/Unterhitze vorheizen.",
+      "Baguette schräg in etwa 1 cm dicke Scheiben schneiden und in Olivenöl in der Pfanne von beiden Seiten goldbraun rösten.",
+      "Cocktailtomaten mit Olivenöl und 1 TL Honig in einer Auflaufform vermengen und 20–25 Min. im Ofen rösten, bis die Haut aufplatzt.",
+      "Feta, Frischkäse und Basilikum im Mixer cremig mixen, bis eine glatte Masse entsteht.",
+      "Creme in einen Spritzbeutel füllen und auf die Baguettescheiben spritzen.",
+      "Mit den gerösteten Tomaten belegen und mit dem restlichen Honig beträufeln."
+    ],
+    "tm6": [
+      "Basilikum in den Mixtopf geben und 10 Sek. / Stufe 6 zerkleinern. Feta und Frischkäse zugeben und 20 Sek. / Stufe 5 cremig rühren. Bei Bedarf 10 Sek. nachmixen.",
+      "Cocktailtomaten mit Olivenöl und 1 TL Honig 5 Min. / 120 °C / Linkslauf / Stufe 1 andünsten, in eine Auflaufform geben und 10–15 Min. bei 180 °C im Ofen fertig rösten, bis die Haut aufplatzt.",
+      "Baguettescheiben in der Pfanne oder im Ofen rösten, da im TM6 nicht möglich.",
+      "Creme in einen Gefrierbeutel mit kleiner Ecke füllen, auf die Baguettescheiben spritzen, mit den Tomaten toppen und mit Honig beträufeln."
+    ]
   }
 ]
