@@ -2226,5 +2226,41 @@
       "Baguettescheiben in der Pfanne oder im Ofen rösten, da im TM6 nicht möglich.",
       "Creme in einen Gefrierbeutel mit kleiner Ecke füllen, auf die Baguettescheiben spritzen, mit den Tomaten toppen und mit Honig beträufeln."
     ]
+  },
+  {
+    "id": "r066",
+    "name": "Homemade Kebab (Döner)",
+    "beschreibung": "Döner aus selbst gemachter Rinderhochrippe mit Joghurt-Kremfresh-Sauce auf türkischem Fladenbrot.",
+    "portionen": 2,
+    "vorbereitung": 20,
+    "gesamt": 20,
+    "kategorie": "Hauptgerichte",
+    "eignung": "🔶 TM6 für Sauce und Marinade, Fleisch in der Pfanne",
+    "zutaten": [
+      "400 g Rinderhochrippe",
+      "100 ml Sahne",
+      "2 TL Gewürzmischung",
+      "2 Stück türkisches Fladenbrot",
+      "150 g stichfester Joghurt",
+      "100 g Kremfresh",
+      "1 TL Knoblauchpulver",
+      "1 Prise Salz"
+    ],
+    "klassisch": [
+      "Die Hochrippe am Vortag über Nacht im Gefrierfach durchfrieren lassen, damit sie sich in feine Scheiben schneiden lässt.",
+      "Das gefrorene Fleisch in dünne Scheiben schneiden.",
+      "Die Scheiben mit der Sahne und 2 TL Gewürzmischung (Paprikapulver edelsüß, Kreuzkümmel, Oregano, Knoblauchpulver, Salz, Pfeffer) über Nacht im Kühlschrank marinieren.",
+      "Am nächsten Tag das Fleisch in einer großen Pfanne bei starker Hitze kräftig braun anbraten.",
+      "Das Fladenbrot in einer trockenen Pfanne oder im Ofen kurz antoasten.",
+      "Joghurt, Kremfresh, Knoblauchpulver und Salz verrühren und kalt stellen.",
+      "Das Fleisch auf dem Fladen mit der Sauce anrichten und nach Lust mit Salat, Tomate, Zwiebel, Gurke oder Rotkohl belegen."
+    ],
+    "tm6": [
+      "Joghurt, Kremfresh, Knoblauchpulver und Salz 10 Sek. / Stufe 4 im Mixtopf verrühren und kalt stellen.",
+      "Sahne und Gewürzmischung 10 Sek. / Stufe 3 im Mixtopf vermischen, über das Fleisch in einer Schüssel gießen und über Nacht marinieren.",
+      "Das Fleisch nicht im TM6 schneiden oder garen, sondern nach dem Durchfrieren mit dem Messer in feine Scheiben schneiden.",
+      "Die Fleischscheiben in der Pfanne scharf anbraten, da im TM6 keine Bräunung entsteht.",
+      "Das Fladenbrot im Ofen oder in der Pfanne toasten und mit Fleisch und Sauce servieren."
+    ]
   }
 ]
