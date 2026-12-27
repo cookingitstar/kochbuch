@@ -1,7 +1,8 @@
 """Nährwerte der Rezepte: ordnet jede Zutat einem Lebensmittel zu und rechnet kcal und Makros je Portion aus.
 
 Neue Zutat ohne Treffer? bauen.py meldet sie. Dann hier in LEBENSMITTEL ein Suchmuster (oder eine Zeile) ergänzen.
-Kohlenhydrate ohne Ballaststoffe, wie auf deutschen Packungen.
+Kohlenhydrate ohne Ballaststoffe, wie auf deutschen Packungen. Grundnahrungsmittel nach dem Bundeslebensmittelschlüssel 4.0
+(Max Rubner-Institut, CC BY 4.0), Fertigprodukte und fettreduzierte Sorten nach üblichen Packungsangaben.
 """
 import re
 
@@ -25,25 +26,25 @@ rinderbrühe;gemüsebrühe | 5 0.3 0.2 0.6 | tl=5
 ölspray | 884 0 100 0 | st=1
 öl zum braten | 884 0 100 0 | ohne=10
 kokosöl | 892 0 99 0 | el=12 tl=4
-tomate in öl;tomaten in öl | 210 5 14 13 | st=8
+tomate in öl;tomaten in öl | 293 6.5 16.3 23.3 | st=8
 öl$ | 884 0 100 0 | el=12 tl=4
 butter$ | 741 0.7 83 0.6 | el=12
-erdnussmus | 610 26 50 13 | el=16
-mandelmus | 630 24 55 6 | el=16
+erdnussmus | 620 29 49.7 9.9 | el=16
+mandelmus | 559 25.3 46.6 4.5 | el=16
 haselnussmus | 660 15 63 7 | el=16
-tahin | 640 20 57 10 | el=15
+tahin | 595 18 56 0.7 | el=15
 mayonnaise | 720 1.2 79 2 | el=15
-guacamole | 150 1.8 14 3 | el=20
+guacamole | 113 1.4 10.2 2 | el=20
 # --- Milchprodukte, Käse ---
 körniger frischkäse light;körniger frischkäse, leicht | 66 12 0.6 3
 körniger frischkäse;hüttenkäse | 98 12.5 4.2 2.7
 light frischkäse | 140 8.5 9 5.5
 frischkäse | 250 6 24 3.5
 feta light | 170 18 10 1.5
-feta | 265 16 22 0.7
-mozzarella | 290 22 22 2
+feta | 284 15.7 24.1 0.5
+mozzarella | 259 17.1 21 0.5
 halloumi | 320 22 25 2
-harzer | 125 29 0.7 0.1
+harzer | 128 30 0.5 0
 eatlean | 169 37 3 0.1
 parmesan | 400 35 29 0.1
 cheddar | 405 25 34 0.5
@@ -60,11 +61,11 @@ stichfester joghurt | 120 4 10 4
 joghurt | 66 3.6 3.5 4.7 | el=25
 skyr mit kräutern | 75 9.5 1.8 4.5
 skyr | 63 11 0.2 4
-magerquark | 67 12 0.3 4 | el=30
-quark | 67 12 0.3 4 | el=30
+magerquark | 66 12 0.2 4 | el=30
+quark | 66 12 0.2 4 | el=30
 mandeldrink;mandelmilch | 14 0.5 1.1 0.2 | el=15
 pflanzenmilch | 42 1 1.4 6 | ohne=50 el=15
-kokosmilch | 180 1.7 18 2.5
+kokosmilch | 227 2.8 21.9 2.1
 milch | 48 3.4 1.6 4.8 | el=15
 eiklar | 49 11 0.1 0.7
 kleines ei | 137 12.5 9.5 0.7 | st=42
@@ -72,7 +73,7 @@ kleines ei | 137 12.5 9.5 0.7 | st=42
 # --- Fleisch, Fisch ---
 dönerfleisch | 215 17 15 3
 rinder-minutensteak;rindersteak | 121 22 3.5 0
-rinderhochrippe | 220 19 16 0
+rinderhochrippe | 155 20.6 8.1 0
 hack (mager);hack \\(mager | 145 21 6.5 0
 rinderhack | 212 20 14.5 0
 hähnchenbrust | 106 23.5 1.2 0
@@ -82,15 +83,15 @@ schinkenwürfel | 125 21 4 1
 geflügel-wiener | 170 14 12 1.5 | st=50
 geflügelsalami | 210 24 12 1 | st=5
 räucherlachs | 180 22 10 0.5
-thunfisch | 110 25.5 0.8 0
+thunfisch | 95 22.9 0.4 0
 garnelen | 80 18 0.8 0.2
 # --- Hülsenfrüchte ---
-linsen | 325 24 1.6 50
-kichererbsen | 120 7 2.2 15 | glas=240
-dose kidneybohnen | 105 7.5 0.6 14 | st=250
-kidneybohnen | 105 7.5 0.6 14 | glas=255
+linsen | 334 25.6 2.2 48.8
+kichererbsen | 136 7.5 2.7 15.5 | glas=240
+dose kidneybohnen | 128 8.5 1 15.1 | st=250
+kidneybohnen | 128 8.5 1 15.1 | glas=255
 brechbohnen | 25 1.7 0.2 3 | glas=195
-edamame | 125 11.5 5 6
+edamame | 146 13 6.8 6.2
 # --- Getreide, Mehl, Backwaren ---
 haferflocken | 370 13.5 7 58.5
 hafermehl | 372 13 7 60
@@ -105,25 +106,25 @@ risottoreis;^reis | 350 7.5 0.8 78
 nudeln | 355 12.5 1.5 71
 lasagneplatte | 355 12.5 1.5 71 | st=18
 flohsamenschalen | 200 2 0.6 2 | el=5
-pizzateig | 270 7.5 5 48
+pizzateig | 246 6.5 5.1 42
 fladenbrot | 265 8.5 1.5 53 | st=150
 baguette | 265 8.5 1.3 54 | st=250
 cornflakes | 375 8 1 82 | el=3
 spekulatius | 480 6 20 69 | st=8
 # --- Nüsse, Samen, Süßes ---
-chiasamen | 445 18 31 3 | tl=4 el=12
+chiasamen | 479 22.1 32.8 3.7 | tl=4 el=12
 leinsamen | 490 22 38 1 | tl=4
 hanfsamen | 580 32 48 4 | tl=4
-sesam | 600 20 53 10 | el=9
-kürbiskerne | 580 31 48 5
-sonnenblumenkerne | 600 22 51 12
-erdnüsse | 600 26 50 11
-mandeln | 610 24 53 5
+sesam | 565 20.9 50.4 1.4 | el=9
+kürbiskerne | 588 35.5 46.3 2.8
+sonnenblumenkerne | 564 26.1 47.6 4.8
+erdnüsse | 614 28.7 49.2 9.9
+mandeln | 544 22.3 46.6 3.9
 waln | 690 16 67 6 | hand=30
 pekan | 720 10 73 4 | hand=30
 kakao-nibs | 600 13 50 15 | el=10
-kakao | 360 20 21 11 | el=8
-schokodrops;zartbitter;dunkle schokolade | 540 7 36 44
+kakao | 365 22.6 19.8 10.9 | el=8
+schokodrops;zartbitter;dunkle schokolade | 534 6.6 32.3 49.6
 schokolade | 535 7 31 56
 dattelzucker | 330 2.5 0.5 75 | el=12
 dattel | 290 2 0.4 66 | st=20
@@ -133,7 +134,7 @@ honig;ahornsirup;agavendicksaft | 305 0.3 0 75 | el=20 tl=7
 granatapfelsirup | 280 0.5 0 68 | el=18
 apfelmark | 50 0.3 0.2 11 | el=20
 # --- Gemüse, Obst ---
-süßkartoffel | 86 1.6 0.1 18 | st=250
+süßkartoffel | 119 1.6 0.6 25.2 | st=250
 kartoffel | 76 2 0.1 16 | st=120
 rahmspinat | 65 3 3.5 3.5
 spinat | 20 2.6 0.4 0.6 | hand=30
@@ -151,8 +152,8 @@ ajvar | 80 1.2 5 6 | el=20
 spitzpaprika | 35 1 0.4 6 | st=100
 aus dem glas, geröstet | 35 1 0.5 5
 paprika | 32 1 0.3 5.5 | st=150
-kleiner brokkoli | 30 3.5 0.3 2.5 | st=250
-brokkoli | 30 3.5 0.3 2.5 | st=350
+kleiner brokkoli | 35 3.6 0.6 2.3 | st=250
+brokkoli | 35 3.6 0.6 2.3 | st=350
 blumenkohl | 25 2.2 0.3 2.5
 rosenkohl | 43 4 0.4 4 | st=15
 rotkohl | 27 1.5 0.2 4 | st=900
@@ -166,13 +167,13 @@ gurke | 13 0.6 0.2 1.8 | st=300
 rucola | 27 2.6 0.7 2.1 | hand=20
 frühlingszwiebel | 32 1.8 0.3 4.5 | st=20
 zwiebel;schalotte | 32 1.2 0.2 5 | st=80
-knoblauch | 140 6 0.1 28 | st=4
+knoblauch | 97 6 0.4 3 | st=4
 ingwer | 60 1.5 0.8 11 | st=20
 grüne chili;rote chili | 35 1.5 0.4 5 | st=10
 jalape | 25 1 0.4 3 | el=12
 mais | 90 3 1.3 16 | glas=285
-oliven | 150 1.2 15 1
-avocado | 180 2 17 2 | st=150
+oliven | 140 0.8 14.8 0
+avocado | 132 1.4 12.5 1.4 | st=150
 granatapfelkerne | 75 1.2 0.8 14 | hand=30 el=12
 zitronensaft | 25 0.4 0.2 2.5 | el=15 tl=5
 zitrone | 25 0.4 0.2 2.5 | st=40
@@ -183,9 +184,9 @@ banane | 93 1.1 0.2 21 | st=115
 mango | 62 0.6 0.4 13
 # --- Würzen, Trinken ---
 coco aminos | 90 1 0 20 | el=16
-sojasauce | 65 8 0.1 7 | el=16
+sojasauce | 66 6.3 0.9 5.5 | el=16
 sriracha | 110 1.5 1 22 | tl=6
-senf | 90 6 5 4.5 | el=15 tl=6
+senf | 111 5.5 7 2.9 | el=15 tl=6
 balsamico | 90 0.4 0 19 | el=15
 apfelessig;essig | 20 0.1 0 0.6 | el=15
 weißwein | 72 0.1 0 2.5

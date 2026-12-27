@@ -142,18 +142,19 @@ function zuletzt() {
   const seen = new Set();
   return tb.eintraege.slice().reverse().filter(e => { const k = e.rid || e.name + e.eh; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 12);
 }
+// Eigene Rezepte und Lebensmittel zuerst, dann Schnellauswahl, dann der BLS. Ganze Wörter schlagen Zusammensetzungen.
 function sucheEssen(q, liste) {
-  const t = norm(q).split(/\s+/).filter(Boolean);
-  const wert = name => {
-    const n = norm(name); if (!t.every(x => n.includes(x))) return -1;
-    return (n === t.join(" ") ? 60 : 0) + (n.startsWith(t[0]) ? 30 : 0) + (words(n).some(w => w === t[0]) ? 15 : 0) - n.length / 8;
+  const t = norm(q).split(/\s+/).filter(Boolean), treffer = [];
+  const pruefe = (name, bonus, x, info) => {
+    const n = norm(name), ws = n.split(/[\s,()/&-]+/); if (!t.every(y => y.length < 4 ? ws.some(w => w.startsWith(y)) : n.includes(y))) return;
+    const s = bonus + (n === t.join(" ") ? 60 : 0) + (n.startsWith(t[0]) ? 20 : 0) + (n.split(/[\s,()/]+/).includes(t[0]) ? 25 : 0) + (/ roh$/.test(n) ? 4 : 0) - (/ mit | in /.test(n) ? 8 : 0) - n.length / 8;
+    treffer.push({ s, x, info });
   };
-  const treffer = [];
-  state.daten.forEach(r => { const s = wert(r.name); if (rezWerte(r) && s > -1e3 && norm(r.name) && t.every(x => norm(r.name).includes(x))) treffer.push({ s: s + 25, x: ausRezept(r), info: `Rezept · ${de(r.nw.kcal)} kcal je Portion` }); });
-  tb.eigene.forEach(o => { if (t.every(x => norm(o.name).includes(x))) treffer.push({ s: wert(o.name) + 40, x: ausEigenem(o), info: `Eigenes · ${de(o.w[0])} kcal je 100 g` }); });
-  SCHNELL.forEach(g => g.x.forEach(z => { if (t.every(x => norm(z[0]).includes(x))) treffer.push({ s: wert(z[0]) + 20, x: ausSchnell(z, g.g), info: `${z[1]} · ${de(z[2])} kcal` }); }));
-  liste.forEach(z => { if (t.every(x => norm(z[0]).includes(x))) treffer.push({ s: wert(z[0]), x: { name: z[0], g: z[6] || "lebensmittel", n: 100, eh: "g", w: z.slice(1, 6) }, info: `${de(z[1])} kcal je 100 g` }); });
-  return treffer.sort((a, b) => b.s - a.s).slice(0, 40);
+  state.daten.forEach(r => { if (rezWerte(r)) pruefe(r.name, 80, () => ausRezept(r), () => `Rezept · ${de(r.nw.kcal)} kcal je Portion`); });
+  tb.eigene.forEach(o => pruefe(o.name, 90, () => ausEigenem(o), () => `Eigenes · ${de(o.w[0])} kcal je 100 g`));
+  SCHNELL.forEach(g => g.x.forEach(z => pruefe(z[0], 40, () => ausSchnell(z, g.g), () => `${z[1]} · ${de(z[2])} kcal`)));
+  liste.forEach(z => pruefe(z[0], 0, () => ({ name: z[0], g: z[6], n: 100, eh: "g", w: z.slice(1, 6) }), () => `${de(z[1])} kcal je 100 g`));
+  return treffer.sort((a, b) => b.s - a.s).slice(0, 40).map(y => ({ x: y.x(), info: y.info() }));
 }
 const ausSchnell = (z, g) => ({ name: z[0], g, n: 1, eh: z[1], w: z.slice(2, 7) });
 const ausEigenem = o => ({ name: o.name, g: o.g, n: o.portion || 100, eh: "g", w: o.w, portion: o.portion });
@@ -168,9 +169,10 @@ function essenBlatt(mz, tab = "schnell") {
   let inhalt = "";
   if (tab === "schnell") inhalt = SCHNELL.map((g, gi) => `<div class="lab">${g.e} ${g.n}</div><div class="kach">${g.x.map((z, i) => `<button data-q="${gi}|${i}"><b>${esc(z[0])}</b><small>${esc(z[1])}</small><em>${de(z[2])} kcal</em></button>`).join("")}</div>`).join("");
   else if (tab === "suche") inhalt = `<label class="sr" for="e-q">Lebensmittel oder Rezept</label><div class="search"><input id="e-q" type="search" autocomplete="off" placeholder="z. B. Magerquark, Banane, Lasagne"></div><div id="e-liste"></div>
-    <button class="pill" id="e-eigen">＋ Eigenes Lebensmittel anlegen</button>`;
+    <button class="pill" id="e-eigen">＋ Eigenes Lebensmittel anlegen</button>
+    <p class="muted quelle">Nährwerte: <a href="https://www.blsdb.de" target="_blank" rel="noopener">Bundeslebensmittelschlüssel 4.0</a>, Max Rubner-Institut, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, gekürzt und gerundet.</p>`;
   else inhalt = `<div class="scan"><video id="s-v" playsinline muted></video><i></i></div><p class="muted" id="s-info">Kamera startet …</p>
-    <div class="row2"><label for="s-ean">Oder Nummer eintippen</label><input id="s-ean" class="feld" inputmode="numeric" autocomplete="off" placeholder="z. B. 4001234567890"></div><button class="cta" id="s-ok">Produkt suchen</button>`;
+    <div class="row2"><label for="s-ean">Oder Nummer eintippen</label><input id="s-ean" class="feld" inputmode="numeric" autocomplete="off" placeholder="z. B. 4001234567890"></div><button class="cta" id="s-ok">Produkt suchen</button><p class="muted quelle">Produktdaten: <a href="https://de.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL). Dorthin geht nur die Barcode-Nummer.</p>`;
   const b = blatt("Essen eintragen", kopf + inhalt, "hoch");
   b.querySelectorAll("[data-tab2]").forEach(k => k.onclick = () => essenBlatt(null, k.dataset.tab2));
   b.querySelectorAll("[data-q]").forEach(k => k.onclick = () => {
