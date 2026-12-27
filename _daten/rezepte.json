@@ -2262,5 +2262,40 @@
       "Die Fleischscheiben in der Pfanne scharf anbraten, da im TM6 keine Bräunung entsteht.",
       "Das Fladenbrot im Ofen oder in der Pfanne toasten und mit Fleisch und Sauce servieren."
     ]
+  },
+  {
+    "id": "r067",
+    "name": "Frischkäse-Pizza",
+    "beschreibung": "Knuspriger Pizzaboden aus körnigem Frischkäse, Mehl und Backpulver, belegt mit würziger Tomaten-Ajvar-Soße und Käse.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 35,
+    "kategorie": "Hauptgerichte",
+    "eignung": "🔶 Teig und Soße im TM6, Backen im Backofen",
+    "zutaten": [
+      "450 g körniger Frischkäse",
+      "150 g Mehl",
+      "2 TL Backpulver",
+      "1 TL Salz",
+      "50 g passierte Tomaten",
+      "1 EL Ajvar",
+      "60 g geriebener Light-Käse"
+    ],
+    "klassisch": [
+      "Den körnigen Frischkäse mit Mixer oder Pürierstab cremig mixen.",
+      "Mehl, Backpulver und Salz zugeben und zu einem Teig vermengen.",
+      "Den Teig gleichmäßig auf einem mit Backpapier ausgelegten Blech verstreichen.",
+      "Bei 230 °C Ober- und Unterhitze etwa 10 Minuten vorbacken.",
+      "Passierte Tomaten mit Ajvar und den Gewürzen verrühren.",
+      "Die Soße auf dem vorgebackenen Boden verteilen und mit Light-Käse bestreuen.",
+      "Weitere 10 bis 15 Minuten backen, bis der Käse geschmolzen ist."
+    ],
+    "tm6": [
+      "Frischkäse 10 Sek. / Stufe 5 cremig rühren.",
+      "Mehl, Backpulver und Salz 20 Sek. / Stufe 4 zugeben, danach 30 Sek. im Knetmodus kneten.",
+      "Den Teig auf Backpapier verstreichen und bei 230 °C Ober- und Unterhitze etwa 10 Minuten vorbacken.",
+      "Passierte Tomaten und Ajvar 10 Sek. / Stufe 3 verrühren.",
+      "Die Soße auf den Boden geben, mit Light-Käse bestreuen und bei 230 °C 10 bis 15 Minuten fertig backen."
+    ]
   }
 ]
