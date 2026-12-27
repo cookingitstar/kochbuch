@@ -320,6 +320,7 @@ function route() {
   if (id) renderRezept(id);
   else if (h.startsWith("#/plan")) { renderPlan(); window.scrollTo(0, 0); }
   else if (h.startsWith("#/einkauf")) { renderEinkauf(); window.scrollTo(0, 0); }
+  else if (h.startsWith("#/bestellen")) { renderBestellen(h.split("/")[2]); window.scrollTo(0, 0); }
   else if (h.startsWith("#/vorschlag")) { renderAuto(); window.scrollTo(0, 0); }
   else if (h.startsWith("#/druck")) { renderDruck(); window.scrollTo(0, 0); }
   else if (h.startsWith("#/tag")) { const d = (h.match(/^#\/tag\/(\d{4}-\d\d-\d\d)$/) || [])[1]; const y = route.vor === h ? scrollY : 0; renderTag(d || iso(heute())); window.scrollTo(0, y); }
@@ -331,7 +332,7 @@ function route() {
   if (!h.startsWith("#/ziele")) tbState.form = null;
   route.vor = h;
   updateNav();
-  const titel = id ? (state.daten.find(r => r.id === id) || {}).name : h.startsWith("#/plan") ? "Wochenplan" : h.startsWith("#/einkauf") ? "Einkaufsliste" : h.startsWith("#/vorschlag") ? "Wochenvorschlag" : h.startsWith("#/druck") ? "Wochenplan drucken" : h.startsWith("#/tag") ? "Tagebuch" : h.startsWith("#/ziele") ? "Mein Tagesziel" : h.startsWith("#/verlauf") ? "Verlauf" : h.startsWith("#/sync") ? "Abgleich" : "";
+  const titel = id ? (state.daten.find(r => r.id === id) || {}).name : h.startsWith("#/plan") ? "Wochenplan" : h.startsWith("#/einkauf") ? "Einkaufsliste" : h.startsWith("#/vorschlag") ? "Wochenvorschlag" : h.startsWith("#/druck") ? "Wochenplan drucken" : h.startsWith("#/tag") ? "Tagebuch" : h.startsWith("#/ziele") ? "Mein Tagesziel" : h.startsWith("#/verlauf") ? "Verlauf" : h.startsWith("#/bestellen") ? "Bestellen" : h.startsWith("#/sync") ? "Abgleich" : "";
   document.title = titel ? titel + " · Kochbuch" : "Kochbuch";
 }
 
