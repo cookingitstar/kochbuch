@@ -23,7 +23,7 @@ function bindSterne(r) {
 }
 
 // ---------- Vorschlag ----------
-const auto = { woche: 1, personen: 2, aus: new Set(), haben: [], eingabe: "", vor: null, seed: 1 };
+const auto = { ziel: true, woche: 1, personen: 2, aus: new Set(), haben: [], eingabe: "", vor: null, seed: 1 };
 const AUTO_POOL = {
   fruehstueck: r => r.kategorie === "Frühstück",
   mittag: r => ["Suppen & Vorspeisen", "Salate", "Hauptgerichte"].includes(r.kategorie),
@@ -55,6 +55,7 @@ function waehle(ti, mk, belegt, rnd, ausser, streuung = 3) {
     const b = sterne(r); if (b) s += (b - 3) * 4;
     auto.haben.forEach(t => { if (nutztZutat(r, t)) s += 6 / (1 + (tokNutz[t] || 0)); });
     s += (AUTO_PASST[mk] || {})[r.kategorie] || 0;
+    if (auto.ziel) s += zielPunkte(r, mk);
     if (!we) s -= Math.max(0, r.gesamt - 30) / 8;
     s += rnd() * streuung;
     return { r, s };
@@ -168,12 +169,14 @@ function renderAuto() {
     <p class="muted">Tippe auf ein Feld, um es freizulassen, zum Beispiel wenn du eingeladen bist.</p>
     <div class="mgrid"><div></div>${MAHL.map(mh => `<div class="mg-kopf">${mh.e}<small>${mh.kurz}</small></div>`).join("")}${raster}</div>
     <div class="row2"><span>Personen</span><div class="step"><button data-ap="-1" aria-label="Weniger">−</button><span>${auto.personen}</span><button data-ap="1" aria-label="Mehr">+</button></div></div>
+    ${zielAm(iso(heute())) ? `<p class="row"><button class="pill" id="a-ziel" aria-pressed="${auto.ziel}">🎯 Passend zu meinem Tagesziel</button></p>` : `<p class="muted"><a href="#/ziele">Berechne dein Tagesziel</a>, dann plane ich passend zu deinen Kalorien und deinem Eiweiß.</p>`}
     <button class="cta" id="a-go" style="margin-top:14px">✨ ${auto.vor ? "Neuen Vorschlag erstellen" : "Vorschlag erstellen"}</button>
     ${auto.vor ? vorschlagHtml(m) : ""}`;
   $app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { auto.woche = Math.max(0, auto.woche + +b.dataset.w); auto.vor = null; renderAuto(); });
   $app.querySelectorAll("[data-aus]").forEach(b => b.onclick = () => { const k = b.dataset.aus; if (auto.aus.has(k)) auto.aus.delete(k); else auto.aus.add(k); auto.vor = null; renderAuto(); });
   $app.querySelectorAll("[data-ap]").forEach(b => b.onclick = () => { auto.personen = Math.max(1, Math.min(12, auto.personen + +b.dataset.ap)); renderAuto(); });
   $app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { auto.haben.splice(+b.dataset.rm, 1); auto.vor = null; renderAuto(); });
+  const az = document.getElementById("a-ziel"); if (az) az.onclick = () => { auto.ziel = !auto.ziel; auto.vor = null; renderAuto(); };
   const inp = document.getElementById("a-in");
   const addTok = () => {
     inp.value.split(",").map(s => norm(s)).filter(Boolean).forEach(t => { if (auto.haben.length < 5 && !auto.haben.includes(t)) auto.haben.push(t); });
@@ -200,11 +203,11 @@ function vorschlagHtml(m) {
     return `<section class="day" data-karte="${ti}"><div class="dh">${WT[ti]} <span>${kurzDatum(d)}</span></div>${es.length ? "" : `<p class="muted leer">Frei. Zieh ein Gericht (⇅) hierher.</p>`}${es.map(x => {
       const r = rez(x.rid), mh = mahl(x.mk);
       return `<div class="ml" data-slot="${x.tag}|${x.mk}"><div class="t" title="${mh.n}">${mh.e}</div>
-        <a class="r" style="${katStil(r.kategorie)}" href="#/${r.id}">${esc(r.name)}<small>${r.gesamt} Min.${sterne(r) ? " · " + "★".repeat(sterne(r)) : ""}</small></a>
+        <a class="r" style="${katStil(r.kategorie)}" href="#/${r.id}">${esc(r.name)}<small>${r.gesamt} Min.${nwKurz(r)}${sterne(r) ? " · " + "★".repeat(sterne(r)) : ""}</small></a>
         ${auto.sortieren ? `<button class="x grip" data-grip="${x.i}" aria-label="${esc(mh.n)}: ziehen, um das Gericht zu verschieben oder zu tauschen" title="Ziehen">⇅</button>` : ""}
         <button class="x" data-neu="${x.i}" aria-label="Anderes Rezept für ${esc(mh.n)}" title="Anderes Rezept">🎲</button>
         <button class="x" data-weg="${x.i}" aria-label="Mahlzeit freilassen" title="Freilassen">✕</button></div>`;
-    }).join("")}</section>`;
+    }).join("")}${vorschlagSumme(es.map(x => rez(x.rid)), iso(d))}</section>`;
   }).join("");
   const stat = auto.haben.map(t => {
     const n = s.filter(x => nutztZutat(rez(x.rid), t)).length;

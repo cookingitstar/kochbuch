@@ -235,7 +235,7 @@ function karte({ r, zt, nt, fehlt }) {
   }
   const ziel = planState.pick ? `href="#/" data-pick="${r.id}"` : `href="#/${r.id}"`;
   const th = r.thumb ? `<img class="th" src="${esc(bildUrl(r.thumb))}" alt="" width="76" height="76" loading="lazy">` : "";
-  return `<a class="card${th ? " mitbild" : ""}" style="${katStil(r.kategorie)}" ${ziel}>${th}<span class="ct"><b>${esc(r.name)}</b><br><span class="bd">${katText(r.kategorie)}</span><span class="muted">${r.gesamt} Min. · ${esc(r.eignung)}</span>${info}</span></a>`;
+  return `<a class="card${th ? " mitbild" : ""}" style="${katStil(r.kategorie)}" ${ziel}>${th}<span class="ct"><b>${esc(r.name)}</b><br><span class="bd">${katText(r.kategorie)}</span><span class="muted">${r.gesamt} Min.${nwKurz(r)} · ${esc(r.eignung)}</span>${info}</span></a>`;
 }
 
 let wakeLock = null;
@@ -255,7 +255,7 @@ function renderRezept(id) {
     <a class="back muted" href="#/">← Alle Rezepte</a>
     ${r.bild ? `<figure class="hero"><img src="${esc(bildUrl(r.bild))}" alt="${esc(r.name)}" width="800" height="600"><figcaption>Bild KI-generiert, kein Foto des echten Gerichts</figcaption></figure>` : ""}
     <h1>${esc(r.name)}</h1><p>${esc(r.beschreibung)}</p>
-    <div class="chips"><span>${r.vorbereitung} Min. aktiv</span><span>${r.gesamt} Min. gesamt</span><span class="bd" style="${katStil(r.kategorie)}">${katText(r.kategorie)}</span><span>${esc(r.eignung)}</span></div>
+    <div class="chips">${r.nw ? `<span><b>${de(r.nw.kcal)} kcal</b> · ${de(r.nw.p)} g Eiweiß pro Portion</span>` : ""}<span>${r.vorbereitung} Min. aktiv</span><span>${r.gesamt} Min. gesamt</span><span class="bd" style="${katStil(r.kategorie)}">${katText(r.kategorie)}</span><span>${esc(r.eignung)}</span></div>
     ${typeof sterneHtml === "function" ? sterneHtml(r) : ""}
     <div class="row"><div class="step"><button data-p="-1" aria-label="Eine Portion weniger">−</button>
       <span>${state.portionen.n} ${state.portionen.n === 1 ? "Portion" : "Portionen"}</span>
@@ -269,6 +269,7 @@ function renderRezept(id) {
     <h2>Zutaten</h2>
     <ul class="z">${r.zutaten.map(z => `<li${tokens.some(t => matches(t, z)) ? ' class="hit"' : ""}>${esc(zutatText(z, faktor))}</li>`).join("")}</ul>
     ${tabs}<ol>${schritte}</ol>
+    ${nwKasten(r)}
     <p class="row" style="margin-top:22px"><button class="pill" id="wake" aria-pressed="${!!wakeLock}">☀ Bildschirm anlassen</button></p>`;
   window.scrollTo(0, 0);
   $app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { state.portionen.n = Math.max(1, Math.min(24, state.portionen.n + +b.dataset.p)); renderRezept(id); });
@@ -278,6 +279,7 @@ function renderRezept(id) {
   document.getElementById("share-text").onclick = () => teilen(r, faktor);
   document.getElementById("wake").onclick = toggleWake;
   if (typeof bindSterne === "function") bindSterne(r);
+  bindNw(r);
 }
 
 // Bring! liest die Zutaten aus der öffentlichen Rezeptseite (schema.org-Daten), nicht aus Text.
@@ -320,10 +322,16 @@ function route() {
   else if (h.startsWith("#/einkauf")) { renderEinkauf(); window.scrollTo(0, 0); }
   else if (h.startsWith("#/vorschlag")) { renderAuto(); window.scrollTo(0, 0); }
   else if (h.startsWith("#/druck")) { renderDruck(); window.scrollTo(0, 0); }
+  else if (h.startsWith("#/tag")) { const d = (h.match(/^#\/tag\/(\d{4}-\d\d-\d\d)$/) || [])[1]; const y = route.vor === h ? scrollY : 0; renderTag(d || iso(heute())); window.scrollTo(0, y); }
+  else if (h.startsWith("#/ziele")) { renderZiele(); window.scrollTo(0, 0); }
+  else if (h.startsWith("#/verlauf")) { const y = route.vor === h ? scrollY : 0; renderVerlauf(); window.scrollTo(0, y); }
+  else if (h.startsWith("#/sync")) { renderSync(); window.scrollTo(0, 0); }
   else renderListe();
   document.body.classList.toggle("druck", h.startsWith("#/druck"));
+  if (!h.startsWith("#/ziele")) tbState.form = null;
+  route.vor = h;
   updateNav();
-  const titel = id ? (state.daten.find(r => r.id === id) || {}).name : h.startsWith("#/plan") ? "Wochenplan" : h.startsWith("#/einkauf") ? "Einkaufsliste" : h.startsWith("#/vorschlag") ? "Wochenvorschlag" : h.startsWith("#/druck") ? "Wochenplan drucken" : "";
+  const titel = id ? (state.daten.find(r => r.id === id) || {}).name : h.startsWith("#/plan") ? "Wochenplan" : h.startsWith("#/einkauf") ? "Einkaufsliste" : h.startsWith("#/vorschlag") ? "Wochenvorschlag" : h.startsWith("#/druck") ? "Wochenplan drucken" : h.startsWith("#/tag") ? "Tagebuch" : h.startsWith("#/ziele") ? "Mein Tagesziel" : h.startsWith("#/verlauf") ? "Verlauf" : h.startsWith("#/sync") ? "Abgleich" : "";
   document.title = titel ? titel + " · Kochbuch" : "Kochbuch";
 }
 
