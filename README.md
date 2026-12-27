@@ -14,3 +14,7 @@ Daten erzeugen: `python3 _daten/bauen.py` (schreibt Rezeptseiten und `app/daten.
 - `app/sync.js`, `app/supabase.sql`: freiwilliger Abgleich über ein eigenes Supabase-Projekt, Sicherung als Datei
 
 Persönliche Daten (Gewicht, Tagebuch, Zugang) stehen nur im Browser und im eigenen Supabase-Projekt, nie in diesem Repo.
+
+## Bestellen und Startseite
+- `app/bestellen.js`: Einkauf bei REWE (Shop-Suche je Zutat) und Picnic (Liste kopieren), ohne Provision und ohne Zugriff auf Kundenkonten
+- `start/index.html`: Klickmuster der Startseite für Tester. Offen: Impressum, Datenschutz (gelb markiert) und die Store-Adressen in `STORE`

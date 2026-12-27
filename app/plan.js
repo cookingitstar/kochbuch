@@ -57,7 +57,7 @@ function addEintrag(rid, datum, mahlzeit, n) {
 // ---------- Navigation unten ----------
 function updateNav() {
   const nav = document.getElementById("nav"); if (!nav) return;
-  const imPlan = /^#\/(plan|einkauf|vorschlag|druck)/.test(location.hash);
+  const imPlan = /^#\/(plan|einkauf|bestellen|vorschlag|druck)/.test(location.hash);
   const imTagebuch = /^#\/(tag|ziele|verlauf|sync)/.test(location.hash);
   const offen = plan.filter(e => e.datum >= iso(heute())).length;
   nav.innerHTML = `<a href="#/" class="${imPlan || imTagebuch ? "" : "on"}"><span>🏠</span>Rezepte</a>
@@ -243,6 +243,7 @@ function renderEinkauf() {
       <div class="z einkauf">${items.map(i => `<label class="cb${planState.haben.has(i.key) ? " off" : ""}"><input type="checkbox" data-h="${esc(i.key)}" ${planState.haben.has(i.key) ? "" : "checked"}><i></i><span>${esc(text(i))}</span>${i.n > 1 ? `<em>${i.n} Rezepte</em>` : ""}</label>`).join("")}</div>
       <p class="muted" style="margin-top:8px">${kaufen} von ${items.length} Artikeln zu kaufen. Was du schon hast, einfach abwählen.
         ${basisAnzahl ? `<button class="pill klein" id="basis">${planState.basis ? "Basiszutaten ausblenden" : `${basisAnzahl} Basiszutaten (Salz, Öl, Gewürze) anzeigen`}</button>` : ""}</p>
+      ${bestellKnoepfe()}
       <h2>An Bring! senden</h2>
       <p class="muted">Bring! übernimmt immer ein ganzes Rezept. Abgewählte Zutaten streichst du dort selbst.</p>
       ${eintraege.map(e => { const r = rez(e.rezept); return `<div class="rb" style="${katStil(r.kategorie)}"><div>${esc(r.name)}<small>${e.portionen} ${e.portionen === 1 ? "Portion" : "Portionen"} · ${dsp(e)}</small></div>

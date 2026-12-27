@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffc93c">
+<title>Dein Kochbuch: hilf mir beim Testen</title>
+<meta name="description" content="Woche planen, Einkaufszettel fertig, online bestellen. Probier es aus und sag mir, was hakt.">
+<meta property="og:title" content="Hilfst du mir beim Testen?">
+<meta property="og:description" content="Woche planen, Einkaufszettel fertig, online bestellen. Dauert etwa 15 Minuten.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cookingitstar.github.io/kochbuch/start/vorschau.png">
+<link rel="icon" href="../app/icon-192.png">
+<style>
+@font-face{font-family:Bricolage;src:url(schrift.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--gelb:#ffc93c;--gruen:#1a3329;--rot:#d63c18;--papier:#fff;--minze:#e3f4ea;--grau:#4d6459}
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--minze);color:var(--gruen);font:1.06rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.gericht b,.zettel h3{font-family:Bricolage,system-ui,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
+h1{font-size:clamp(2.6rem,10.5vw,4rem);font-weight:800}h2{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:750}
+p{margin:.8rem 0;max-width:38rem}a{color:inherit}
+.innen{max-width:1040px;margin:0 auto;padding:0 20px}
+.oben{background:var(--gelb);padding:max(30px,env(safe-area-inset-top)) 0 46px}
+.oben .innen{display:grid;gap:34px}
+.knopf{display:inline-block;border:0;border-radius:14px;background:var(--gruen);color:#fff;font:700 1.06rem/1.2 system-ui,sans-serif;padding:16px 22px;text-decoration:none;cursor:pointer}
+.knopf.zwei{background:none;color:var(--gruen);box-shadow:inset 0 0 0 2px var(--gruen)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+.probe{display:grid;gap:16px;align-content:start}
+.gerichte{display:grid;gap:8px}
+.gericht{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;background:#ffffff8c;color:inherit;font:inherit;padding:13px 16px;cursor:pointer}
+.gericht b{font-size:1.15rem;font-weight:700}.gericht span{font-weight:700;font-size:.92rem;white-space:nowrap}
+.gericht[aria-pressed=true]{background:var(--gruen);color:#fff}
+.zettel{background:var(--papier);padding:20px 22px 30px;min-height:255px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.zettel h3{font-size:1.25rem}.zettel ul{list-style:none;margin:10px 0 0;padding:0;columns:2;column-gap:22px;font-size:.98rem}
+.zettel li{padding:3px 0;break-inside:avoid}.zettel li.neu{animation:rein .35s ease-out}
+@keyframes rein{from{background:var(--gelb)}to{background:transparent}}
+section{padding:54px 0}
+.weiss{background:var(--papier)}
+ol{padding:0;margin:26px 0 0;list-style:none;counter-reset:s;display:grid;gap:22px}
+ol li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr}
+ol li::before{content:counter(s);font:800 2.3rem/1 Bricolage,sans-serif;color:var(--rot)}
+ol p{margin:.2rem 0 0;color:var(--grau)}ol b{font-size:1.12rem}
+.dienste{border-top:2px solid var(--gruen);margin-top:24px}
+.dienst{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:16px 0;border-bottom:1px solid #1a332933}
+.dienst b{font:750 1.35rem Bricolage,sans-serif}.dienst div:first-child{flex:1 1 15rem}.dienst p{margin:0;color:var(--grau);font-size:.98rem}
+.links{display:flex;gap:16px;flex-wrap:wrap}.links a{font-weight:700;padding:8px 0}
+.links a[hidden]{display:none}
+dl{margin:22px 0 0;display:grid;gap:18px}dt{font-weight:700}dd{margin:.15rem 0 0;color:var(--grau);max-width:38rem}
+footer{padding:28px 0 calc(34px + env(safe-area-inset-bottom));font-size:.95rem}
+footer details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:6px 0}
+.luecke{background:var(--gelb);padding:0 5px}
+dialog{border:0;border-radius:18px;padding:24px;max-width:26rem;width:calc(100% - 32px);color:inherit}dialog::backdrop{background:#1a3329b3}
+@media(min-width:820px){.oben{padding:60px 0 70px}.oben .innen{grid-template-columns:1.05fr 1fr;gap:56px}section{padding:80px 0}ol{grid-template-columns:repeat(2,1fr);gap:30px 48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="oben"><div class="innen">
+  <div>
+    <h1>Such dir was zu essen aus. Der Einkaufszettel schreibt sich selbst.</h1>
+    <p>Ich baue eine Kochbuch-App und brauche Leute, die sie ehrlich ausprobieren. Es dauert etwa 15 Minuten und kostet nichts.</p>
+    <div class="knoepfe"><button class="knopf" id="laden">App laden</button><a class="knopf zwei" href="../app/">Im Browser ausprobieren</a></div>
+  </div>
+  <div class="probe">
+    <div class="gerichte" id="gerichte" aria-label="Beispiel: Gerichte antippen"></div>
+    <div class="zettel" aria-live="polite"><h3 id="titel"></h3><ul id="liste"></ul></div>
+  </div>
+</div></header>
+<main>
+<section class="weiss"><div class="innen">
+  <h2>Das wäre dein Test</h2>
+  <ol>
+    <li><div><b>App öffnen</b><p>Eine Anmeldung brauchst du nicht. Was du einträgst, bleibt auf deinem Gerät.</p></div></li>
+    <li><div><b>Ein paar Tage planen</b><p>Such dir Gerichte aus oder lass dir eine ganze Woche vorschlagen.</p></div></li>
+    <li><div><b>Einkauf ausprobieren</b><p>Öffne die Einkaufsliste und tippe auf REWE oder Picnic. Bestellen musst du nichts, darfst du aber.</p></div></li>
+    <li><div><b>Sag mir, was genervt hat</b><p>Antworte einfach auf meine WhatsApp-Nachricht. Ein Satz oder eine Sprachnachricht reicht.</p></div></li>
+  </ol>
+</div></section>
+<section><div class="innen">
+  <h2>Für die Bestellung</h2>
+  <p>Hast du die App von REWE oder Picnic noch nicht, kannst du sie hier laden. Ob bei dir geliefert wird, siehst du dort nach Eingabe deiner Postleitzahl.</p>
+  <div class="dienste">
+    <div class="dienst"><div><b>REWE</b><p>Lieferung oder Abholung, geht auch im Browser</p></div><div class="links">
+      <a data-os="android" href="https://play.google.com/store/apps/details?id=de.rewe.app.mobile">REWE für Android</a><a data-os="ios" href="https://apps.apple.com/de/app/id714121079">REWE fürs iPhone</a></div></div>
+    <div class="dienst"><div><b>Picnic</b><p>Lieferung nach Hause, nur als App</p></div><div class="links">
+      <a data-os="android" href="https://play.google.com/store/apps/details?id=com.picnic.android">Picnic für Android</a><a data-os="ios" href="https://apps.apple.com/de/app/id1018175041">Picnic fürs iPhone</a></div></div>
+  </div>
+  <p><button class="knopf zwei" id="beide" hidden>Links für das andere System zeigen</button></p>
+</div></section>
+<section class="weiss"><div class="innen">
+  <h2>Kurz gefragt</h2>
+  <dl>
+    <div><dt>Was kostet das?</dt><dd>Der Test ist kostenlos. Du bezahlst nur, was du bei REWE oder Picnic selbst bestellst.</dd></div>
+    <div><dt>Verdienst du daran?</dt><dd>Im Moment nicht. Später möchte ich eine Provision vom Händler bekommen, wenn jemand über die App bestellt. Solche Links kennzeichne ich dann.</dd></div>
+    <div><dt>Was passiert mit meinen Daten?</dt><dd>Wochenplan und Tagebuch liegen nur auf deinem Gerät. Löschst du die Browserdaten, sind sie weg.</dd></div>
+  </dl>
+</div></section>
+</main>
+<footer><div class="innen">
+  <details id="impressum"><summary>Impressum</summary><p><span class="luecke">Name und Firma</span><br><span class="luecke">Geschäftsadresse</span><br>E-Mail: <span class="luecke">fehlt noch</span><br>Telefon: <span class="luecke">fehlt noch</span></p></details>
+  <details id="datenschutz"><summary>Datenschutz</summary><p><span class="luecke">Text fehlt noch. Er kommt, sobald feststeht, wo die Seite liegt.</span></p></details>
+</div></footer>
+<dialog id="bald" aria-labelledby="bald-t"><h2 id="bald-t">Kommt bald</h2><p id="bald-p"></p><div class="knoepfe"><a class="knopf" href="../app/">Im Browser öffnen</a><button class="knopf zwei" id="zu">Schließen</button></div></dialog>
+<script>
+"use strict";
+// Sobald die App in den Stores ist, hier die Adressen eintragen. Dann führt "App laden" direkt dorthin.
+const STORE = { android: "", ios: "" };
+const os = /Android/i.test(navigator.userAgent) ? "android" : /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios" : "";
+const $ = id => document.getElementById(id);
+
+const G = [
+  ["Linsensuppe", { "Rote Linsen": [200, "g"], "Karotten": [3, ""], "Zwiebeln": [1, ""], "Kartoffeln": [300, "g"] }],
+  ["Ofenkartoffeln mit Quark", { "Kartoffeln": [600, "g"], "Magerquark": [250, "g"], "Schnittlauch": [1, "Bund"], "Zwiebeln": [1, ""] }],
+  ["Bananen-Porridge", { "Haferflocken": [120, "g"], "Bananen": [2, ""], "Milch": [400, "ml"] }],
+];
+const an = new Set([0]); let vorher = new Set();
+function zeichne() {
+  $("gerichte").innerHTML = G.map(([n], i) => `<button class="gericht" data-i="${i}" aria-pressed="${an.has(i)}"><b>${n}</b><span>${an.has(i) ? "geplant" : "einplanen"}</span></button>`).join("");
+  const s = {}; an.forEach(i => Object.entries(G[i][1]).forEach(([k, [m, e]]) => { s[k] = [(s[k] ? s[k][0] : 0) + m, e]; }));
+  const l = Object.entries(s).map(([k, [m, e]]) => [m, e, k].filter(Boolean).join(" ")).sort((a, b) => a.replace(/^[\d ]+/, "").localeCompare(b.replace(/^[\d ]+/, ""), "de"));
+  $("titel").textContent = an.size ? `Einkaufszettel für ${an.size} ${an.size === 1 ? "Gericht" : "Gerichte"}` : "Tippe ein Gericht an";
+  $("liste").innerHTML = l.map(t => `<li${vorher.size && !vorher.has(t) ? ' class="neu"' : ""}>${t}</li>`).join(""); vorher = new Set(l);
+}
+$("gerichte").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; const i = +b.dataset.i; if (an.has(i)) an.delete(i); else an.add(i); zeichne(); $("gerichte").querySelector(`[data-i="${i}"]`).focus(); };
+zeichne();
+
+if (os) { const andere = document.querySelectorAll(`[data-os]:not([data-os="${os}"])`); andere.forEach(a => { a.hidden = true; }); $("beide").hidden = false; $("beide").onclick = () => { andere.forEach(a => { a.hidden = false; }); $("beide").hidden = true; }; }
+const name = { android: "Android", ios: "das iPhone" }[os];
+$("laden").textContent = name ? `App für ${name} laden` : "App laden";
+$("laden").onclick = () => { if (STORE[os]) { location.href = STORE[os]; return; } $("bald-p").textContent = `Die App ${name ? "für " + name : "zum Installieren"} ist noch in Arbeit. Im Browser kannst du schon alles ausprobieren.`; $("bald").showModal(); };
+$("zu").onclick = () => $("bald").close();
+</script>
+</body>
+</html>
