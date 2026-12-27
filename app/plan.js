@@ -20,7 +20,7 @@ function ladePlan() {
   try { const j = JSON.parse(localStorage.getItem(PLAN_KEY)); return Array.isArray(j) ? j : []; } catch (_) { return []; }
 }
 let plan = ladePlan();
-function speicherePlan() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (_) {} }
+function speicherePlan() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (_) {} if (typeof syncBald === "function") syncBald(); }
 const rez = id => state.daten.find(r => r.id === id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -58,9 +58,11 @@ function addEintrag(rid, datum, mahlzeit, n) {
 function updateNav() {
   const nav = document.getElementById("nav"); if (!nav) return;
   const imPlan = /^#\/(plan|einkauf|vorschlag|druck)/.test(location.hash);
+  const imTagebuch = /^#\/(tag|ziele|verlauf|sync)/.test(location.hash);
   const offen = plan.filter(e => e.datum >= iso(heute())).length;
-  nav.innerHTML = `<a href="#/" class="${imPlan ? "" : "on"}"><span>🏠</span>Rezepte</a>
-    <a href="#/plan" class="${imPlan ? "on" : ""}"><span>📅</span>Wochenplan${offen ? ` <b class="badge">${offen}</b>` : ""}</a>`;
+  nav.innerHTML = `<a href="#/" class="${imPlan || imTagebuch ? "" : "on"}"><span>🏠</span>Rezepte</a>
+    <a href="#/plan" class="${imPlan ? "on" : ""}"><span>📅</span>Wochenplan${offen ? ` <b class="badge">${offen}</b>` : ""}</a>
+    <a href="#/tag" class="${imTagebuch ? "on" : ""}"><span>🎯</span>Tagebuch</a>`;
 }
 
 // ---------- Hinweis-Einblendung ----------
@@ -93,7 +95,7 @@ function renderPlan() {
     const frei = MAHL.filter(mh => !es.some(e => e.mahlzeit === mh.k))
       .map(mh => `<button class="addchip" data-add="${ds}|${mh.k}" data-slot="${ds}|${mh.k}">${mh.e} ${mh.n} ＋</button>`).join("");
     return `<section class="day${ds === hd ? " heute" : ""}${ds < hd ? " vorbei" : ""}" data-karte="${ds}">
-      <div class="dh">${WT[(d.getDay() + 6) % 7]} <span>${kurzDatum(d)}</span>${ds === hd ? "<em>Heute</em>" : ""}</div>${zeilen}
+      <div class="dh">${WT[(d.getDay() + 6) % 7]} <span>${kurzDatum(d)}</span>${ds === hd ? "<em>Heute</em>" : ""}</div>${zeilen}${planSumme(ds)}
       ${frei ? `<div class="add">${frei}</div>` : ""}</section>`;
   }).join("");
   $app.innerHTML = `
@@ -160,7 +162,7 @@ function oeffneSheet(r, n) {
   planState.sheet = { rid: r.id, n, woche: 0, datum: iso(heute()), mahlzeit: vorschlag(r.kategorie) };
   renderSheet();
 }
-function closeSheet() { const w = document.getElementById("sheet-wrap"); if (w) w.remove(); planState.sheet = null; }
+function closeSheet() { if (typeof scanStop === "function") scanStop(); const w = document.getElementById("sheet-wrap"); if (w) w.remove(); planState.sheet = null; }
 function renderSheet() {
   const s = planState.sheet; if (!s) return;
   const r = rez(s.rid), hd = iso(heute()), m = montag(s.woche);

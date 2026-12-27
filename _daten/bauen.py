@@ -1,5 +1,6 @@
 """Erzeugt die Rezeptseiten aus _daten/rezepte.json. Aufruf: python3 _daten/bauen.py"""
 import json, html, pathlib, re
+import naehrwerte
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 R = json.loads((ROOT/"_daten/rezepte.json").read_text(encoding="utf-8"))
 e = html.escape
@@ -70,6 +71,8 @@ for r in R:
     if hat_bild(r["id"]): d["bild"] = f'bilder/{r["id"]}.jpg'
     if hat_thumb(r["id"]): d["thumb"] = f'bilder/t/{r["id"]}.webp'
     d["zutaten"] = [zutat(z) for z in r["zutaten"]]
+    d["nw"] = naehrwerte.rezept(r)  # je Portion
+    if "fehlt" in d["nw"]: print(f'Achtung {r["id"]}: ohne Nährwerte (in _daten/naehrwerte.py ergänzen):', ", ".join(d["nw"]["fehlt"]))
     app.append(d)
 (ROOT/"app").mkdir(exist_ok=True)
 (ROOT/"app/daten.json").write_text(json.dumps({"rezepte": app}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
