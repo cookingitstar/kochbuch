@@ -2297,5 +2297,111 @@
       "Passierte Tomaten und Ajvar 10 Sek. / Stufe 3 verrühren.",
       "Die Soße auf den Boden geben, mit Light-Käse bestreuen und bei 230 °C 10 bis 15 Minuten fertig backen."
     ]
+  },
+  {
+    "id": "r068",
+    "name": "Vegetarische Quarktaschen mit Spinat & Frischkäse",
+    "beschreibung": "Knusprige Taschen aus Quarkteig mit einer würzigen Spinat-Frischkäse-Füllung, im Airfryer oder Ofen gebacken.",
+    "portionen": 2,
+    "vorbereitung": 20,
+    "gesamt": 45,
+    "kategorie": "Hauptgerichte",
+    "eignung": "🔶 TM6 für Füllung und Teig, Backen im Airfryer oder Ofen",
+    "zutaten": [
+      "250 g Magerquark",
+      "175 g Dinkelmehl Type 630",
+      "½ TL Backpulver",
+      "etwas Salz",
+      "150 g Blattspinat",
+      "½ Stück Rote Zwiebel",
+      "1 kleine Zehe Knoblauch",
+      "75 g Frischkäse",
+      "40 g geriebener Streukäse",
+      "1 EL Ghee"
+    ],
+    "klassisch": [
+      "Rote Zwiebel fein würfeln und in Ghee glasig anbraten. Knoblauch kurz mitbraten.",
+      "Spinat zugeben und mitbraten, bis er zusammengefallen ist und die Flüssigkeit verdampft.",
+      "Frischkäse unterrühren, abschmecken und die Füllung abkühlen lassen.",
+      "Quark, Mehl, Backpulver, Salz und Gewürze zu einem Teig verkneten und in 4 Portionen teilen.",
+      "Jede Portion zu einem Fladen drücken, Füllung in die Mitte geben, mit Streukäse bestreuen und gut verschließen.",
+      "Im Airfryer bei 160 °C etwa 18 bis 20 Minuten goldbraun backen. Die Taschen nicht zu eng legen.",
+      "Alternativ im Ofen bei 200 °C Ober- und Unterhitze etwa 20 bis 25 Minuten auf Backpapier backen."
+    ],
+    "tm6": [
+      "Rote Zwiebel und Knoblauch in den Mixtopf geben und 4 Sek. / Stufe 5 zerkleinern.",
+      "Ghee zugeben und 3 Min. / 120 °C / Linkslauf / Stufe 1 andünsten.",
+      "Gut abgetropften Spinat zugeben, Messbecher entfernen und 6 Min. / 120 °C / Linkslauf / Stufe 1 garen, damit die Flüssigkeit verdampft.",
+      "Frischkäse, Salz und Gewürze 10 Sek. / Linkslauf / Stufe 2 unterrühren, ggf. mit dem Spatel nachhelfen.",
+      "Füllung in eine Schüssel umfüllen und abkühlen lassen.",
+      "Mixtopf ausspülen und trocknen. Quark, Mehl, Backpulver und Salz 30 Sek. / Stufe 4 mischen, danach 1 Min. im Knetmodus kneten.",
+      "Teig wie beim klassischen Rezept portionieren, füllen und verschließen. Im Airfryer bei 160 °C 18 bis 20 Min. oder im Ofen bei 200 °C 20 bis 25 Min. backen."
+    ]
+  },
+  {
+    "id": "r069",
+    "name": "Rote-Bete-Feta-Salat mit Pekannüssen",
+    "beschreibung": "Frischer Salat aus Roter Bete, Feta und roter Zwiebel, verfeinert mit Pekannüssen und Dill.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 10,
+    "kategorie": "Salate",
+    "eignung": "🔶 TM6 nur zum Zerkleinern von Pekannüssen und Dill, der Rest von Hand",
+    "zutaten": [
+      "300 g gekochte Rote Bete",
+      "100 g Feta",
+      "1 Rote Zwiebel",
+      "4 Pekannüsse",
+      "1 kleines Bund Dill",
+      "2 EL Olivenöl",
+      "1 TL Honig",
+      "etwas Salz",
+      "etwas Pfeffer"
+    ],
+    "klassisch": [
+      "Rote Bete und Feta in Würfel schneiden. Zwiebel in feine Streifen schneiden.",
+      "Dill fein hacken.",
+      "Rote Bete, Feta, Zwiebel und Dill mit Olivenöl, Honig, Salz und Pfeffer vermengen.",
+      "Pekannüsse grob hacken und obenauf streuen."
+    ],
+    "tm6": [
+      "Pekannüsse 3 Sek. / Stufe 4 grob zerkleinern und herausnehmen.",
+      "Dill 3 Sek. / Stufe 7 zerkleinern.",
+      "Mixtopf leeren. Rote Bete, Feta und Zwiebel von Hand schneiden und mit Dill, Öl, Honig, Salz und Pfeffer in einer Schüssel mit dem Spatel vermengen.",
+      "Pekannüsse obenauf streuen."
+    ]
+  },
+  {
+    "id": "r070",
+    "name": "Hüttenkäse-Bagels",
+    "beschreibung": "Weiche Bagels aus Hüttenkäse und Dinkelmehl mit Hartkäse überbacken, praktisch für die Brotdose.",
+    "portionen": 2,
+    "vorbereitung": 15,
+    "gesamt": 35,
+    "kategorie": "Snacks & Süßes",
+    "eignung": "🔶 TM6 für Teig und Reibekäse, Formen und Backen im Ofen",
+    "zutaten": [
+      "200 g Hüttenkäse",
+      "1 Ei",
+      "1 Eigelb",
+      "60 g Dinkelvollkornmehl",
+      "60 g Dinkelmehl",
+      "1 TL Backpulver",
+      "75 g Hartkäse"
+    ],
+    "klassisch": [
+      "Backofen auf 180 °C Umluft vorheizen.",
+      "Hüttenkäse, Ei, Mehl, Backpulver und 50 g Hartkäse zu einem geschmeidigen Teig verarbeiten. Ist er zu feucht, etwas Mehl nachgeben.",
+      "Mit feuchten Händen Bagels formen: mit dem Finger ein Loch in die Mitte drücken und auf ein mit Backpapier ausgelegtes Blech setzen.",
+      "Bagels mit Eigelb bestreichen und mit den restlichen 25 g Hartkäse bestreuen.",
+      "20 bis 25 Minuten backen und auskühlen lassen. Sie können etwas einsinken, das ist normal."
+    ],
+    "tm6": [
+      "50 g Hartkäse für den Teig 10 Sek. / Stufe 8 zerkleinern und umfüllen. Die restlichen 25 g Hartkäse für den Belag ebenfalls zerkleinern und beiseitestellen.",
+      "Hüttenkäse, Ei, beide Mehlsorten, Backpulver und den zerkleinerten Teigkäse 1 Min. / Teigstufe / Linkslauf in den Mixtopf geben.",
+      "Teig auf die Arbeitsfläche nehmen. Ist er noch klebrig, Mehl löffelweise nachkneten.",
+      "Bagels von Hand formen, auf Backpapier legen, mit Eigelb bestreichen und mit dem Belagkäse bestreuen.",
+      "Im vorgeheizten Ofen bei 180 °C Umluft 20 bis 25 Min. backen."
+    ]
   }
 ]
