@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Kochbuch-Werbevideo</title>
+<style>
+@font-face { font-family: 'KB Display'; font-weight: 900; src: url('file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf'); }
+@font-face { font-family: 'KB Text'; font-weight: 600; src: url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf'); }
+@font-face { font-family: 'KB Text'; font-weight: 800; src: url('file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'); }
+:root { --sun:#FFC93C; --ink:#17332A; --tomato:#E2553A; --leaf:#2FA866; --cream:#FFFBF2; --mut:#5F7A6E; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--sun); font-family: 'KB Text'; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--sun); }
+.blob { position: absolute; border-radius: 50%; }
+#b1 { width: 900px; height: 900px; background: #FFB627; }
+#b2 { width: 260px; height: 260px; background: var(--tomato); }
+#b3 { width: 520px; height: 520px; background: #FFD866; }
+#b4 { width: 120px; height: 120px; background: var(--leaf); }
+/* Handy */
+#phone { position: absolute; left: 130px; top: 80px; width: 820px; height: 1458px; transform-origin: 50% 50%;
+  border-radius: 78px; background: var(--ink); padding: 16px; box-shadow: 0 50px 90px rgba(80,40,0,.35), 0 12px 24px rgba(80,40,0,.25); }
+#screen { position: relative; width: 100%; height: 100%; border-radius: 62px; overflow: hidden; background: var(--cream); }
+#screen img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#tap { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%;
+  background: rgba(226,85,58,.35); border: 6px solid #fff; box-shadow: 0 4px 16px rgba(0,0,0,.3); display: none; }
+/* Intro / Outro */
+.layer { position: absolute; inset: 0; }
+.pill { display: inline-block; background: var(--tomato); color: #fff; font: 800 30px 'KB Text'; letter-spacing: .12em;
+  text-transform: uppercase; padding: 14px 30px; border-radius: 40px; }
+.big { font: 900 150px/0.95 'KB Display'; color: var(--ink); letter-spacing: -.03em; }
+.word { display: inline-block; transform-origin: 50% 90%; }
+.tile { position: absolute; width: 330px; height: 330px; border-radius: 44px; background-size: cover; background-position: center;
+  border: 10px solid #fff; box-shadow: 0 24px 40px rgba(80,40,0,.3); }
+/* Buch */
+#book { position: absolute; left: 160px; top: 150px; width: 760px; height: 1351px; perspective: 2600px; transform-style: preserve-3d; }
+.page { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; }
+.page .front, .page .back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 0 22px 22px 0; overflow: hidden; }
+.page .front img { width: 100%; height: 100%; display: block; }
+.page .back { background: #F6EEDC; transform: rotateY(180deg); }
+.page .shade { position: absolute; inset: 0; pointer-events: none; }
+#stack { position: absolute; left: 160px; top: 150px; width: 760px; height: 1351px; border-radius: 0 22px 22px 0;
+  box-shadow: 6px 6px 0 #EFE4CB, 12px 12px 0 #E6D8B8, 18px 18px 0 #DCCB9F, 0 40px 80px rgba(80,40,0,.35); background: #F6EEDC; }
+#outro .mos { position: absolute; left: -200px; top: -300px; width: 1480px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+#outro .mos div { aspect-ratio: 1; border-radius: 32px; background-size: cover; background-position: center; }
+#icon { position: absolute; left: 400px; top: 560px; width: 280px; height: 280px; border-radius: 64px; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+</style></head>
+<body><div id="stage">
+  <div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b3"></div><div class="blob" id="b2"></div><div class="blob" id="b4"></div></div>
+  <div id="intro" class="layer">
+    <div id="tiles"></div>
+    <div id="ititle" style="position:absolute;left:90px;top:200px;width:900px">
+      <div class="pill" id="ipill">Dein Kochbuch</div>
+      <div class="big" style="margin-top:34px" id="iwords"></div>
+    </div>
+  </div>
+  <div id="bookwrap" class="layer"><div id="stack"></div><div id="book"></div></div>
+  <div id="phone"><div id="screen"><img id="prev"><img id="cur"><div id="tap"></div></div></div>
+  <div id="outro" class="layer">
+    <div class="mos" id="mos"></div>
+    <div id="veil" class="layer" style="background:linear-gradient(180deg,rgba(255,201,60,.55),rgba(255,201,60,.92) 38%,rgba(255,201,60,.97))"></div>
+    <img id="icon" src="../app/icon-512.png">
+    <div id="otext" style="position:absolute;left:0;right:0;top:900px;text-align:center">
+      <div class="big" id="ot1" style="font-size:136px">Dein Kochbuch</div>
+      <div id="ot2" style="font:800 44px 'KB Text';color:var(--ink);margin-top:34px">61 Rezepte · offline · als App installierbar</div>
+      <div id="ot3" style="margin-top:44px;display:flex;gap:16px;justify-content:center"></div>
+    </div>
+  </div>
+</div>
+<script>
+const FPS = 30;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const E = {
+  out: t => 1 - Math.pow(1 - t, 3), in: t => t * t * t,
+  io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  back: t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); },
+};
+const mv = (t, s, l, f = E.out) => f(clamp((t - s) / l));
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = id => document.getElementById(id);
+
+// ---------- Zeitplan (Sekunden) ----------
+// src: Ordner der Aufnahme, a/b: Bildbereich der Aufnahme, zoom: Detailfahrten [von, bis (Aufnahme-Frames), Faktor, fx, fy]
+const SEG = [
+  { k: 'intro', d: 3.0 },
+  { k: 'app', src: 'heute', a: 0, b: 169, d: 4.0, rot: -1.2 },
+  { k: 'app', src: 'suche', a: 0, b: 106, d: 2.8, rot: 1.2, zoom: [[8, 70, 1.32, .5, .16]] },
+  { k: 'app', src: 'rezept', a: 0, b: 158, d: 4.0, rot: -1.2, zoom: [[50, 140, 1.3, .5, .36]] },
+  { k: 'app', src: 'varianten', a: 0, b: 97, d: 2.7, rot: 1.2, zoom: [[0, 97, 1.22, .5, .3]] },
+  { k: 'app', src: 'kochen', a: 0, b: 121, d: 3.0, rot: -1.2, zoom: [[0, 50, 1.3, .35, .4], [75, 121, 1.3, .3, .62]] },
+  { k: 'app', src: 'woche', a: 0, b: 256, d: 5.4, rot: 1.2, zoom: [[20, 95, 1.25, .5, .3], [110, 170, 1.18, .55, .45]] },
+  { k: 'app', src: 'umplanen', a: 0, b: 123, d: 3.6, rot: -1.2, zoom: [[50, 123, 1.18, .5, .5]] },
+  { k: 'app', src: 'einkauf', a: 0, b: 173, d: 4.0, rot: 1.2, zoom: [[0, 50, 1.25, .35, .3], [110, 173, 1.28, .62, .42]] },
+  { k: 'app', src: 'teilen', a: 0, b: 118, d: 3.0, rot: -1.2, zoom: [[20, 80, 1.38, .5, .55]] },
+  { k: 'buch', d: 6.0 },
+  { k: 'outro', d: 3.6 },
+];
+let t0 = 0; SEG.forEach(s => { s.t0 = t0; t0 += s.d; });
+const TOTAL = t0;
+window.FRAMES = Math.round(TOTAL * FPS);
+window.SEG = SEG;
+
+let DATA = {};   // frames.json je Szene, vom Renderer gesetzt
+const BASE = '';
+window.setData = (d, base) => { DATA = d; window.AUF = base; };
+
+// ---------- Hintergrund ----------
+function bg(t) {
+  const p = (el, x, y, s = 1) => { el.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  p($('b1'), 520 + Math.sin(t * .35) * 40, -380 + Math.cos(t * .3) * 30);
+  p($('b3'), -300 + Math.cos(t * .25) * 50, 1450 + Math.sin(t * .3) * 40);
+  p($('b2'), 880 + Math.sin(t * .5) * 25, 1380 + Math.cos(t * .45) * 25);
+  p($('b4'), 60 + Math.cos(t * .6) * 20, 260 + Math.sin(t * .55) * 30);
+}
+
+// ---------- Intro ----------
+const TILE_IDS = ['r025', 'r055', 'r040', 'r019', 'r007', 'r039'];
+const TILE_POS = [[40, 1000, -10], [380, 1080, 6], [720, 990, -5], [90, 1380, 7], [420, 1440, -8], [740, 1350, 5]];
+TILE_IDS.forEach((id, i) => { const d = document.createElement('div'); d.className = 'tile'; d.style.backgroundImage = `url(../bilder/${id}.jpg)`; $('tiles').appendChild(d); });
+const WORDS = ['Nie', 'wieder', 'Rezepte', 'suchen.'];
+$('iwords').innerHTML = WORDS.map((w, i) => `<span class="word" id="w${i}">${w}</span>`).join(' ');
+
+function intro(t) {
+  $('intro').style.display = t < 3.6 ? 'block' : 'none';
+  if (t >= 3.6) return;
+  const pk = mv(t, .1, .45, E.back);
+  $('ipill').style.transform = `scale(${pk}) rotate(${(1 - pk) * -12}deg)`;
+  WORDS.forEach((w, i) => {
+    const k = mv(t, .3 + i * .18, .5, E.back);
+    $('w' + i).style.transform = `translateY(${(1 - k) * 80}px) scale(${.6 + .4 * k})`; $('w' + i).style.opacity = clamp(k * 1.5);
+  });
+  const out = mv(t, 1.95, .45, E.in);
+  $('ititle').style.transform = `translateY(${-out * 260}px)`; $('ititle').style.opacity = 1 - out;
+  [...$('tiles').children].forEach((el, i) => {
+    const [x, y, r] = TILE_POS[i], k = mv(t, .5 + i * .12, .6, E.back);
+    const from = i % 2 ? 1 : -1, o = mv(t, 2.2 + i * .04, .45, E.in);
+    el.style.transform = `translate(${x + from * (1 - k) * 700 + from * o * 900}px, ${y + (1 - k) * 200 + Math.sin(t * 2 + i) * 6}px) rotate(${r + (1 - k) * from * 30}deg)`;
+  });
+}
+
+// ---------- App im Handy ----------
+const SW = 788, SH = 1426;   // Bildschirmgröße im Handy
+function srcFrame(s, t) {  // Aufnahme-Frame zur Zeit t (s.t0 <= t < s.t0+d)
+  const n = s.b - s.a, k = clamp((t - s.t0) / s.d, 0, .9999);
+  return Math.min(s.b - 1, s.a + Math.floor(k * n));
+}
+function zoomAt(s, f) {
+  let z = 1, fx = .5, fy = .5, best = 0;
+  for (const [a, b, Z, x, y] of s.zoom || []) {
+    const ramp = 14;   // Frames zum Ein-/Ausfahren
+    const k = E.io(clamp((f - a) / ramp)) * E.io(clamp((b - f) / ramp));
+    if (k > best) { best = k; z = 1 + (Z - 1) * k; fx = x; fy = y; }
+  }
+  return { z, fx, fy, k: best };
+}
+async function setImg(img, s, f) {
+  const fr = DATA[s.src].frames[f]; const url = `${window.AUF}/${s.src}/${fr.f}`;
+  if (img.dataset.u !== url) { img.src = url; img.dataset.u = url; await img.decode(); }
+  return fr;
+}
+async function app(t, si) {
+  const s = SEG[si];
+  const f = srcFrame(s, t);
+  const fr = await setImg($('cur'), s, f);
+  // Push-Übergang im Bildschirm zur vorigen App-Szene
+  const prev = SEG[si - 1], pk = mv(t, s.t0, .4, E.io);
+  if (prev && prev.k === 'app' && pk < 1) {
+    await setImg($('prev'), prev, prev.b - 1);
+    $('prev').style.display = 'block';
+    $('prev').style.transform = `translateX(${-pk * 35}%) scale(${1 - pk * .06})`; $('prev').style.opacity = 1 - pk * .6;
+    $('cur').style.transform = `translateX(${(1 - pk) * 100}%)`;
+    $('cur').style.boxShadow = '-30px 0 60px rgba(0,0,0,.25)';
+  } else { $('prev').style.display = 'none'; $('cur').style.transform = 'none'; $('cur').style.boxShadow = 'none'; }
+  // Tipp-Punkt
+  const tp = $('tap');
+  if (fr.tap && pk >= 1) {
+    const sc = SW / 405, p = fr.tap.p, fade = fr.tap.fade || 0;
+    tp.style.display = 'block';
+    tp.style.left = fr.tap.x * sc + 'px'; tp.style.top = fr.tap.y * sc + 'px';
+    const size = fr.tap.down ? .8 : E.back(clamp(p)) * 1.0;
+    tp.style.transform = `scale(${size + fade * .6})`; tp.style.opacity = (1 - fade) * clamp(p * 2);
+  } else tp.style.display = 'none';
+  // Kamera: leichte Drehung, langsamer Zoom, Detailfahrten
+  const zr = zoomAt(s, f), lt = (t - s.t0) / s.d;
+  const drift = 1 + lt * .025;
+  const rot = s.rot * (1 - zr.k);
+  const z = zr.z * drift;
+  const tx = -(zr.fx - .5) * 820 * z * zr.k, ty = -(zr.fy - .5) * 1458 * z * zr.k * .85;
+  return { z, tx, ty, rot };
+}
+
+// ---------- Buch ----------
+const PAGES = ['01_titel', '02_inhalt', '03_kap_fruehstueck', '04_r055', '05_kap_haupt', '06_r025', '07_r025_zutaten', '08_r025_klassisch', '09_r025_tm6'];
+const FLIPS = [1.0, 1.42, 1.84, 2.26, 2.68, 3.35, 4.05, 4.75];   // Startzeit je Umblättern (Sekunden ab Buchbeginn)
+const FLIPLEN = .55;
+PAGES.forEach((p, i) => {
+  const d = document.createElement('div'); d.className = 'page'; d.id = 'pg' + i; d.style.zIndex = 100 - i;
+  d.innerHTML = `<div class="front"><img src="buch/${p}.png"><div class="shade"></div></div><div class="back"><div class="shade"></div></div>`;
+  $('book').appendChild(d);
+});
+function buch(t, s) {
+  const on = t >= s.t0 && t < s.t0 + s.d + .5;
+  $('bookwrap').style.display = on ? 'block' : 'none';
+  if (!on) return;
+  const r = t - s.t0;
+  const inK = mv(r, 0, .75, E.back), outK = mv(r, s.d - .25, .6, E.in);
+  const tilt = Math.sin(r * .8) * 2;
+  $('bookwrap').style.transform = `translateY(${(1 - inK) * 1500 - outK * 200}px) scale(${lerp(.9, 1, inK) * (1 - outK * .25)}) rotate(${-3 + tilt + (1 - inK) * 12}deg)`;
+  $('bookwrap').style.opacity = 1 - outK;
+  PAGES.forEach((p, i) => {
+    const el = $('pg' + i);
+    const k = i < FLIPS.length ? mv(r, FLIPS[i], FLIPLEN, E.io) : 0;
+    const ang = -180 * k;
+    // Seite hebt sich beim Blättern leicht an und wirft Schatten
+    el.style.transform = `rotateY(${ang}deg) translateZ(${Math.sin(k * Math.PI) * 40}px)`;
+    el.style.zIndex = k > .5 ? 200 + i : 100 - i;
+    el.style.display = k >= 1 ? 'none' : 'block';
+    const sh = Math.sin(k * Math.PI);
+    el.querySelector('.front .shade').style.background = `linear-gradient(90deg, rgba(0,0,0,${sh * .35}), rgba(0,0,0,${sh * .05}) 40%, rgba(255,255,255,${sh * .15}))`;
+    el.querySelector('.back .shade').style.background = `linear-gradient(270deg, rgba(0,0,0,${sh * .3}), rgba(0,0,0,0) 60%)`;
+  });
+}
+
+// ---------- Outro ----------
+const ALL = Array.from({ length: 61 }, (_, i) => 'r' + String(i + 1).padStart(3, '0'));
+$('mos').innerHTML = [...ALL, ...ALL.slice(0, 11)].map(id => `<div style="background-image:url(../bilder/${id}.jpg)"></div>`).join('');
+$('ot3').innerHTML = ['Wochenplan', 'Einkaufsliste', 'Thermomix'].map(x => `<span class="pill" style="background:var(--ink);font-size:26px">${x}</span>`).join('');
+function outro(t, s) {
+  const r = t - s.t0, on = r > -0.4;
+  $('outro').style.display = on ? 'block' : 'none';
+  if (!on) return;
+  const m = mv(r, -.4, 1.0, E.out);
+  $('mos').style.transform = `translateY(${-r * 60 + (1 - m) * 600}px) rotate(-8deg) scale(${1.25 - m * .15})`;
+  $('mos').style.opacity = m; $('veil').style.opacity = m;
+  const ik = mv(r, .2, .6, E.back);
+  $('icon').style.transform = `scale(${ik}) rotate(${(1 - ik) * -25}deg)`;
+  const a = mv(r, .5, .5, E.back), b = mv(r, .8, .5), c = mv(r, 1.1, .5, E.back);
+  $('ot1').style.transform = `translateY(${(1 - a) * 80}px) scale(${.8 + .2 * a})`; $('ot1').style.opacity = clamp(a * 1.5);
+  $('ot2').style.transform = `translateY(${(1 - b) * 40}px)`; $('ot2').style.opacity = b;
+  [...$('ot3').children].forEach((el, i) => { const k = mv(r, 1.1 + i * .12, .45, E.back); el.style.transform = `scale(${k})`; });
+}
+
+// ---------- Frame ----------
+window.draw = async function (frame) {
+  const t = frame / FPS;
+  bg(t);
+  intro(t);
+  const si = SEG.findIndex(s => t >= s.t0 && t < s.t0 + s.d);
+  const s = SEG[si];
+  // Handy: kommt nach dem Intro von unten, fliegt vor dem Buch nach links oben weg
+  const appStart = SEG[1].t0, appEnd = SEG[9].t0 + SEG[9].d;
+  const phone = $('phone');
+  let cam = { z: 1, tx: 0, ty: 0, rot: 0 };
+  if (s.k === 'app') cam = await app(t, si);
+  else if (t < appStart) { await setImg($('cur'), SEG[1], 0); $('tap').style.display = 'none'; $('prev').style.display = 'none'; }
+  const inK = mv(t, appStart - .75, .85, E.out), outK = mv(t, appEnd - .45, .5, E.in);
+  phone.style.display = (t > appStart - .8 && t < appEnd + .35) ? 'block' : 'none';
+  phone.style.transform = `translate(${cam.tx - outK * 900}px, ${cam.ty + (1 - inK) * 1700 - outK * 300}px) scale(${cam.z * (1 - outK * .35)}) rotate(${cam.rot + (1 - inK) * 14 - outK * 20}deg)`;
+  buch(t, SEG[10]);
+  outro(t, SEG[11]);
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+</script></body></html>
