@@ -2403,5 +2403,37 @@
       "Bagels von Hand formen, auf Backpapier legen, mit Eigelb bestreichen und mit dem Belagkäse bestreuen.",
       "Im vorgeheizten Ofen bei 180 °C Umluft 20 bis 25 Min. backen."
     ]
+  },
+  {
+    "id": "r072",
+    "name": "Knoblauch-Käse-Pfannenbrot",
+    "beschreibung": "Schnelles Quark-Pfannenbrot mit Knoblauch und geschmolzenem Käse.",
+    "portionen": 2,
+    "vorbereitung": 10,
+    "gesamt": 15,
+    "kategorie": "Hauptgerichte",
+    "eignung": "🔶 TM6 für Teig und Käsemasse, Pfanne zum Ausbacken",
+    "zutaten": [
+      "100 g Mehl",
+      "120 g Magerquark",
+      "6 g Backpulver",
+      "1 Prise Salz",
+      "140 g körniger Frischkäse",
+      "50 g Reibekäse",
+      "2 TL Knoblauch"
+    ],
+    "klassisch": [
+      "Mehl, Magerquark, Backpulver und Salz verkneten.",
+      "Zwei Fladen drücken oder ausrollen, nicht zu dünn.",
+      "Frischkäse, Reibekäse, Salz und Knoblauch vermengen.",
+      "Fladen in der Pfanne ausbacken, wenden und mit der Käsemasse bestreichen.",
+      "Deckel auflegen und 2 bis 3 Minuten warten, bis der Käse geschmolzen ist. Optional mit Kräutern garnieren."
+    ],
+    "tm6": [
+      "Knoblauch 3 Sek. / Stufe 5 zerkleinern und nach unten schieben.",
+      "Frischkäse, Reibekäse und Salz 10 Sek. / Linkslauf / Stufe 2 vermengen, umfüllen, Mixtopf ausspülen und abtrocknen.",
+      "Mehl, Quark, Backpulver und Salz 1 Min. / Teigstufe kneten.",
+      "Zwei Fladen formen, in der Pfanne ausbacken, wenden, mit der Käsemasse bestreichen und 2 bis 3 Minuten mit Deckel schmelzen lassen."
+    ]
   }
 ]
